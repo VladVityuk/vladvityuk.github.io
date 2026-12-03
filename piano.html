@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пісеньки для синтезатора</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дитячий, теплий, але чіткий — схема, з якою грають пальцем
+   IDEA: кольорові наліпки на клавішах, як у дитячих нотах-«боомвакерах»
+   PICTURE: велика клавіатура одної октави з кольоровими клавішами, що підсвічуються під час гри
+   COLOUR and TYPE: чорний корпус синтезатора, білі клавіші, 7 кольорів нот; Nunito
+   LAYOUT: клавіатура зверху, під нею вибір пісні і рядки нот-кружечків */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#14151a);--ink:light-dark(#1b1c20,#f1efe9);--muted:light-dark(#5d5f66,#a9abb3);--card:light-dark(#fff,#1f2128);--line:light-dark(#e2ddd2,#2e3039);
+--C:#e63946;--D:#f3842a;--E:#f4c430;--F:#3bb15c;--G:#2fb3d9;--A:#3a5bd9;--B:#8a4fd1;--S:#4a4d57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1000px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.body{background:#18191d;border-radius:18px;padding:16px 14px 14px;box-shadow:0 12px 30px #0003}
+.brand{display:flex;justify-content:space-between;align-items:center;color:#8f93a3;font-size:13px;padding:0 4px 10px}
+.brand b{color:#9aa7d6;font-weight:800;letter-spacing:.02em}
+.kb{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;height:clamp(180px,34vw,260px)}
+.w{position:relative;background:linear-gradient(#fff,#ecebe6);border-radius:0 0 8px 8px;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding-bottom:10px;font:inherit;transition:transform .08s}
+.w .dot{width:clamp(28px,6vw,44px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:clamp(12px,2.4vw,16px);box-shadow:inset 0 -3px 0 #0002}
+.w .nm{font-weight:800;color:#1b1c20;font-size:clamp(12px,2.4vw,16px)}
+.w.on{transform:translateY(4px);background:linear-gradient(#f5f3ec,#d9d6cc)}
+.w.on .dot{outline:4px solid #fff;box-shadow:0 0 0 7px currentColor}
+.w:focus-visible{outline:3px solid #2fb3d9;outline-offset:2px}
+.bk{position:absolute;top:0;height:58%;width:calc(100%/8*0.58);background:linear-gradient(#2a2b30,#050506);border-radius:0 0 5px 5px;pointer-events:none;border:0;padding:0}
+.bk[data-k]{pointer-events:auto;cursor:pointer;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px;color:#fff;font:900 12px Nunito,sans-serif}
+.bk.on{background:linear-gradient(#5a5d68,#2a2b30);box-shadow:0 0 0 3px #fff}
+.hint{display:flex;gap:10px;align-items:center;margin:16px 0 0;color:var(--muted);font-size:15px}
+.hint svg{flex:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 14px}
+.tab{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 16px Nunito,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.play{min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--C);color:#fff;font:900 17px Nunito,sans-serif;cursor:pointer}
+.play:focus-visible,.tab:focus-visible{outline:3px solid #2fb3d9;outline-offset:2px}
+.speed{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700}
+.speed input{width:130px;accent-color:var(--C)}
+.song{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,24px)}
+.row{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.n{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 10px 0 4px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);font-weight:800;font-size:15px;transition:transform .1s}
+.n i{width:32px;height:32px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:900}
+.n.long{padding-right:22px}
+.n.long::after{content:"";width:14px;height:3px;border-radius:2px;background:var(--c);margin-left:2px}
+.n.on{transform:scale(1.15);box-shadow:0 0 0 3px var(--c)}
+.gap{width:10px}
+.legend{margin-top:14px;color:var(--muted);font-size:14px}
+@media(max-width:600px){.n{height:36px;font-size:14px}.n i{width:28px;height:28px}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){.w,.n{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>Пісеньки на білих клавішах</h1>
+<p class="sub">Знайди «До» — білу клавішу зліва від двох чорних, біля дисплея. Далі сім білих клавіш підряд: До, Ре, Мі, Фа, Соль, Ля, Сі. Наклей кольорові наліпки — і грай за кольорами.</p>
+
+<div class="body" aria-label="Одна октава клавіатури">
+<div class="brand"><b>CASIOTONE</b><span>натисни клавішу — почуєш ноту</span></div>
+<div class="kb" id="kb"></div>
+</div>
+<p class="hint"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="1" width="32" height="20" rx="3" fill="#fff" stroke="#999"/><rect x="7" y="1" width="5" height="12" fill="#111"/><rect x="15" y="1" width="5" height="12" fill="#111"/><rect x="2" y="15" width="5" height="5" rx="2.5" fill="#e63946"/></svg>«До» завжди стоїть перед парою чорних клавіш.</p>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="ctl">
+<button class="play" id="play">▶ Зіграти</button>
+<label class="speed">Швидкість <input type="range" id="spd" min="0.5" max="1.5" step="0.1" value="1"></label>
+</div>
+<div class="song" id="song"></div>
+<p class="legend">Кружечок з рискою — тримай ноту довше (на два рахунки).</p>
+</div>
+
+<script>
+{
+const NOTES=[
+{k:'C',n:'До',f:261.63},{k:'D',n:'Ре',f:293.66},{k:'E',n:'Мі',f:329.63},{k:'F',n:'Фа',f:349.23},
+{k:'G',n:'Соль',f:392.00},{k:'A',n:'Ля',f:440.00},{k:'B',n:'Сі',f:493.88},{k:'c',n:'До',f:523.25},{k:'S',n:'Соль♯',s:'С♯',f:415.30}];
+const sh=x=>x.s||x.n.slice(0,2);
+const col=k=>`var(--${k.toUpperCase()})`;
+const byK=Object.fromEntries(NOTES.map(x=>[x.k,x]));
+const SONGS=[
+{t:'Зірочка',rows:['C C G G A A G2','F F E E D D C2','G G F F E E D2','G G F F E E D2','C C G G A A G2','F F E E D D C2']},
+{t:'Jingle Bells',rows:['E E E2 E E E2','E G C D E2','F F F F F E E','E E D D E D2 G2','E E E2 E E E2','E G C D E2','F F F F F E E','E E G G F D C2']},
+{t:'Місячна соната',b:330,rows:['E A c E A c E A c E A c','E A c E A c E A c E A c','C F A C F A D F A D F A','B E S B E S E A c E A c2']},
+{t:'Гама вгору-вниз',rows:['C D E F G A B c2','c B A G F E D C2']}
+];
+const kb=document.getElementById('kb');
+kb.innerHTML=NOTES.filter(x=>x.k!=='S').map((x,i)=>`<button class="w" data-k="${x.k}" aria-label="${x.n}"><span class="dot" style="background:${col(x.k)};color:${col(x.k)}"><b style="color:#fff">${sh(x)}</b></span><span class="nm">${x.n}</span></button>`).join('')
+ +[1,2,4,5,6].map(i=>i===5?`<button class="bk" data-k="S" aria-label="Соль-дієз" style="left:calc(${i}*(100% + 4px)/8 - 2px - 100%/8*0.29)">С♯</button>`:`<div class="bk" style="left:calc(${i}*(100% + 4px)/8 - 2px - 100%/8*0.29)"></div>`).join('');
+
+let ac=null;
+function tone(f,d){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();
+ o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ const g2=ac.createGain();g2.gain.value=.25;o2.connect(g2).connect(g);
+ o.connect(g).connect(ac.destination);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d);}catch(e){}
+}
+function flash(k,ms){const b=kb.querySelector(`[data-k="${k}"]`);if(!b)return;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),ms);}
+kb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;const x=byK[b.dataset.k];tone(x.f,.8);flash(x.k,200);});
+kb.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target.closest('[data-k]');if(!b)return;e.preventDefault();const x=byK[b.dataset.k];tone(x.f,.8);flash(x.k,200);});
+
+const tabs=document.getElementById('tabs'),song=document.getElementById('song'),play=document.getElementById('play'),spd=document.getElementById('spd');
+let cur=0,timers=[],playing=false;
+function parse(r){return r.split(' ').map(s=>({k:s[0],len:s.endsWith('2')?2:1}));}
+function render(){
+ tabs.innerHTML=SONGS.map((s,i)=>`<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}">${s.t}</button>`).join('');
+ song.innerHTML=SONGS[cur].rows.map(r=>`<div class="row">${parse(r).map(x=>`<span class="n${x.len>1?' long':''}" style="--c:${col(x.k)}"><i>${sh(byK[x.k])}</i>${byK[x.k].n}</span>`).join('')}</div>`).join('');
+}
+function stop(){timers.forEach(clearTimeout);timers=[];playing=false;play.textContent='▶ Зіграти';song.querySelectorAll('.n.on').forEach(n=>n.classList.remove('on'));}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;stop();cur=+b.dataset.i;render();});
+play.addEventListener('click',()=>{
+ if(playing){stop();return;}
+ playing=true;play.textContent='■ Стоп';
+ const beat=(SONGS[cur].b||480)/ +spd.value,chips=[...song.querySelectorAll('.n')];
+ const seq=SONGS[cur].rows.flatMap(parse);let t=0;
+ seq.forEach((x,i)=>{
+  timers.push(setTimeout(()=>{
+   chips.forEach(c=>c.classList.remove('on'));chips[i].classList.add('on');
+   tone(byK[x.k].f,beat*x.len/1000*.95);flash(x.k,beat*x.len*.8);
+  },t));
+  t+=beat*x.len;
+ });
+ timers.push(setTimeout(stop,t+200));
+});
+render();
+}
+</script>
+</body>
+</html>

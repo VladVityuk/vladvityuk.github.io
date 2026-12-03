@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Синтезатор за 30 днів</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокійний тренер для дорослого новачка — коротко, конкретно, з грою на звук
+   IDEA: щоденник занять, де кожен день — сторінка з клавіатурою і кольоровими нотами
+   PICTURE: клавіатура на дві з половиною октави, що підсвічується під час відтворення
+   COLOUR and TYPE: теплий світлий фон, чорний корпус синтезатора, 7 кольорів нот; Nunito
+   LAYOUT: прогрес і стрічка днів зверху, далі картка дня, клавіатура, вправи */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#131418);--ink:light-dark(#1c1d22,#f0eee8);--muted:light-dark(#62646c,#a6a8b0);--card:light-dark(#fff,#1d1f26);--line:light-dark(#e4dfd4,#2d3038);--acc:#e2563f;
+--C:#e63946;--D:#f3842a;--E:#e9b700;--F:#3bb15c;--G:#2aa6cf;--A:#3a5bd9;--B:#8a4fd1;--K:#4a4d57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 60px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 4px;font-weight:900;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px}
+.prog{display:flex;align-items:center;gap:12px;font-weight:800}
+.bar{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.weeks{display:grid;gap:10px;margin:18px 0 22px}
+.wk{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wk b{width:100%;font-size:13px;color:var(--muted);font-weight:800}
+.dn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.dn.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dn.cur{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.dn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--G);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin-bottom:16px}
+.meta{color:var(--muted);font-weight:800;font-size:14px}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:4px 0 6px;font-weight:900}
+.goal{margin:0 0 12px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
+.steps input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.steps input:checked+span{color:var(--muted);text-decoration:line-through}
+.tip{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--E) 16%,transparent);font-size:15px}
+.body{background:#17181c;border-radius:16px;padding:12px;margin-bottom:16px;box-shadow:0 10px 26px #0003}
+.kbs{overflow-x:auto;scrollbar-width:thin}
+.kb{position:relative;display:grid;grid-template-columns:repeat(18,1fr);gap:3px;height:190px;min-width:640px}
+.w{position:relative;background:linear-gradient(#fff,#ebe9e3);border:0;border-radius:0 0 7px 7px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:0 0 8px;font:800 11px Nunito,sans-serif;color:#222}
+.w .dot{width:22px;height:22px;border-radius:50%;opacity:.9}
+.w.mid::before{content:"сер.";position:absolute;top:50%;font-size:10px;color:#888}
+.w.on{background:linear-gradient(#f1eee6,#d4d0c5);transform:translateY(3px)}
+.w.on .dot{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--c)}
+.bk{position:absolute;top:0;height:58%;background:linear-gradient(#2c2d33,#060607);border:0;border-radius:0 0 5px 5px;cursor:pointer;z-index:2}
+.bk.on{background:linear-gradient(#6a6d78,#33353c);box-shadow:0 0 0 3px #fff}
+.kbl{color:#8f93a3;font-size:12px;display:flex;justify-content:space-between;padding:8px 2px 0}
+.pc{border-top:1px dashed var(--line);padding-top:16px;margin-top:16px}
+.pc:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pc h3{margin:0 0 10px;font-size:20px;font-weight:900}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.play{min-height:44px;padding:8px 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:900 16px Nunito,sans-serif;cursor:pointer}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:40px;padding:6px 12px;border:0;background:transparent;color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.spd{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:800;font-size:14px}
+.spd input{width:110px;accent-color:var(--acc)}
+.ln{padding:8px 0;border-bottom:1px solid var(--line)}
+.ln:last-child{border-bottom:0}
+.hr{display:flex;flex-wrap:wrap;gap:6px 5px;align-items:center;padding:3px 0}
+.hl{width:44px;flex:none;font-size:12px;font-weight:800;color:var(--muted)}
+.n{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 9px 0 3px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);font-weight:800;font-size:14px;white-space:nowrap;transition:transform .1s}
+.n i{width:28px;height:28px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px;font-weight:900}
+.n sub{font-size:10px;color:var(--muted)}
+.n.sh{height:28px;font-size:12px}.n.sh i{width:22px;height:22px;font-size:10px}
+.n.lg::after{content:"";height:3px;border-radius:2px;background:var(--c);width:calc(var(--l)*9px)}
+.n.lh{background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
+.n.ch i{border-radius:8px;width:auto;padding:0 6px}
+.n.rest{--c:#9a9ca4}
+.n.on{transform:scale(1.14);box-shadow:0 0 0 3px var(--c)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:8px}
+.nav button{min-height:48px;padding:10px 18px;border-radius:12px;font:900 16px Nunito,sans-serif;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.nav .go{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1;max-width:420px}
+.key{color:var(--muted);font-size:14px;margin:10px 0 0}
+@media(max-width:600px){.hl{width:100%}.nav .go{max-width:none}}
+@media(prefers-reduced-motion:reduce){.n,.w,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Синтезатор за 30 днів</h1>
+<p class="sub">15–30 хвилин на день. Обери день, виконай пункти, натисни «Завершити» — відкриється наступний.</p>
+<div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt"></span></div>
+<div class="weeks" id="weeks"></div>
+
+<div class="card" id="day"></div>
+
+<div class="body">
+<div class="kbs" id="kbs"><div class="kb" id="kb"></div></div>
+<div class="kbl"><span>← ліва рука</span><span>середнє До позначене «сер.»</span><span>права рука →</span></div>
+</div>
+
+<div class="card" id="pieces"></div>
+<div class="nav"><button id="prev">← Назад</button><button class="go" id="next">Завершити день →</button></div>
+<p class="key">Як читати: кружечок — нота на один рахунок; з рискою — тримай довше (довша риска — довше); маленький — швидка нота. Стрілка ↓ — нижня октава, ↑ — верхня. Контурні кружечки — ліва рука. Квадратні — акорд (три клавіші разом).</p>
+</div>
+
+<script>
+{
+const NM={C:'До',D:'Ре',E:'Мі',F:'Фа',G:'Соль',A:'Ля',B:'Сі'};
+const SH={C:'До',D:'Ре',E:'Мі',F:'Фа',G:'Сл',A:'Ля',B:'Сі'};
+const IDX={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const CH={'C3+E3+G3':'C','B2+F3+G3':'G7','C3+F3+A3':'F'};
+const CHC={C:'C',G7:'G',F:'F'};
+const CHORD={C:'C3+E3+G3',G:'B2+F3+G3',F:'C3+F3+A3'};
+const chd=rows=>rows.map(r=>r.replace(/\b([CGF])3/g,(m,n)=>CHORD[n]));
+const oct=(rows,d)=>rows.map(r=>r.replace(/([A-G]#?)(\d)/g,(m,n,o)=>n+(+o+d)));
+
+/* ---- твори ---- */
+const EX5={t:'Вправа «п’ять пальців»',bpm:72,rh:['C4 D4 E4 F4 G4 F4 E4 D4','C4:4']};
+const EXL={t:'Вправа для лівої руки',bpm:72,lh:['C3 D3 E3 F3 G3 F3 E3 D3','C3:4']};
+const RHY={t:'Ритм: короткі й довгі',bpm:72,rh:['C4 C4 C4 C4 E4:2 E4:2','G4:4 E4:2 C4:2','C4:0.5 C4:0.5 C4 E4:0.5 E4:0.5 E4 G4 G4 G4:2']};
+const HCB_R=['E4 D4 C4:2 E4 D4 C4:2','C4:0.5 C4:0.5 C4:0.5 C4:0.5 D4:0.5 D4:0.5 D4:0.5 D4:0.5 E4 D4 C4:2'];
+const HCB_L=['C3:4 C3:4','C3:2 G3:2 C3:4'];
+const MARY_R=['E4 D4 C4 D4 E4 E4 E4:2','D4 D4 D4:2 E4 G4 G4:2','E4 D4 C4 D4 E4 E4 E4 E4','D4 D4 E4 D4 C4:4'];
+const MARY_L=['C3:4 C3:4','G3:4 C3:4','C3:4 C3:4','G3:4 C3:4'];
+const AU_R=['C4 C4 C4 D4 E4:2 D4:2','C4 E4 D4 D4 C4:4','C4 C4 C4 D4 E4:2 D4:2','C4 E4 D4 D4 C4:4'];
+const ODE_R=['E4 E4 F4 G4 G4 F4 E4 D4','C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2','E4 E4 F4 G4 G4 F4 E4 D4','C4 C4 D4 E4 D4:1.5 C4:0.5 C4:2'];
+const ODE_L=['C3:4 G3:4','C3:4 G3:4','C3:4 G3:4','C3:4 G3:2 C3:2'];
+const LR_R=['G4 E4 E4:2 F4 D4 D4:2','C4 D4 E4 F4 G4 G4 G4:2','G4 E4 E4:2 F4 D4 D4:2','C4 E4 G4 G4 C4:4'];
+const LR_L=['C3:4 G3:4','C3:4 C3:4','C3:4 G3:4','C3:4 C3:4'];
+const TW_R=['C4 C4 G4 G4 A4 A4 G4:2','F4 F4 E4 E4 D4 D4 C4:2','G4 G4 F4 F4 E4 E4 D4:2','G4 G4 F4 F4 E4 E4 D4:2','C4 C4 G4 G4 A4 A4 G4:2','F4 F4 E4 E4 D4 D4 C4:2'];
+const TW_L=['C3:4 F3:2 C3:2','F3:2 C3:2 G3:2 C3:2','C3:2 F3:2 C3:2 G3:2','C3:2 F3:2 C3:2 G3:2','C3:4 F3:2 C3:2','F3:2 C3:2 G3:2 C3:2'];
+const JB_R=['E4 E4 E4:2 E4 E4 E4:2','E4 G4 C4:1.5 D4:0.5 E4:4','F4 F4 F4:1.5 F4:0.5 F4 E4 E4 E4:0.5 E4:0.5','E4 D4 D4 E4 D4:2 G4:2','E4 E4 E4:2 E4 E4 E4:2','E4 G4 C4:1.5 D4:0.5 E4:4','F4 F4 F4 F4 F4 E4 E4 E4:0.5 E4:0.5','G4 G4 F4 D4 C4:4'];
+const JB_L=['C3:4 C3:4','C3:4 C3:4','F3:4 C3:4','G3:4 G3:4','C3:4 C3:4','C3:4 C3:4','F3:4 C3:4','G3:4 C3:4'];
+const MOON_R=['E4 A4 C5 E4 A4 C5 E4 A4 C5 E4 A4 C5','E4 A4 C5 E4 A4 C5 E4 A4 C5 E4 A4 C5','C4 F4 A4 C4 F4 A4 D4 F4 A4 D4 F4 A4','B3 E4 G#4 B3 E4 G#4 E4 A4 C5 E4 A4 C5:3'];
+const MOON_L=['A2:12','G2:12','F3:6 D3:6','E3:6 A2:8'];
+const SCALE={t:'Гама До мажор',bpm:66,rh:['C4 D4 E4 F4 G4 A4 B4 C5:2','C5 B4 A4 G4 F4 E4 D4 C4:2']};
+const HB_R=['G3:0.75 G3:0.25 A3 G3 C4 B3:2','G3:0.75 G3:0.25 A3 G3 D4 C4:2','G3:0.75 G3:0.25 G4 E4 C4 B3 A3','F4:0.75 F4:0.25 E4 C4 D4 C4:3'];
+const HB_L=['r:1 C3+E3+G3:3 B2+F3+G3:2','B2+F3+G3:1 B2+F3+G3:3 C3+E3+G3:2','C3+E3+G3:1 C3+E3+G3:3 C3+F3+A3:2','C3+F3+A3:1 C3+E3+G3:2 B2+F3+G3:1 C3+E3+G3:3'];
+const P=(t,bpm,rh,lh)=>({t,bpm,rh,lh});
+
+/* ---- 30 днів ---- */
+const WEEKS=['Тиждень 1 · права рука','Тиждень 2 · ліва рука і дві руки','Тиждень 3 · акорди','Тиждень 4 · чорні клавіші і концерт'];
+const D=[
+{w:0,min:15,t:'Знайомство з клавіатурою',g:'Знайти ноти й правильно поставити праву руку.',s:['Вибери звук піаніно, гучність помірна.','Знайди всі «До»: біла клавіша перед парою чорних. Середнє До — третє «До» зліва.','Пальці мають номери: 1 — великий … 5 — мізинець. Права рука: 1 на середнє До, далі по пальцю на Ре, Мі, Фа, Соль.','Зіграй вправу 5 разів: повільно, рівно, кожна нота окремо.'],tip:'Пальці заокруглені, ніби тримаєш м’ячик. Зап’ястя не провисає й не задирається.',p:[EX5]},
+{w:0,min:15,t:'Перша пісня з трьох нот',g:'«Hot Cross Buns» — лише Мі, Ре, До.',s:['Розминка: вправа «п’ять пальців» 3 рази.','Пальці: Мі — 3, Ре — 2, До — 1.','Прослухай пісню, потім грай разом із підсвіткою на швидкості 0.6.','Зіграй 5 разів поспіль без зупинок.'],p:[EX5,P('Hot Cross Buns',90,HCB_R)]},
+{w:0,min:20,t:'Мері та ягнятко',g:'Пісня на чотири ноти, рука не рухається.',s:['Розминка: вправа 3 рази.','Прослухай «Mary Had a Little Lamb».','Вчи по одному рядку: рядок виходить тричі поспіль — переходь до наступного.','Зіграй усю пісню 3 рази.'],tip:'Помилився — не зупиняйся, грай далі. Так тренується вміння грати пісню цілком.',p:[EX5,P('Mary Had a Little Lamb',96,MARY_R)]},
+{w:0,min:20,t:'Місячне світло',g:'Французька колискова «Au clair de la lune».',s:['Розминка: вправа 3 рази.','Перший і другий рядки однакові з третім і четвертим — вивчиш половину, знатимеш усю.','Зверни увагу на довгі ноти: тримай клавішу, поки рахуєш «раз-два».','Зіграй 3 рази, на останньому разі — без схеми.'],p:[EX5,P('Au clair de la lune',90,AU_R)]},
+{w:0,min:25,t:'Ода до радості',g:'Бетховен п’ятьма пальцями.',s:['Розминка: вправа 3 рази.','Рядки 1 і 3 однакові. Рядки 2 і 4 відрізняються лише кінцем.','Крапка-ритм «Мі-і Ре»: перша нота довша, друга коротка.','Грай повільно, потім збільшуй швидкість до 1.0.'],p:[EX5,P('Ода до радості',100,ODE_R)]},
+{w:0,min:20,t:'Ритм і рахунок',g:'Навчитися тримати рівний темп.',s:['Рахуй уголос «раз-два-три-чотири» під кожен рядок вправи.','Довга нота — рахуєш кілька чисел на одну клавішу.','Зіграй «Оду» з рахунком уголос.','Спробуй кнопку TEMPO на синтезаторі — там є метроном.'],tip:'Рівний темп важливіший за швидкий. Краще повільно без пауз, ніж швидко з зупинками.',p:[RHY,P('Ода до радості',100,ODE_R)]},
+{w:0,min:25,t:'Повторення тижня',g:'Чотири пісні підряд.',s:['Зіграй кожну пісню двічі.','Познач для себе, яка найважча, — зіграй її ще 3 рази повільно.','Спробуй одну пісню без підказок на екрані.'],p:[P('Hot Cross Buns',90,HCB_R),P('Mary Had a Little Lamb',96,MARY_R),P('Au clair de la lune',90,AU_R),P('Ода до радості',100,ODE_R)]},
+
+{w:1,min:15,t:'Ліва рука',g:'Позиція лівої руки октавою нижче.',s:['Ліва рука: 5 (мізинець) на «До» зліва від середнього, 1 (великий) на «Соль».','У лівої руки номери йдуть навпаки: До — 5, Ре — 4, Мі — 3, Фа — 2, Соль — 1.','Зіграй вправу 5 разів повільно.'],tip:'Ліва рука спочатку слабша й незграбніша — це нормально.',p:[EXL]},
+{w:1,min:20,t:'Ліва грає мелодію',g:'«Мері» лівою рукою.',s:['Розминка: вправа для лівої 3 рази.','Пальці: Мі — 3, Ре — 4, До — 5, Соль — 1.','Зіграй пісню 3 рази. Права рука відпочиває.'],p:[EXL,P('Mary лівою рукою',90,null,oct(MARY_R,-1))]},
+{w:1,min:25,t:'Дві руки вперше',g:'Права грає мелодію, ліва — одну ноту.',s:['Перемикачем «Права/Ліва» прослухай кожну руку окремо.','Ліва натискає ноту й тримає, поки права грає свій шматок.','Разом — на швидкості 0.5. Потім 0.7.'],tip:'Дивись на праву руку, ліву веди «на дотик».',p:[P('Hot Cross Buns · дві руки',84,HCB_R,HCB_L)]},
+{w:1,min:25,t:'Мері обома руками',g:'Ліва змінює ноти: До і Соль.',s:['Ліва окремо: До (5) і Соль (1) — 3 рази.','Права окремо — 2 рази.','Разом, повільно, рядок за рядком.'],p:[P('Mary · дві руки',84,MARY_R,MARY_L)]},
+{w:1,min:20,t:'Нова пісня: Lightly Row',g:'Народна пісенька, рука на місці.',s:['Розминка: вправа «п’ять пальців».','Прослухай і вивчи правою рукою, рядок за рядком.','Рядки 1 і 3 однакові.'],p:[EX5,P('Lightly Row',100,LR_R)]},
+{w:1,min:25,t:'Lightly Row обома руками',g:'Закріпити гру двома руками.',s:['Ліва окремо 2 рази.','Разом на 0.6, потім на 0.8.','Наприкінці зіграй «Мері» обома руками для повтору.'],p:[P('Lightly Row · дві руки',92,LR_R,LR_L),P('Mary · дві руки',84,MARY_R,MARY_L)]},
+{w:1,min:30,t:'Ода обома руками',g:'Перша «справжня» п’єса двома руками.',s:['Ліва окремо: До і Соль.','Права окремо — один раз.','Разом, рядок за рядком, потім цілком.','Зіграй тричі без зупинок.'],p:[P('Ода до радості · дві руки',92,ODE_R,ODE_L)]},
+
+{w:2,min:20,t:'Перший акорд: C',g:'Три клавіші разом — До, Мі, Соль.',s:['Ліва рука: 5 на До, 3 на Мі, 1 на Соль.','Натискай усі три одночасно, щоб звучали як одна нота.','Потім по черзі: До-Мі-Соль-Мі.'],tip:'Не тисни сильно — пальці мають торкнутися клавіш одночасно.',p:[P('Акорд C',72,null,['C3+E3+G3:4 C3+E3+G3:4','C3 E3 G3 E3 C3:4'])]},
+{w:2,min:25,t:'Другий акорд: G7',g:'Перехід C ↔ G7 без погляду на руку.',s:['G7: 5 на Сі (нижче До), 2 на Фа, 1 на Соль. Соль не відпускай — він спільний для обох акордів.','Чергуй C і G7 по 4 рахунки, 10 разів.','Зіграй «Мері»: ліва — акорди, права — мелодія.'],p:[P('C ↔ G7',72,null,['C3+E3+G3:4 B2+F3+G3:4','C3+E3+G3:4 B2+F3+G3:4','C3+E3+G3:8']),P('Mary з акордами',84,MARY_R,chd(MARY_L))]},
+{w:2,min:25,t:'Третій акорд: F',g:'Три головні акорди До мажору.',s:['F: 5 на До, 2 на Фа, 1 на Ля.','Послідовність C → F → C → G7 → C, 5 разів.','Помітив? Мізинець весь час на До, рухаються лише 2 і 1.'],p:[P('C · F · C · G7 · C',72,null,['C3+E3+G3:4 C3+F3+A3:4','C3+E3+G3:4 B2+F3+G3:4','C3+E3+G3:8'])]},
+{w:2,min:30,t:'Ода з акордами',g:'Мелодія + повні акорди.',s:['Ліва окремо: C і G7 під рядки пісні.','Разом на 0.5.','Збільшуй швидкість лише тоді, коли тричі поспіль без помилок.'],p:[P('Ода до радості · акорди',88,ODE_R,chd(ODE_L))]},
+{w:2,min:20,t:'Зірочка',g:'Рука тягнеться до Ля.',s:['Права рука в позиції До. На «Ля» тягнись мізинцем (5), потім повертайся.','Вчи по рядку.','Рядки 3 і 4 однакові, 5–6 повторюють 1–2.'],p:[P('Зірочка',100,TW_R)]},
+{w:2,min:30,t:'Зірочка з акордами',g:'Три акорди в одній пісні.',s:['Ліва окремо: C, F, G7 у порядку пісні.','Разом на 0.5, рядок за рядком.','Зіграй цілком 2 рази.'],p:[P('Зірочка · акорди',90,TW_R,chd(TW_L))]},
+{w:2,min:25,t:'Гама До мажор',g:'Підкладання великого пальця — рука виходить за 5 нот.',s:['Вгору: До-Ре-Мі пальцями 1-2-3, далі великий палець (1) пролазить під рукою на Фа, і Соль-Ля-Сі-До пальцями 2-3-4-5.','Вниз навпаки: після Фа (1) третій палець переходить над великим на Мі.','5 разів дуже повільно, рівно.'],tip:'Рука не підстрибує — великий палець ковзає під долонею.',p:[SCALE]},
+
+{w:3,min:20,t:'Чорна клавіша: Місячна соната',g:'Перша чорна клавіша — Соль♯.',s:['Соль♯ — чорна клавіша одразу праворуч від Соль.','Права рука грає трійки нот пальцями 1-2-4 (або 1-3-5 — як зручніше).','Грай тихо й рівно, увімкни SUSTAIN.'],tip:'Спрощене перекладення вступу в ля мінорі, не точні ноти Бетховена.',p:[P('Місячна соната · права',130,MOON_R)]},
+{w:3,min:30,t:'Місячна обома руками',g:'Бас лівою + трійки правою.',s:['Ліва: одна низька нота на рядок, тримай її довго.','Разом на 0.6.','Зіграй тричі, щоразу тихіше й рівніше.'],p:[P('Місячна соната · дві руки',130,MOON_R,MOON_L)]},
+{w:3,min:25,t:'Jingle Bells',g:'Швидші ноти й довгі «Мі».',s:['Вчи по 2 рядки.','Маленькі кружечки — пів рахунку, грай удвічі швидше.','Зіграй цілком на 0.8.'],p:[P('Jingle Bells',110,JB_R)]},
+{w:3,min:30,t:'Jingle Bells обома руками',g:'Ліва — опорні ноти До, Фа, Соль.',s:['Ліва окремо 2 рази.','Разом на 0.6, потім 0.8.','Для сміливих: заміни ноти лівої на акорди C, F, G7.'],p:[P('Jingle Bells · дві руки',104,JB_R,JB_L)]},
+{w:3,min:25,t:'З днем народження',g:'Нова позиція руки.',s:['Права починає нижче: великий палець на Соль під середнім До.','У третьому рядку рука стрибає на верхнє Соль — підготуй її заздалегідь.','Пісня на 3 рахунки: «раз-два-три».'],p:[P('Happy Birthday · права',96,HB_R)]},
+{w:3,min:30,t:'З днем народження з акордами',g:'Акорди C, F, G7 у вальсовому ритмі.',s:['Ліва окремо: акорди в порядку пісні.','Разом на 0.5.','Готово — є що зіграти на найближчому дні народження.'],p:[P('Happy Birthday · дві руки',92,HB_R,HB_L)]},
+{w:3,min:20,t:'Виразність',g:'Звучати як музика, а не як вправа.',s:['Обери улюблену пісню.','Зіграй її тихо, потім голосно, потім починай тихо й наприкінці голосніше.','Запиши себе на телефон і послухай.'],tip:'Наприкінці пісні трохи сповільнись — це звучить завершено.',p:[P('Місячна соната · дві руки',130,MOON_R,MOON_L),P('Ода до радості · акорди',88,ODE_R,chd(ODE_L))]},
+{w:3,min:30,t:'Генеральна репетиція',g:'Три пісні поспіль без зупинок.',s:['Обери програму з трьох пісень.','Зіграй їх підряд, як на сцені: помилка — граєш далі.','Повтори всю програму двічі.'],p:[P('Ода до радості · акорди',88,ODE_R,chd(ODE_L)),P('Jingle Bells · дві руки',104,JB_R,JB_L),P('Happy Birthday · дві руки',92,HB_R,HB_L)]},
+{w:3,min:20,t:'Концерт',g:'Зіграй рідним свою програму.',s:['Розминка: гама До 2 рази.','Концерт: три пісні для сім’ї.','Що далі: вивчити ноти на нотному стані, наступні 5 пісень, гру акордами з різним ритмом лівої руки.'],tip:'Місяць позаду — ти граєш двома руками з акордами.',p:[SCALE]}
+];
+
+/* ---- стан ---- */
+let S={done:[],cur:1,chk:{}};
+try{const v=JSON.parse(localStorage.getItem('synth30')||'null');if(v)S=Object.assign(S,v);}catch(e){}
+const save=()=>{try{localStorage.setItem('synth30',JSON.stringify(S));}catch(e){}};
+let day=+(location.hash.match(/^#day-(\d+)$/)||[])[1]||S.cur;
+
+/* ---- клавіатура ---- */
+const WH=[];[['G',2],['A',2],['B',2]].concat(...[3,4].map(o=>'CDEFGAB'.split('').map(n=>[n,o])),[['C',5]]).forEach(x=>WH.push(x[0]+x[1]));
+const kb=document.getElementById('kb');
+const midi=k=>{const m=k.match(/^([A-G])(#?)(\d)$/);return 12*(+m[3]+1)+IDX[m[1]]+(m[2]?1:0);};
+const freq=k=>440*Math.pow(2,(midi(k)-69)/12);
+let html=WH.map(k=>`<button class="w${k==='C4'?' mid':''}" data-k="${k}" style="--c:var(--${k[0]})" aria-label="${NM[k[0]]} ${k[1]}"><span class="dot" style="background:var(--${k[0]})"></span>${SH[k[0]]}</button>`).join('');
+WH.forEach((k,i)=>{if(i<WH.length-1&&'CDFGA'.includes(k[0])){const bk=k[0]+'#'+k[1];html+=`<button class="bk" data-k="${bk}" aria-label="${NM[k[0]]}-дієз" style="left:calc(${i+1}*(100% + 3px)/18 - 1.5px - 100%/18*0.3);width:calc(100%/18*0.6)"></button>`;}});
+kb.innerHTML=html;
+let ac=null;
+function tone(k,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const f=freq(k),t=ac.currentTime,g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();
+o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.2;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.25,d));
+o2.connect(g2).connect(g);o.connect(g).connect(ac.destination);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05);}catch(e){}}
+function flash(k,ms){const b=kb.querySelector(`[data-k="${k}"]`);if(!b)return;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),ms);}
+kb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;tone(b.dataset.k,.8);flash(b.dataset.k,220);});
+const kbs=document.getElementById('kbs');
+requestAnimationFrame(()=>{const m=kb.querySelector('.mid');if(m)kbs.scrollLeft=m.offsetLeft-kbs.clientWidth/2+m.offsetWidth/2;});
+
+/* ---- ноти ---- */
+const parse=row=>row.split(' ').map(tok=>{const [n,l]=tok.split(':');return{n,l:l?+l:1};});
+function chip(x,h,i){
+ if(x.n==='r')return`<span class="n rest${h==='l'?' lh':''}" data-h="${h}" data-i="${i}"><i>–</i>пауза</span>`;
+ const cls=[x.l<1?'sh':'',x.l>1?'lg':'',h==='l'?'lh':''];
+ if(CH[x.n]){const c=CH[x.n];return`<span class="n ch ${cls.join(' ')}" style="--c:var(--${CHC[c]});--l:${Math.min(x.l,6)-1}" data-h="${h}" data-i="${i}"><i>${c}</i>акорд</span>`;}
+ const m=x.n.match(/^([A-G])(#?)(\d)$/),o=+m[3];
+ const mk=h==='l'?(o<3?'↓':''):(o<4?'↓':o>4?'↑':'');
+ return`<span class="n ${cls.join(' ')}" style="--c:${m[2]?'var(--K)':`var(--${m[1]})`};--l:${Math.min(x.l,6)-1}" data-h="${h}" data-i="${i}"><i>${SH[m[1]]}${m[2]?'♯':''}</i>${NM[m[1]]}${m[2]?'♯':''}<sub>${mk}</sub></span>`;
+}
+function pieceHTML(p,pi){
+ const r=p.rh||[],l=p.lh||[],n=Math.max(r.length,l.length);let ri=0,li=0,rows='';
+ for(let k=0;k<n;k++){
+  let s='<div class="ln">';
+  if(r[k]){s+=`<div class="hr">${l.length?'<span class="hl">Права</span>':''}${parse(r[k]).map(x=>chip(x,'r',ri++)).join('')}</div>`;}
+  if(l[k]){s+=`<div class="hr">${r.length?'<span class="hl">Ліва</span>':''}${parse(l[k]).map(x=>chip(x,'l',li++)).join('')}</div>`;}
+  rows+=s+'</div>';
+ }
+ const both=r.length&&l.length;
+ return`<section class="pc" data-p="${pi}"><h3>${p.t}</h3><div class="ctl"><button class="play">▶ Слухати</button>${both?'<div class="seg" role="group" aria-label="Руки"><button aria-pressed="true" data-m="b">Обидві</button><button aria-pressed="false" data-m="r">Права</button><button aria-pressed="false" data-m="l">Ліва</button></div>':''}<label class="spd">Швидкість <input type="range" min="0.4" max="1.2" step="0.1" value="${day<=2?0.6:0.8}"><output>${day<=2?'0.6':'0.8'}</output></label></div>${rows}</section>`;
+}
+
+/* ---- відтворення ---- */
+let timers=[],playingSec=null;
+function stopAll(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.n.on').forEach(c=>c.classList.remove('on'));if(playingSec)playingSec.querySelector('.play').textContent='▶ Слухати';playingSec=null;}
+function playPiece(sec,p){
+ const mode=(sec.querySelector('.seg [aria-pressed=true]')||{dataset:{m:'b'}}).dataset.m;
+ const sp=+sec.querySelector('input[type=range]').value,beat=60000/p.bpm/sp;
+ let end=0;
+ [['r',p.rh],['l',p.lh]].forEach(([h,rows])=>{
+  if(!rows||(mode!=='b'&&mode!==h))return;
+  const seq=rows.flatMap(parse),chips=[...sec.querySelectorAll(`.n[data-h="${h}"]`)];let t=0;
+  seq.forEach((x,i)=>{
+   const dur=beat*x.l;
+   timers.push(setTimeout(()=>{chips.forEach(c=>c.classList.remove('on'));chips[i]&&chips[i].classList.add('on');
+    if(x.n!=='r')x.n.split('+').forEach(k=>{tone(k,dur/1000*.95);flash(k,dur*.85);});},t));
+   t+=dur;
+  });
+  end=Math.max(end,t);
+ });
+ timers.push(setTimeout(stopAll,end+250));
+}
+
+/* ---- рендер ---- */
+function render(){
+ const d=D[day-1];
+ document.getElementById('pb').style.width=(S.done.length/30*100)+'%';
+ document.getElementById('pt').textContent=`${S.done.length} / 30`;
+ document.getElementById('weeks').innerHTML=WEEKS.map((w,wi)=>`<div class="wk"><b>${w}</b>${D.map((x,i)=>x.w===wi?`<button class="dn${S.done.includes(i+1)?' done':''}${i+1===day?' cur':''}" data-d="${i+1}" aria-label="День ${i+1}">${i+1}</button>`:'').join('')}</div>`).join('');
+ document.getElementById('day').innerHTML=`<div class="meta">День ${day} · ~${d.min} хв${S.done.includes(day)?' · виконано ✓':''}</div><h2>${d.t}</h2><p class="goal">${d.g}</p><ul class="steps">${d.s.map((s,i)=>`<li><label><input type="checkbox" data-c="${day}-${i}"${S.chk[day+'-'+i]?' checked':''}><span>${s}</span></label></li>`).join('')}</ul>${d.tip?`<p class="tip">${d.tip}</p>`:''}`;
+ document.getElementById('pieces').innerHTML=d.p.map(pieceHTML).join('');
+ document.getElementById('prev').disabled=day===1;
+ document.getElementById('next').textContent=day===30?(S.done.includes(30)?'Курс завершено ✓':'Завершити курс ✓'):(S.done.includes(day)?`До дня ${day+1} →`:'Завершити день →');
+}
+function go(n){stopAll();day=Math.min(30,Math.max(1,n));S.cur=day;save();history.replaceState(null,'','#day-'+day);render();window.scrollTo({top:0,behavior:'smooth'});}
+
+document.getElementById('weeks').addEventListener('click',e=>{const b=e.target.closest('.dn');if(b)go(+b.dataset.d);});
+document.getElementById('day').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;S.chk[c]=e.target.checked;save();});
+document.getElementById('prev').addEventListener('click',()=>go(day-1));
+document.getElementById('next').addEventListener('click',()=>{if(!S.done.includes(day))S.done.push(day);save();if(day<30)go(day+1);else render();});
+const pcs=document.getElementById('pieces');
+pcs.addEventListener('click',e=>{
+ const sec=e.target.closest('.pc');if(!sec)return;const p=D[day-1].p[+sec.dataset.p];
+ const sb=e.target.closest('.seg button');
+ if(sb){sec.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b===sb));if(playingSec===sec)stopAll();return;}
+ if(e.target.closest('.play')){const was=playingSec===sec;stopAll();if(was)return;playingSec=sec;sec.querySelector('.play').textContent='■ Стоп';playPiece(sec,p);}
+});
+pcs.addEventListener('input',e=>{if(e.target.type==='range'){e.target.nextElementSibling.textContent=(+e.target.value).toFixed(1);}});
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#day-(\d+)$/);if(m&&+m[1]!==day)go(+m[1]);});
+render();
+}
+</script>
+</body>
+</html>

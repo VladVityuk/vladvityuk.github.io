@@ -2,143 +2,118 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Малюємо разом — 30 днів</title>
 <style>
   :root{
     --background:0 0% 100%;--foreground:240 10% 3.9%;
-    --card:0 0% 100%;--card-foreground:240 10% 3.9%;
-    --primary:240 5.9% 10%;--primary-foreground:0 0% 98%;
-    --secondary:240 4.8% 95.9%;--secondary-foreground:240 5.9% 10%;
-    --muted:240 4.8% 95.9%;--muted-foreground:240 3.8% 46.1%;
-    --accent:240 4.8% 95.9%;--border:240 5.9% 90%;--input:240 5.9% 90%;
-    --ring:240 10% 3.9%;--radius:0.5rem;
-    --c1:24 95% 53%;--c2:142 71% 40%;--c3:221 83% 53%;
+    --card:0 0% 100%;--primary:240 5.9% 10%;--primary-foreground:0 0% 98%;
+    --secondary:240 4.8% 95.9%;--muted:240 4.8% 95.9%;--muted-foreground:240 3.8% 46.1%;
+    --accent:240 4.8% 95.9%;--border:240 5.9% 90%;--input:240 5.9% 90%;--ring:240 10% 3.9%;
+    --radius:0.5rem;--c1:24 95% 53%;--c2:142 71% 40%;--c3:221 83% 53%;--done:142 71% 36%;
   }
   @media (prefers-color-scheme:dark){:root{
-    --background:240 10% 3.9%;--foreground:0 0% 98%;
-    --card:240 10% 3.9%;--card-foreground:0 0% 98%;
+    --background:240 10% 3.9%;--foreground:0 0% 98%;--card:240 10% 3.9%;
     --primary:0 0% 98%;--primary-foreground:240 5.9% 10%;
-    --secondary:240 3.7% 15.9%;--secondary-foreground:0 0% 98%;
-    --muted:240 3.7% 15.9%;--muted-foreground:240 5% 64.9%;
-    --accent:240 3.7% 15.9%;--border:240 3.7% 15.9%;--input:240 3.7% 15.9%;
-    --ring:240 4.9% 83.9%;
+    --secondary:240 3.7% 15.9%;--muted:240 3.7% 15.9%;--muted-foreground:240 5% 64.9%;
+    --accent:240 3.7% 15.9%;--border:240 3.7% 15.9%;--input:240 3.7% 15.9%;--ring:240 4.9% 83.9%;--done:142 60% 45%;
   }}
   *{box-sizing:border-box;margin:0}
-  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:hsl(var(--background));color:hsl(var(--foreground));line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased}
-  .container{max-width:880px;margin:0 auto;padding:32px 16px 64px}
-  h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-  h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
-  h3{font-size:16px;font-weight:600}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:hsl(var(--background));color:hsl(var(--foreground));line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;color:inherit}
   .muted{color:hsl(var(--muted-foreground))}
-  .small{font-size:13px}
-  .stack{display:flex;flex-direction:column;gap:16px}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  @media (max-width:720px){.grid3{grid-template-columns:1fr}}
+  .small{font-size:14px}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .row{display:flex;gap:8px;align-items:center}
+  h1{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  /* App bar */
+  .appbar{position:sticky;top:0;z-index:10;background:hsl(var(--background) / .9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid hsl(var(--border));padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+  .appbar-inner{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;min-height:44px}
+  .appbar-title{font-weight:600;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{max-width:560px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+  /* Buttons */
+  .btn{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:calc(var(--radius) - 2px);font-size:15px;font-weight:500;border:1px solid hsl(var(--input));background:hsl(var(--background));white-space:nowrap;text-decoration:none}
+  .btn:active{background:hsl(var(--accent))}
+  .btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+  .btn.primary{background:hsl(var(--primary));color:hsl(var(--primary-foreground));border-color:transparent}
+  .btn.ghost{border-color:transparent;background:transparent}
+  .btn.lg{height:52px;font-size:16px;width:100%}
+  .btn.icon{width:44px;padding:0}
+  .btn[disabled]{opacity:.4;pointer-events:none}
+  .btn svg{width:18px;height:18px;flex:none}
   /* Card */
-  .card{background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 4px);box-shadow:0 1px 2px 0 rgb(0 0 0 / .05)}
-  .card-header{padding:20px 20px 0;display:flex;flex-direction:column;gap:4px}
+  .card{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 4px);box-shadow:0 1px 2px 0 rgb(0 0 0 / .05)}
+  .card-header{padding:16px 16px 0;display:flex;flex-direction:column;gap:4px}
   .card-title{font-weight:600;line-height:1.3}
   .card-description{font-size:14px;color:hsl(var(--muted-foreground))}
-  .card-content{padding:16px 20px 20px}
-  ul.list{padding-left:20px;display:flex;flex-direction:column;gap:6px}
-  /* Badge */
+  .card-content{padding:12px 16px 16px}
+  ul.list{padding-left:20px;display:flex;flex-direction:column;gap:8px}
   .badge{display:inline-flex;align-items:center;gap:6px;border-radius:6px;border:1px solid hsl(var(--border));padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
-  .badge.secondary{background:hsl(var(--secondary));border-color:transparent}
-  .dot{width:8px;height:8px;border-radius:999px;display:inline-block}
+  .badge.done{background:hsl(var(--done));color:#fff;border-color:transparent}
+  .dot{width:10px;height:10px;border-radius:999px;display:inline-block;flex:none}
   .d1{background:hsl(var(--c1))}.d2{background:hsl(var(--c2))}.d3{background:hsl(var(--c3))}
-  /* Tabs */
-  .tabs-list{display:inline-flex;background:hsl(var(--muted));padding:4px;border-radius:var(--radius);gap:2px;flex-wrap:wrap}
-  .tabs-trigger{all:unset;cursor:pointer;padding:6px 14px;border-radius:calc(var(--radius) - 2px);font-size:14px;font-weight:500;color:hsl(var(--muted-foreground))}
-  .tabs-trigger[aria-selected=true]{background:hsl(var(--background));color:hsl(var(--foreground));box-shadow:0 1px 3px rgb(0 0 0 / .1)}
-  .tabs-trigger:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
-  [role=tabpanel][hidden]{display:none}
-  /* Alert */
-  .alert{border:1px solid hsl(var(--border));border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-  .alert-title{font-weight:600;font-size:14px}
-  .alert-desc{font-size:14px;color:hsl(var(--muted-foreground))}
-  /* Progress */
-  .progress{height:8px;background:hsl(var(--secondary));border-radius:999px;overflow:hidden}
-  .progress>div{height:100%;transition:width .3s}
-  /* Accordion (week) */
-  details.week{border-bottom:1px solid hsl(var(--border))}
-  details.week>summary{list-style:none;cursor:pointer;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
-  details.week>summary::-webkit-details-marker{display:none}
-  details.week>summary:hover .wt{text-decoration:underline}
-  .chev{transition:transform .2s;flex:none}
-  details[open]>summary .chev{transform:rotate(180deg)}
-  .week-body{padding:0 0 20px;display:flex;flex-direction:column;gap:16px}
-  /* Day */
-  .day.done{border-color:hsl(var(--c2) / .5)}
-  .day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-  .warm{background:hsl(var(--muted));border-radius:var(--radius);padding:10px 12px;font-size:14px}
-  .age{border:1px solid hsl(var(--border));border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:8px}
-  .age p{font-size:14px}
-  .age .tip{font-size:13px;color:hsl(var(--muted-foreground))}
-  /* Checkbox */
-  label.check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;margin-top:auto;padding-top:4px}
-  label.check input{appearance:none;width:16px;height:16px;border:1px solid hsl(var(--primary));border-radius:4px;display:grid;place-content:center;cursor:pointer;flex:none}
-  label.check input:checked{background:hsl(var(--primary))}
-  label.check input:checked::after{content:"";width:8px;height:4px;border-left:2px solid hsl(var(--primary-foreground));border-bottom:2px solid hsl(var(--primary-foreground));transform:rotate(-45deg) translate(1px,-1px)}
-  label.check input:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
-  /* Textarea */
-  textarea{width:100%;min-height:60px;resize:vertical;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:transparent;color:inherit;padding:8px 12px;font:inherit;font-size:14px}
+  .alert{border:1px solid hsl(var(--border));border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+  .alert-title{font-weight:600;font-size:15px}
+  .alert-desc{font-size:15px;color:hsl(var(--muted-foreground))}
+  .tip{background:hsl(var(--muted));border-radius:var(--radius);padding:10px 12px;font-size:14px;color:hsl(var(--muted-foreground))}
+  textarea{width:100%;min-height:88px;resize:vertical;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:transparent;color:inherit;padding:10px 12px;font:inherit;font-size:16px}
   textarea:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:1px}
-  /* Button */
-  .btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:calc(var(--radius) - 2px);font-size:14px;font-weight:500;border:1px solid hsl(var(--input));background:hsl(var(--background))}
-  .btn:hover{background:hsl(var(--accent))}
-  .btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
-  .sep{height:1px;background:hsl(var(--border));border:0}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid hsl(var(--border));vertical-align:top}
+  label.lbl{font-size:14px;font-weight:500}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:10px 6px;border-bottom:1px solid hsl(var(--border));vertical-align:top}
   th{font-weight:500;color:hsl(var(--muted-foreground))}
-  @media print{.no-print,textarea,label.check{display:none!important}details.week{break-inside:auto}.card{box-shadow:none}.day{break-inside:avoid}}
+  [hidden]{display:none!important}
+  /* Bottom nav */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:hsl(var(--background) / .95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid hsl(var(--border));padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .bottombar-inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+  .bottombar-inner .btn{width:100%}
+  /* Drawer (bottom sheet) */
+  .overlay{position:fixed;inset:0;background:rgb(0 0 0 / .5);z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;left:0;right:0;bottom:0;z-index:50;background:hsl(var(--background));border-top-left-radius:16px;border-top-right-radius:16px;border:1px solid hsl(var(--border));max-height:85dvh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .25s ease;padding-bottom:env(safe-area-inset-bottom)}
+  .drawer.open{transform:none}
+  .drawer-handle{width:48px;height:5px;border-radius:999px;background:hsl(var(--muted));margin:10px auto 4px;flex:none}
+  .drawer-header{padding:8px 16px 12px;max-width:560px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+  .drawer-title{font-size:18px;font-weight:600}
+  .drawer-body{overflow-y:auto;padding:0 16px 16px;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}
+  .wk-label{font-size:13px;font-weight:600;color:hsl(var(--muted-foreground));margin-bottom:8px}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .dbtn{appearance:none;cursor:pointer;aspect-ratio:1;border-radius:calc(var(--radius) - 2px);border:1px solid hsl(var(--input));background:hsl(var(--background));font-size:15px;font-weight:600;display:grid;place-items:center;position:relative;padding:0}
+  .dbtn.done{background:hsl(var(--done));border-color:transparent;color:#fff}
+  .dbtn.current{outline:2px solid hsl(var(--ring));outline-offset:2px}
+  .dbtn.done::after{content:"";position:absolute;top:3px;right:4px;width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+  .legend{display:flex;gap:16px;font-size:13px;color:hsl(var(--muted-foreground))}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:4px;border:1px solid hsl(var(--input));display:inline-block}
+  .sw.done{background:hsl(var(--done));border-color:transparent}
+  .sep{height:1px;background:hsl(var(--border));border:0}
+  .menu-link{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid hsl(var(--border));color:inherit;text-decoration:none;font-weight:500}
+  a{color:inherit}
 </style>
 </head>
 <body>
-<div class="container stack">
-
-  <header class="stack" style="gap:8px">
-    <div class="row"><span class="badge secondary">План на 30 днів</span><span class="badge">~20 хв на день</span></div>
-    <h1>Малюємо разом</h1>
-    <p class="muted">Щоденні заняття малюванням для Луки й Сані (двійнята, 1,5 року), Варвари (майже 5) і Вовки (майже 10) за одним столом: одна тема дня, а завдання для кожного віку своє. Веде дорослий.</p>
-    <div class="row">
-      <span class="badge"><span class="dot d1"></span>Лука і Саня · 1,5 року</span>
-      <span class="badge"><span class="dot d2"></span>Варвара · майже 5</span>
-      <span class="badge"><span class="dot d3"></span>Вовка · майже 10</span>
-    </div>
-  </header>
-
-  <div class="tabs-list no-print" role="tablist">
-    <button class="tabs-trigger" role="tab" aria-selected="true" aria-controls="p-plan" id="t-plan">30 днів</button>
-    <button class="tabs-trigger" role="tab" aria-selected="false" aria-controls="p-guide" id="t-guide">Як займатися</button>
-    <button class="tabs-trigger" role="tab" aria-selected="false" aria-controls="p-ages" id="t-ages">Про кожен вік</button>
+<header class="appbar">
+  <div class="appbar-inner">
+    <button class="btn icon" id="back" aria-label="Назад до уроку" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="appbar-title" id="bar-title">Малюємо разом</div>
+    <button class="btn" id="open-menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Дні</button>
   </div>
+</header>
 
-  <!-- PLAN -->
-  <section role="tabpanel" id="p-plan" aria-labelledby="t-plan" class="stack">
-    <div class="card no-print">
-      <div class="card-header">
-        <div class="card-title">Прогрес</div>
-        <div class="card-description">Галочки й нотатки зберігаються в цьому браузері на цьому пристрої.</div>
-      </div>
-      <div class="card-content stack" id="progress"></div>
-    </div>
-    <div id="weeks"></div>
-    <div class="row no-print">
-      <button class="btn" onclick="window.print()">Друкувати план</button>
-      <button class="btn" id="reset">Скинути всі відмітки</button>
-    </div>
-  </section>
+<main>
+  <!-- LESSON -->
+  <section id="v-lesson" class="stack" style="gap:16px"></section>
 
   <!-- GUIDE -->
-  <section role="tabpanel" id="p-guide" aria-labelledby="t-guide" class="stack" hidden>
+  <section id="v-guide" class="stack" hidden>
+    <h1>Як займатися</h1>
     <div class="card">
       <div class="card-header"><div class="card-title">Як проходить одне заняття (~20 хв)</div></div>
       <div class="card-content">
         <table>
-          <tr><th style="width:110px">Час</th><th>Що робимо</th></tr>
+          <tr><th style="width:72px">Час</th><th>Що робимо</th></tr>
           <tr><td>2–3 хв</td><td><b>Розминка разом.</b> Коротка гра для рук і очей — однакова для всіх.</td></tr>
           <tr><td>12–15 хв</td><td><b>Основне завдання.</b> Тема спільна, завдання своє для кожного віку. Почніть із малюків (їм потрібна допомога на старті), далі дайте інструкцію Варварі, а Вовці — останньому, він уже може почати сам із тексту.</td></tr>
           <tr><td>2–3 хв</td><td><b>Показ і розмова.</b> Кожен розповідає про свій малюнок. Дорослий підписує дату й слова дитини на звороті.</td></tr>
@@ -182,7 +157,8 @@
   </section>
 
   <!-- AGES -->
-  <section role="tabpanel" id="p-ages" aria-labelledby="t-ages" class="stack" hidden>
+  <section id="v-ages" class="stack" hidden>
+    <h1>Про кожен вік</h1>
     <p class="muted">Етапи розвитку дитячого малюнка за Віктором Ловенфельдом. Межі віку приблизні: кожна дитина рухається у своєму темпі.</p>
     <div class="card">
       <div class="card-header"><div class="row"><span class="dot d1"></span><div class="card-title">Лука і Саня · 1,5 року — етап каракулів</div></div></div>
@@ -208,9 +184,33 @@
         <p><b>Як допомагати:</b> пояснюйте, що малювання — це навичка, як їзда на велосипеді, а не талант. Ескіз — легкими лініями, гумка — рідко. Порівнюйте роботу з тим, що було тиждень тому. Хваліть за конкретні прийоми.</p>
       </div>
     </div>
+    <p class="small muted">Джерела: стадії малюнка за V. Lowenfeld, «Creative and Mental Growth» (1947), огляд — <a href="https://www.d.umn.edu/artedu/lowenf.html">University of Minnesota Duluth</a>; поради щодо малюків — <a href="https://extension.psu.edu/programs/betterkidcare/early-care/tip-pages/all/arts-creativity-in-one-year-olds">Penn State Extension</a>, <a href="https://www.pbs.org/parents/learn-grow/age-2/arts/visual-arts">PBS Parents</a>.</p>
   </section>
+</main>
 
-  <footer class="small muted">Джерела: стадії малюнка за V. Lowenfeld, «Creative and Mental Growth» (1947), огляд — <a href="https://www.d.umn.edu/artedu/lowenf.html">University of Minnesota Duluth</a>; поради щодо малюків — <a href="https://extension.psu.edu/programs/betterkidcare/early-care/tip-pages/all/arts-creativity-in-one-year-olds">Penn State Extension</a>, <a href="https://www.pbs.org/parents/learn-grow/age-2/arts/visual-arts">PBS Parents</a>.</footer>
+<nav class="bottombar" id="bottombar">
+  <div class="bottombar-inner">
+    <button class="btn" id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Назад</button>
+    <span class="small muted" id="pos"></span>
+    <button class="btn" id="next">Далі<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-handle"></div>
+  <div class="drawer-header">
+    <div class="drawer-title" id="drawer-title">Оберіть день</div>
+    <button class="btn icon ghost" id="close-menu" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="legend"><span><i class="sw done"></i>Пройдено</span><span><i class="sw"></i>Ще ні</span></div>
+    <div id="day-grid" class="stack" style="gap:18px"></div>
+    <div>
+      <a class="menu-link" href="#guide">Як займатися <span class="muted">›</span></a>
+      <a class="menu-link" href="#ages">Про кожен вік <span class="muted">›</span></a>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -345,50 +345,90 @@ const DAYS = [
   c:["Знову «я у своїй кімнаті», 12 хвилин. Порівняти з днем 1 і обрати 3 найкращі роботи місяця.","Назвіть 3 навички, яких він навчився за місяць."]}
 ];
 
-const KEY="kids-drawing-30-v1";
-const state=JSON.parse(localStorage.getItem(KEY)||"{}");
-const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
-const AGES=[["a","Лука і Саня · 1,5","d1","c1"],["b","Варвара · ~5","d2","c2"],["c","Вовка · ~10","d3","c3"]];
-const esc=s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-const chev='<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
-function render(){
-  const wrap=document.getElementById("weeks");
-  let firstOpen=DAYS.findIndex((d,i)=>!AGES.every(([k])=>state[`${i}${k}`]));
-  if(firstOpen<0)firstOpen=0;
-  wrap.innerHTML=WEEKS.map((wk,wi)=>{
-    const items=DAYS.map((d,i)=>({d,i})).filter(x=>x.d.w===wi);
-    const open=DAYS[firstOpen].w===wi?" open":"";
-    return `<details class="week"${open}><summary><div><div class="wt">${wk.t}</div><div class="small muted" style="font-weight:400">${wk.d}</div></div><div class="row"><span class="badge secondary" data-wk="${wi}"></span>${chev}</div></summary>
-    <div class="week-body">${items.map(({d,i})=>dayHTML(d,i)).join("")}</div></details>`;
+const KEY="kids-drawing-30-v2";
+let st=JSON.parse(localStorage.getItem(KEY)||"null");
+if(!st){ // перенесення старих відміток
+  st={done:{},notes:{},last:null};
+  const old=JSON.parse(localStorage.getItem("kids-drawing-30-v1")||"{}");
+  DAYS.forEach((d,i)=>{if(old[i+"a"]&&old[i+"b"]&&old[i+"c"])st.done[i]=true;if(old["n"+i])st.notes[i]=old["n"+i]});
+}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const KIDS=[["a","Лука і Саня","1,5 року","d1"],["b","Варвара","майже 5","d2"],["c","Вовка","майже 10","d3"]];
+const esc=s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const $=id=>document.getElementById(id);
+const checkSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+let cur=0;
+
+function firstUndone(){const i=DAYS.findIndex((d,i)=>!st.done[i]);return i<0?DAYS.length-1:i}
+
+function renderLesson(){
+  const d=DAYS[cur],done=!!st.done[cur];
+  $("v-lesson").innerHTML=`
+    <div class="stack" style="gap:6px">
+      <div class="small muted">${WEEKS[d.w].t}</div>
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <h1>День ${cur+1}. ${d.title}</h1>
+      </div>
+      ${done?'<span class="badge done" style="align-self:flex-start">✓ Пройдено</span>':''}
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title">Розминка разом</div><div class="card-description">2–3 хвилини, для всіх</div></div>
+      <div class="card-content"><p>${d.warm}</p></div></div>
+    ${KIDS.map(([k,name,age,dot])=>`
+    <div class="card"><div class="card-header"><div class="row"><span class="dot ${dot}"></span><div class="card-title">${name}</div><span class="small muted">· ${age}</span></div></div>
+      <div class="card-content stack" style="gap:10px"><p>${d[k][0]}</p><div class="tip"><b>Порада:</b> ${d[k][1]}</div></div></div>`).join("")}
+    <div class="stack" style="gap:6px">
+      <label class="lbl" for="notes">Нотатки</label>
+      <textarea id="notes" placeholder="Як пройшло, що сподобалось…">${esc(st.notes[cur]||"")}</textarea>
+    </div>
+    ${done
+      ?`<button class="btn lg" id="toggle">Зняти відмітку</button>`
+      :`<button class="btn lg primary" id="toggle">${checkSvg}День пройдено</button>`}
+  `;
+  $("notes").addEventListener("input",e=>{st.notes[cur]=e.target.value;save()});
+  $("toggle").onclick=()=>{
+    if(st.done[cur]){delete st.done[cur];save();renderLesson();renderGrid();return}
+    st.done[cur]=true;save();
+    if(cur<DAYS.length-1)go("#day-"+(cur+2));else{renderLesson();renderGrid()}
+  };
+  $("bar-title").textContent=`День ${cur+1} з ${DAYS.length}`;
+  $("pos").textContent=`${cur+1} / ${DAYS.length}`;
+  $("prev").disabled=cur===0;$("next").disabled=cur===DAYS.length-1;
+}
+
+function renderGrid(){
+  $("day-grid").innerHTML=WEEKS.map((wk,wi)=>{
+    const ids=DAYS.map((d,i)=>i).filter(i=>DAYS[i].w===wi);
+    return `<div><div class="wk-label">${wk.t}</div><div class="days">${ids.map(i=>
+      `<button class="dbtn${st.done[i]?" done":""}${i===cur?" current":""}" data-i="${i}" aria-label="День ${i+1}${st.done[i]?", пройдено":""}" title="${esc(DAYS[i].title)}">${i+1}</button>`).join("")}</div></div>`;
   }).join("");
-  wrap.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",e=>{state[e.target.dataset.k]=e.target.checked;save();update()}));
-  wrap.querySelectorAll("textarea").forEach(t=>t.addEventListener("input",e=>{state[e.target.dataset.k]=e.target.value;save()}));
-  update();
+  $("day-grid").querySelectorAll(".dbtn").forEach(b=>b.onclick=()=>{closeMenu();go("#day-"+(+b.dataset.i+1))});
 }
-function dayHTML(d,i){
-  return `<article class="card day" id="day-${i+1}"><div class="card-header"><div class="day-head"><div><div class="small muted">День ${i+1}</div><h3 class="card-title" style="font-size:18px">${d.title}</h3></div></div></div>
-  <div class="card-content stack" style="gap:12px">
-    <div class="warm"><b>Розминка разом:</b> ${d.warm}</div>
-    <div class="grid3">${AGES.map(([k,label,dot])=>`<div class="age"><span class="badge" style="align-self:flex-start"><span class="dot ${dot}"></span>${label}</span><p>${d[k][0]}</p><p class="tip">Порада: ${d[k][1]}</p>
-      <label class="check"><input type="checkbox" data-k="${i}${k}" ${state[`${i}${k}`]?"checked":""}>Зроблено</label></div>`).join("")}</div>
-    <textarea class="no-print" data-k="n${i}" placeholder="Нотатки дорослого: як пройшло, що сподобалось…">${esc(state["n"+i]||"")}</textarea>
-  </div></article>`;
+
+function openMenu(){renderGrid();$("overlay").classList.add("open");$("drawer").classList.add("open");$("drawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+function closeMenu(){$("overlay").classList.remove("open");$("drawer").classList.remove("open");$("drawer").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+$("open-menu").onclick=openMenu;$("close-menu").onclick=closeMenu;$("overlay").onclick=closeMenu;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+$("drawer").querySelectorAll(".menu-link").forEach(a=>a.addEventListener("click",closeMenu));
+$("prev").onclick=()=>go("#day-"+cur);
+$("next").onclick=()=>go("#day-"+(cur+2));
+$("back").onclick=()=>go("#day-"+(cur+1));
+
+function go(h){if(location.hash===h)route();else location.hash=h}
+function route(){
+  const h=location.hash;
+  const view=h==="#guide"?"guide":h==="#ages"?"ages":"lesson";
+  ["lesson","guide","ages"].forEach(v=>$("v-"+v).hidden=v!==view);
+  $("bottombar").hidden=view!=="lesson";$("back").hidden=view==="lesson";
+  if(view==="lesson"){
+    const m=h.match(/^#day-(\d+)$/);
+    cur=m?Math.min(Math.max(+m[1]-1,0),DAYS.length-1):(st.last??firstUndone());
+    st.last=cur;save();renderLesson();
+  }else $("bar-title").textContent=view==="guide"?"Як займатися":"Про кожен вік";
+  window.scrollTo(0,0);
 }
-function update(){
-  DAYS.forEach((d,i)=>document.getElementById("day-"+(i+1)).classList.toggle("done",AGES.every(([k])=>state[`${i}${k}`])));
-  WEEKS.forEach((wk,wi)=>{const ids=DAYS.map((d,i)=>i).filter(i=>DAYS[i].w===wi);
-    const done=ids.filter(i=>AGES.every(([k])=>state[`${i}${k}`])).length;
-    document.querySelector(`[data-wk="${wi}"]`).textContent=`${done}/${ids.length}`;});
-  document.getElementById("progress").innerHTML=AGES.map(([k,label,dot,c])=>{
-    const n=DAYS.filter((d,i)=>state[`${i}${k}`]).length;
-    return `<div class="stack" style="gap:6px"><div class="row" style="justify-content:space-between"><span class="row small" style="font-weight:500"><span class="dot ${dot}"></span>${label}</span><span class="small muted">${n} з 30</span></div><div class="progress"><div style="width:${n/30*100}%;background:hsl(var(--${c}))"></div></div></div>`}).join("");
-}
-document.getElementById("reset").onclick=()=>{if(confirm("Скинути всі галочки й нотатки? Це не можна скасувати.")){for(const k in state)delete state[k];save();render()}};
-document.querySelectorAll(".tabs-trigger").forEach(t=>t.addEventListener("click",()=>{
-  document.querySelectorAll(".tabs-trigger").forEach(x=>{x.setAttribute("aria-selected",x===t);document.getElementById(x.getAttribute("aria-controls")).hidden=x!==t});
-}));
-render();
+window.addEventListener("hashchange",route);
+route();
 </script>
 </body>
 </html>

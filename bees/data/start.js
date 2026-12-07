@@ -5,10 +5,65 @@ BEES.articles.push(
 { id: "first-year-plan", section: "start", title: "План першого року: грудень 2026 — грудень 2027",
   summary: "Покроковий план для новачка: навчання взимку, закупівля інвентарю, бджоли у квітні–травні, сильні сім'ї замість меду, перша зимівля.",
   tags: ["план","перший рік","новачок","календар","початок"],
+  key: {"stats": [{"value": "2–3", "label": "сім'ї для старту"}, {"value": "серпень", "label": "обробка від кліща"}, {"value": "18–25 кг", "label": "корму на зиму"}], "points": ["Мета першого року — сильні здорові сім'ї, а не мед.", "Бджолопакети чи нуклеуси бронюй у лютому, на кінець квітня — травень.", "Вулики, рамки й вощину готуй у лютому — березні, до приходу бджіл.", "Одразу після взятку в серпні — обробка від кліща; годування закінчи до 20–25 вересня."]},
   body: `
 <p>Цей план розрахований на тебе: у тебе поки нічого немає, ти хочеш 2–5 вуликів для сім'ї, а бджоли з'являться навесні 2027 року. Головна думка першого року проста: <strong>мета — не мед, а сильні здорові сім'ї, що добре перезимують</strong>. Мед буде, якщо пощастить, але гнатися за ним у перший рік — найчастіша причина втрати бджіл.</p>
 
 <div class="callout info"><strong>Скільки сімей брати.</strong> Почни з 2–3 сімей, навіть якщо хочеш 5. Дві сім'ї — мінімум: можна порівнювати їх між собою і підсилити слабку рамкою розплоду з сильної. П'ять сімей у перший рік — забагато для навчання. Докладніше: <a href="#/a/how-many-hives">Скільки вуликів почати</a>.</div>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 244" role="img" aria-label="План першого року по місяцях: з грудня 2026 до грудня 2027">
+<text x="138" y="14" text-anchor="end" font-size="11" fill="var(--muted-foreground)">2026</text>
+<text x="248" y="14" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">2027</text>
+<line x1="122" y1="38" x2="122" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="140" y1="4" x2="140" y2="236" stroke="var(--border)"/>
+<line x1="158" y1="38" x2="158" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="176" y1="38" x2="176" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="194" y1="38" x2="194" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="212" y1="38" x2="212" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="230" y1="38" x2="230" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="248" y1="38" x2="248" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="266" y1="38" x2="266" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="284" y1="38" x2="284" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="302" y1="38" x2="302" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="320" y1="38" x2="320" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="338" y1="38" x2="338" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="356" y1="38" x2="356" y2="236" stroke="var(--border)" stroke-dasharray="3 3"/>
+<text x="131" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">12</text>
+<text x="149" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">1</text>
+<text x="167" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">2</text>
+<text x="185" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">3</text>
+<text x="203" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">4</text>
+<text x="221" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">5</text>
+<text x="239" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">6</text>
+<text x="257" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">7</text>
+<text x="275" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">8</text>
+<text x="293" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">9</text>
+<text x="311" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">10</text>
+<text x="329" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">11</text>
+<text x="347" y="32" text-anchor="middle" font-size="11" fill="var(--foreground)">12</text>
+<text x="6" y="53" font-size="11" fill="var(--foreground)">Навчання</text>
+<rect x="123" y="42" width="34" height="14" rx="3" fill="var(--sky)"/>
+<text x="6" y="75" font-size="11" fill="var(--foreground)">Бронь бджіл</text>
+<rect x="159" y="64" width="16" height="14" rx="3" fill="var(--sky)"/>
+<text x="6" y="97" font-size="11" fill="var(--foreground)">Інвентар, рамки</text>
+<rect x="159" y="86" width="34" height="14" rx="3" fill="var(--sky)"/>
+<text x="6" y="119" font-size="11" fill="var(--foreground)">Точок, документи</text>
+<rect x="177" y="108" width="34" height="14" rx="3" fill="var(--sky)"/>
+<text x="6" y="141" font-size="11" fill="var(--foreground)">Приїзд бджіл</text>
+<rect x="204" y="130" width="25" height="14" rx="3" fill="var(--honey-2)"/>
+<text x="6" y="163" font-size="11" fill="var(--foreground)">Ріст, огляди</text>
+<rect x="231" y="152" width="34" height="14" rx="3" fill="var(--leaf)"/>
+<text x="6" y="185" font-size="11" fill="var(--foreground)">Обробка від кліща</text>
+<rect x="267" y="174" width="16" height="14" rx="3" fill="var(--danger)"/>
+<rect x="321" y="174" width="34" height="14" rx="3" fill="var(--danger)"/>
+<text x="6" y="207" font-size="11" fill="var(--foreground)">Корм на зиму</text>
+<rect x="285" y="196" width="12.4" height="14" rx="3" fill="var(--honey-3)"/>
+<text x="6" y="229" font-size="11" fill="var(--foreground)">Зимівля</text>
+<rect x="303" y="218" width="52" height="14" rx="3" fill="var(--muted-foreground)"/>
+</svg>
+<figcaption>Рік новачка по місяцях. Синє — підготовка без бджіл, жовте — приїзд бджіл, зелене — ріст сім'ї, червоне — обробки від кліща (серпень і безрозплідна наприкінці року), коричневе — осіннє годування до 20–25 вересня, сіре — зимівля.</figcaption>
+</figure>
 
 <h3>Грудень 2026 — січень 2027: вчитися і вирішувати</h3>
 <ul>
@@ -91,6 +146,7 @@ BEES.articles.push(
 
 <div class="callout tip"><strong>Як зрозуміти, що перший рік вдався.</strong> У жовтні 2027 кожна сім'я займає 7–10 вуличок, має молоду матку, 18–25 кг запасів, кліща оброблено у серпні. Навіть без жодного кілограма меду це перемога.</div>
 
+<details class="more"><summary>Детальніше: типові помилки першого року</summary>
 <h3>Типові помилки першого року</h3>
 <ul>
 <li>Купити бджіл, а вулики шукати потім.</li>
@@ -99,56 +155,73 @@ BEES.articles.push(
 <li>Відкласти обробку від кліща на вересень-жовтень.</li>
 <li>Відкривати вулик щодня «подивитися». Повний перелік: <a href="#/a/beginner-mistakes">25 помилок новачка</a>.</li>
 </ul>
+</details>
+
 `},
 
 /* ------------------------------------------------------------------ */
 { id: "beekeeper-year-overview", section: "start", title: "Рік бджолиної сім'ї: короткий огляд",
   summary: "Як сім'я живе протягом року і що в цей час робить пасічник на Середньому Подністров'ї.",
   tags: ["рік","цикл","сезон","календар","огляд"],
+  key: {"stats": [{"value": "+10…+12 °C", "label": "очисний обліт"}, {"value": "40–60 тис.", "label": "бджіл на піку"}, {"value": "18–25 кг", "label": "корму на зиму"}], "points": ["Взимку вулики не відкривай: оглядай ззовні раз на 2–3 тижні.", "Весна — ріст і ревізія, літо — взятки й рої, осінь — кліщ і корм.", "Серпнева обробка від кліща вирішує, чи переживе сім'я зиму.", "На височинах усе на 5–10 днів пізніше, ніж у долині Дністра."]},
   body: `
 <p>Бджолина сім'я живе за річним циклом: взимку тримається клубом, навесні нарощує силу, влітку збирає нектар і роїться, восени готується до зими. Пасічник не керує цим циклом, а допомагає сім'ї вчасно пройти кожен етап. Дати нижче — для Ломачинців і долини Дністра; на височинах усе зсувається на 5–10 днів пізніше.</p>
 
-<figure>
-<svg viewBox="0 0 360 360" role="img" aria-label="Коло року бджолиної сім'ї з чотирма сезонами">
-<circle cx="180" cy="180" r="140" fill="none" stroke="var(--border)" stroke-width="2"/>
-<circle cx="180" cy="180" r="62" fill="var(--muted)" stroke="var(--border)"/>
-<text x="180" y="176" text-anchor="middle" font-size="14" fill="var(--foreground)">Рік</text>
-<text x="180" y="194" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">сім'ї</text>
-<line x1="180" y1="40" x2="180" y2="118" stroke="var(--border)"/>
-<line x1="180" y1="242" x2="180" y2="320" stroke="var(--border)"/>
-<line x1="40" y1="180" x2="118" y2="180" stroke="var(--border)"/>
-<line x1="242" y1="180" x2="320" y2="180" stroke="var(--border)"/>
-<text x="255" y="95" text-anchor="middle" font-size="14" fill="var(--primary)">Весна</text>
-<text x="255" y="113" text-anchor="middle" font-size="11" fill="var(--foreground)">березень–травень</text>
-<text x="255" y="129" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">ріст, перша чистка</text>
-<text x="255" y="250" text-anchor="middle" font-size="14" fill="var(--primary)">Літо</text>
-<text x="255" y="268" text-anchor="middle" font-size="11" fill="var(--foreground)">травень–липень</text>
-<text x="255" y="284" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">взяток, роїння</text>
-<text x="105" y="250" text-anchor="middle" font-size="14" fill="var(--primary)">Осінь</text>
-<text x="105" y="268" text-anchor="middle" font-size="11" fill="var(--foreground)">серпень–жовтень</text>
-<text x="105" y="284" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">кліщ, корм, зимові</text>
-<text x="105" y="95" text-anchor="middle" font-size="14" fill="var(--primary)">Зима</text>
-<text x="105" y="113" text-anchor="middle" font-size="11" fill="var(--foreground)">листопад–лютий</text>
-<text x="105" y="129" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">клуб, спокій</text>
+<figure class="diagram">
+<svg viewBox="0 0 360 360" role="img" aria-label="Коло року: 12 місяців і головна справа пасічника в кожному">
+<path d="M 137.6 21.6 A 164 164 0 0 1 222.4 21.6 L 203.8 91.1 A 92 92 0 0 0 156.2 91.1 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 222.4 21.6 A 164 164 0 0 1 296 64 L 245.1 114.9 A 92 92 0 0 0 203.8 91.1 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 296 64 A 164 164 0 0 1 338.4 137.6 L 268.9 156.2 A 92 92 0 0 0 245.1 114.9 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 338.4 137.6 A 164 164 0 0 1 338.4 222.4 L 268.9 203.8 A 92 92 0 0 0 268.9 156.2 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 338.4 222.4 A 164 164 0 0 1 296 296 L 245.1 245.1 A 92 92 0 0 0 268.9 203.8 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 296 296 A 164 164 0 0 1 222.4 338.4 L 203.8 268.9 A 92 92 0 0 0 245.1 245.1 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 222.4 338.4 A 164 164 0 0 1 137.6 338.4 L 156.2 268.9 A 92 92 0 0 0 203.8 268.9 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 137.6 338.4 A 164 164 0 0 1 64 296 L 114.9 245.1 A 92 92 0 0 0 156.2 268.9 Z" fill="var(--background)" stroke="var(--danger)" stroke-width="2"/>
+<path d="M 64 296 A 164 164 0 0 1 21.6 222.4 L 91.1 203.8 A 92 92 0 0 0 114.9 245.1 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 21.6 222.4 A 164 164 0 0 1 21.6 137.6 L 91.1 156.2 A 92 92 0 0 0 91.1 203.8 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 21.6 137.6 A 164 164 0 0 1 64 64 L 114.9 114.9 A 92 92 0 0 0 91.1 156.2 Z" fill="var(--background)" stroke="var(--border)"/>
+<path d="M 64 64 A 164 164 0 0 1 137.6 21.6 L 156.2 91.1 A 92 92 0 0 0 114.9 114.9 Z" fill="var(--background)" stroke="var(--border)"/>
+<text x="180" y="49" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Січ</text>
+<text x="180" y="64" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">клуб</text>
+<text x="244" y="66.1" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Лют</text>
+<text x="244" y="81.1" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">засів</text>
+<text x="290.9" y="113" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Бер</text>
+<text x="290.9" y="128" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">обліт</text>
+<text x="308" y="177" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Кві</text>
+<text x="308" y="192" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">ревізія</text>
+<text x="290.9" y="241" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Тра</text>
+<text x="290.9" y="256" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">акація</text>
+<text x="244" y="287.9" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Чер</text>
+<text x="244" y="302.9" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">липа</text>
+<text x="180" y="305" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Лип</text>
+<text x="180" y="320" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">соняшник</text>
+<text x="116" y="287.9" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Сер</text>
+<text x="116" y="302.9" text-anchor="middle" font-size="11" fill="var(--danger)">кліщ!</text>
+<text x="69.1" y="241" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Вер</text>
+<text x="69.1" y="256" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">корм</text>
+<text x="52" y="177" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Жов</text>
+<text x="52" y="192" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">утеплити</text>
+<text x="69.1" y="113" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Лис</text>
+<text x="69.1" y="128" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">тиша</text>
+<text x="116" y="66.1" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">Гру</text>
+<text x="116" y="81.1" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">обробка</text>
+<path d="M 17 131.7 A 170 170 0 0 1 297 56.7" fill="none" stroke="var(--sky)" stroke-width="8"/>
+<path d="M 303.3 63 A 170 170 0 0 1 329.4 261.1" fill="none" stroke="var(--leaf)" stroke-width="8"/>
+<path d="M 324.9 268.8 A 170 170 0 0 1 140.3 345.3" fill="none" stroke="var(--honey-2)" stroke-width="8"/>
+<path d="M 131.7 343 A 170 170 0 0 1 14.7 140.3" fill="none" stroke="var(--honey-3)" stroke-width="8"/>
+<circle cx="180" cy="180" r="86" fill="var(--muted)"/>
+<text x="180" y="140" text-anchor="middle" font-size="14" font-weight="600" fill="var(--foreground)">Рік сім'ї</text>
+<rect x="152" y="154" width="12" height="8" rx="2" fill="var(--sky)"/>
+<text x="170" y="162" font-size="12" fill="var(--foreground)">зима</text>
+<rect x="152" y="172" width="12" height="8" rx="2" fill="var(--leaf)"/>
+<text x="170" y="180" font-size="12" fill="var(--foreground)">весна</text>
+<rect x="152" y="190" width="12" height="8" rx="2" fill="var(--honey-2)"/>
+<text x="170" y="198" font-size="12" fill="var(--foreground)">літо</text>
+<rect x="152" y="208" width="12" height="8" rx="2" fill="var(--honey-3)"/>
+<text x="170" y="216" font-size="12" fill="var(--foreground)">осінь</text>
 </svg>
-<figcaption>Чотири етапи року. Цикл іде за годинниковою стрілкою: весна — літо — осінь — зима.</figcaption>
+<figcaption>Рік іде за годинниковою стрілкою від січня вгорі. Зовнішня дуга — пора року (весна переходить у літо в середині травня). Червоним виділено серпень: обробка від кліща вирішує, чи переживе сім'я зиму.</figcaption>
 </figure>
-
-<h3>Зима (листопад — лютий)</h3>
-<p>Бджоли сидять клубом, гріються, повільно з'їдають запаси (у теплі зими Подністров'я — 1–1,5 кг на місяць, більше наприкінці зими). Матка зазвичай не відкладає яєць до кінця січня — лютого. У вулику живуть «зимові» бджоли, що вивелися восени і доживуть до квітня.</p>
-<p><strong>Пасічник:</strong> не відкриває вулики, раз на 2–3 тижні оглядає ззовні, прибирає мертвих бджіл із льотка, стежить за мишами і дятлами. Готує рамки й інвентар.</p>
-
-<h3>Весна (березень — травень)</h3>
-<p>При +10…+12 °C у тіні бджоли роблять очисний обліт. З'являється пилок із ліщини, верби, мати-й-мачухи, далі — абрикоса, алича, черешня, вишня, яблуня. Матка нарощує засів, зимові бджоли поступово відмирають і заміщаються молодими. Наприкінці травня сім'я вже вдвічі-втричі сильніша, ніж у березні.</p>
-<p><strong>Пасічник:</strong> весняна ревізія (<a href="#/a/spring-revision">Весняна ревізія</a>), підгодівля при нестачі корму, розширення гнізда, встановлення надставок перед акацією. Новачок саме в цей час отримує бджіл.</p>
-
-<h3>Літо (травень — липень)</h3>
-<p>Головні взятки регіону: біла акація (у долині Дністра — друга половина травня, 10–14 днів; на височинах — до початку червня), липа (кінець червня — початок липня), соняшник (липень), гречка (липень), різнотрав'я і ріпак (ріпак озимий цвіте раніше — кінець квітня — травень). Сила сім'ї на піку: 40–60 тисяч бджіл. Саме тепер сім'ї роються. Див. <a href="#/a/regional-nectar-flow">Взятки нашого краю</a>.</p>
-<p><strong>Пасічник:</strong> огляди раз на 7–10 днів, протироєві заходи, надставки, відбір запечатаного меду, моніторинг кліща.</p>
-
-<h3>Осінь (серпень — жовтень)</h3>
-<p>Взяток закінчується, сім'я скорочує розплід і виводить зимових бджіл. Від здоров'я цих бджіл (насамперед від рівня кліща в серпні) залежить, чи переживе сім'я зиму.</p>
-<p><strong>Пасічник:</strong> обробка від варроа одразу після відбору меду, захист від крадіжки і шершнів, поповнення запасів до 18–25 кг, збирання гнізда, утеплення: <a href="#/a/autumn-preparation">Осіння підготовка</a>.</p>
 
 <h3>Коротко по місяцях</h3>
 <table>
@@ -166,12 +239,31 @@ BEES.articles.push(
 <tr><td>Грудень</td><td>спокій</td><td>безрозплідна обробка, підсумки</td></tr>
 </tbody>
 </table>
+
+<details class="more"><summary>Детальніше: що відбувається в кожну пору року</summary>
+<h3>Зима (листопад — лютий)</h3>
+<p>Бджоли сидять клубом, гріються, повільно з'їдають запаси (у теплі зими Подністров'я — 1–1,5 кг на місяць, більше наприкінці зими). Матка зазвичай не відкладає яєць до кінця січня — лютого. У вулику живуть «зимові» бджоли, що вивелися восени і доживуть до квітня.</p>
+<p><strong>Пасічник:</strong> не відкриває вулики, раз на 2–3 тижні оглядає ззовні, прибирає мертвих бджіл із льотка, стежить за мишами і дятлами. Готує рамки й інвентар.</p>
+
+<h3>Весна (березень — травень)</h3>
+<p>При +10…+12 °C у тіні бджоли роблять очисний обліт. З'являється пилок із ліщини, верби, мати-й-мачухи, далі — абрикоса, алича, черешня, вишня, яблуня. Матка нарощує засів, зимові бджоли поступово відмирають і заміщаються молодими. Наприкінці травня сім'я вже вдвічі-втричі сильніша, ніж у березні.</p>
+<p><strong>Пасічник:</strong> весняна ревізія (<a href="#/a/spring-revision">Весняна ревізія</a>), підгодівля при нестачі корму, розширення гнізда, встановлення надставок перед акацією. Новачок саме в цей час отримує бджіл.</p>
+
+<h3>Літо (травень — липень)</h3>
+<p>Головні взятки регіону: біла акація (у долині Дністра — друга половина травня, 10–14 днів; на височинах — до початку червня), липа (кінець червня — початок липня), соняшник (липень), гречка (липень), різнотрав'я і ріпак (ріпак озимий цвіте раніше — кінець квітня — травень). Сила сім'ї на піку: 40–60 тисяч бджіл. Саме тепер сім'ї роються. Див. <a href="#/a/regional-nectar-flow">Взятки нашого краю</a>.</p>
+<p><strong>Пасічник:</strong> огляди раз на 7–10 днів, протироєві заходи, надставки, відбір запечатаного меду, моніторинг кліща.</p>
+
+<h3>Осінь (серпень — жовтень)</h3>
+<p>Взяток закінчується, сім'я скорочує розплід і виводить зимових бджіл. Від здоров'я цих бджіл (насамперед від рівня кліща в серпні) залежить, чи переживе сім'я зиму.</p>
+<p><strong>Пасічник:</strong> обробка від варроа одразу після відбору меду, захист від крадіжки і шершнів, поповнення запасів до 18–25 кг, збирання гнізда, утеплення: <a href="#/a/autumn-preparation">Осіння підготовка</a>.</p>
+</details>
 `},
 
 /* ------------------------------------------------------------------ */
 { id: "how-many-hives", section: "start", title: "Скільки вуликів почати і яку систему взяти",
   summary: "Чому новачку краще 2–3 сім'ї, а не одна і не десять, і як не помилитися із системою вулика.",
   tags: ["кількість","вулик","новачок","дадан","рута","система"],
+  key: {"stats": [{"value": "2–3", "label": "сім'ї у 2027"}, {"value": "+1", "label": "запасний вулик"}, {"value": "20–40 хв", "label": "один огляд новачка"}], "points": ["Одна сім'я — без резерву: нема звідки взяти рамку з яйцями чи підсилити слабку.", "Бери систему вулика, поширену в окрузі, і одну на всю пасіку.", "Рамки куплених бджіл мають точно пасувати до твого вулика.", "Навесні 2028 з 2–3 перезимованих сімей можна зробити 4–6 відводками."]},
   body: `
 <h3>Чому не одна сім'я</h3>
 <ul>
@@ -211,7 +303,50 @@ BEES.articles.push(
 { id: "buying-bees", section: "start", title: "Купівля бджіл: пакет, нуклеус, сім'я чи рій",
   summary: "Чим відрізняються бджолопакет, нуклеус, сім'я і рій, як вибрати продавця, що перевірити при отриманні, ціни 2025–2026.",
   tags: ["купівля","бджолопакет","нуклеус","рій","продавець","порода","ціна"],
+  key: {"stats": [{"value": "до 10.05", "label": "найкраще отримати"}, {"value": "20–30 %", "label": "нормальний аванс"}, {"value": "50–150 км", "label": "до пасіки продавця"}], "points": ["Для новачка найкраще — нуклеус, добре — бджолопакет; рій — лише як доповнення.", "Питай конкретно: скільки рамок і розплоду, кг бджіл, рік матки, розмір рамок.", "При отриманні перевір яйця, суцільний розплід, корм і відсутність хвороб.", "Запала печатка з дірочками чи гнилий запах — відмовляйся від цих бджіл."]},
+  illus: [{"src": "img/buying-bees.webp", "alt": "Рамка зі здоровим суцільним запечатаним розплодом, личинками, яйцями і медом у кутах", "prompt": "Реалістична фотографія. Пасічник у світлих рукавицях тримає перед камерою дерев'яну рамку вулика зі світло-коричневим стільником, рамка стоїть вертикально і вміщується в кадр майже повністю. У центрі рамки — суцільний запечатаний робочий розплід: рівні опуклі світло-коричневі воскові кришечки майже без порожніх комірок. Ближче до краю розплоду — відкриті комірки з білими перламутровими личинками, згорнутими літерою С, а в кількох комірках на дні видно по одному тонкому білому яйцю. У верхніх кутах рамки — запечатаний мед під білими восковими кришечками. На рамці спокійно сидять кілька десятків медоносних бджіл, але вони не закривають розплід. М'яке денне світло збоку, фон — розмита зелена трава і вулики пасіки. Чіткий фокус на комірках, природні кольори. Без тексту, без літер, без написів і водяних знаків. Горизонтальний формат 4:3."}],
   body: `
+<figure class="diagram">
+<svg viewBox="0 0 360 224" role="img" aria-label="Порівняння: нуклеус, бджолопакет, сім'я і рій — ціна і придатність для новачка">
+<text x="202" y="16" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Ціна, тис. грн</text>
+<text x="356" y="16" text-anchor="end" font-size="11" fill="var(--muted-foreground)">Для новачка</text>
+<line x1="112" y1="36" x2="112" y2="220" stroke="var(--border)"/>
+<text x="112" y="32" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">0</text>
+<line x1="142" y1="36" x2="142" y2="220" stroke="var(--border)"/>
+<text x="142" y="32" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">1</text>
+<line x1="172" y1="36" x2="172" y2="220" stroke="var(--border)"/>
+<text x="172" y="32" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">2</text>
+<line x1="202" y1="36" x2="202" y2="220" stroke="var(--border)"/>
+<text x="202" y="32" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">3</text>
+<line x1="232" y1="36" x2="232" y2="220" stroke="var(--border)"/>
+<text x="232" y="32" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">4</text>
+<line x1="262" y1="36" x2="262" y2="220" stroke="var(--border)"/>
+<text x="262" y="32" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">5</text>
+<line x1="292" y1="36" x2="292" y2="220" stroke="var(--border)"/>
+<text x="292" y="32" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">6</text>
+<text x="6" y="56" font-size="13" font-weight="600" fill="var(--foreground)">Нуклеус</text>
+<text x="6" y="72" font-size="11" fill="var(--muted-foreground)">3–6 рамок</text>
+<rect x="187" y="52" width="60" height="14" rx="3" fill="var(--honey-2)"/>
+<text x="217" y="78" text-anchor="middle" font-size="11" fill="var(--foreground)">2,5–4,5</text>
+<text x="356" y="63" text-anchor="end" font-size="11" font-weight="600" fill="var(--leaf)">найкраще</text>
+<text x="6" y="100" font-size="13" font-weight="600" fill="var(--foreground)">Бджолопакет</text>
+<text x="6" y="116" font-size="11" fill="var(--muted-foreground)">4 рамки</text>
+<rect x="166" y="96" width="51" height="14" rx="3" fill="var(--honey-2)"/>
+<text x="191.5" y="122" text-anchor="middle" font-size="11" fill="var(--foreground)">1,8–3,5</text>
+<text x="356" y="107" text-anchor="end" font-size="11" font-weight="600" fill="var(--leaf)">добре</text>
+<text x="6" y="144" font-size="13" font-weight="600" fill="var(--foreground)">Сім'я</text>
+<text x="6" y="160" font-size="11" fill="var(--muted-foreground)">8–12 рамок</text>
+<rect x="217" y="140" width="75" height="14" rx="3" fill="var(--honey-2)"/>
+<text x="254.5" y="166" text-anchor="middle" font-size="11" fill="var(--foreground)">3,5–6</text>
+<text x="356" y="151" text-anchor="end" font-size="11" font-weight="600" fill="var(--honey-3)">складніше</text>
+<text x="6" y="188" font-size="13" font-weight="600" fill="var(--foreground)">Рій</text>
+<text x="6" y="204" font-size="11" fill="var(--muted-foreground)">з чужого вулика</text>
+<text x="116" y="195" font-size="11" fill="var(--muted-foreground)">дешево, але все невідомо</text>
+<text x="356" y="195" text-anchor="end" font-size="11" font-weight="600" fill="var(--danger)">ризик</text>
+</svg>
+<figcaption>Орієнтовні ціни 2025–2026 без вулика. Нуклеус дорожчий за пакет, але матка в ньому вже працює; повна сім'я в травні схильна роїтися; у рою невідомі вік матки і здоров'я.</figcaption>
+</figure>
+
 <h3>Що можна купити</h3>
 <table>
 <thead><tr><th>Варіант</th><th>Що це</th><th>Для новачка</th></tr></thead>
@@ -241,6 +376,7 @@ BEES.articles.push(
 </ul>
 <div class="callout warn">Будь обережний з оголошеннями «бджолопакети з доставкою по всій Україні» з передоплатою 100%. Шахрайство з бджолами — реальна проблема. Аванс 20–30% — нормально; повна передоплата незнайомцю — ні.</div>
 
+<details class="more"><summary>Детальніше: ціни 2025–2026</summary>
 <h3>Ціни (орієнтовно, 2025–2026)</h3>
 <table>
 <thead><tr><th>Що</th><th>Ціна, грн</th></tr></thead>
@@ -253,6 +389,7 @@ BEES.articles.push(
 </tbody>
 </table>
 <p><em>Ціни дуже залежать від регіону, зими (після поганої зими все дорожчає), породи і продавця. Перевір актуальні ціни взимку 2027 у місцевих пасічників.</em></p>
+</details>
 
 <h3>Що перевірити при отриманні (5–10 хвилин)</h3>
 <ol>
@@ -269,14 +406,18 @@ BEES.articles.push(
 <h3>Як привезти</h3>
 <p>Детально: <a href="#/a/transporting-bees">Перевезення бджіл</a>. Головне: їхати рано вранці або ввечері, ящик закріплений, вентиляційна сітка відкрита, бджоли не на сонці, з машини одразу на точок.</p>
 
+<details class="more"><summary>Детальніше: чи ловити рої замість купівлі</summary>
 <h3>Чи ловити рої замість купівлі</h3>
 <p>Рій — хороший додатковий спосіб поповнити пасіку (<a href="#/a/catching-swarm">Як зловити рій</a>), але не основа для новачка: ти не знаєш, коли він прилетить, звідки, яка в нього матка і чи він здоровий. Будь-який рій перші тижні тримай окремо від інших вуликів і обов'язково обробляй від кліща: рій без розплоду — найзручніший момент для обробки зареєстрованим препаратом (дотримуйся інструкції препарату; див. <a href="#/a/varroa">Варроатоз</a>).</p>
+</details>
+
 `},
 
 /* ------------------------------------------------------------------ */
 { id: "bee-breeds-choice", section: "start", title: "Яку породу бджіл вибрати на Поділлі",
   summary: "Українська степова, карпатська, карніка, бакфаст: чим відрізняються і що вибрати новачку на Подністров'ї.",
   tags: ["порода","карпатка","українська степова","карніка","бакфаст","матка"],
+  key: {"stats": [{"value": "5–10 км", "label": "радіус сусідніх пасік"}, {"value": "3+ роки", "label": "стара матка"}], "points": ["Головне для новачка — спокійні бджоли і добра зимівля в нашому кліматі.", "Бери породу, яку тримає більшість пасік поруч, — найчастіше карпатку або степову.", "Матка цього або минулого року важливіша за назву породи.", "Злісну сім'ю біля хати перематочи — заміни матку спокійною."]},
   body: `
 <p>Порода впливає на характер (злісність), схильність до роїння, швидкість весняного розвитку і зимостійкість. Для новачка головні критерії: <strong>спокійні бджоли</strong> і <strong>добра зимівля в нашому кліматі</strong>.</p>
 
@@ -291,7 +432,9 @@ BEES.articles.push(
 </tbody>
 </table>
 
+<details class="more"><summary>Детальніше: породне районування</summary>
 <div class="callout info"><strong>Породне районування.</strong> За планом породного районування бджіл України (наказ Мінагрополітики і УААН № 184/82 від 2000 року) Чернівецька область — зона карпатської бджоли; у сусідніх Вінницькій і Хмельницькій областях здавна поширена українська степова. Ломачинці лежать якраз на межі цих зон, тому довкола багато помісей. Районування — це рекомендація для племінної роботи, а не заборона для аматора, але брати районовану породу для новачка найрозумніше.</div>
+</details>
 
 <div class="callout tip"><strong>Порада для Ломачинців.</strong> Бери ту породу, яку тримає більшість пасік у радіусі 5–10 км, найчастіше карпатку або місцеву степову. Трутні сусідніх пасік однаково спаруються з твоїми молодими матками, і привізна порода за 1–2 роки перетвориться на помісь. Помісі першого покоління між далекими породами часто найзліші.</div>
 
@@ -315,9 +458,63 @@ BEES.articles.push(
 { id: "budget-start", section: "start", title: "Бюджет старту: 2 і 4 вулики",
   summary: "Покошторисний розрахунок у гривнях на старт пасіки з 2 і з 4 сімей: обов'язкове і бажане.",
   tags: ["бюджет","гроші","ціни","інвентар","витрати"],
+  key: {"stats": [{"value": "24–47 тис.", "label": "грн на 2 сім'ї"}, {"value": "43–82 тис.", "label": "грн на 4 сім'ї"}, {"value": "0–10 кг", "label": "меду в перший рік"}], "points": ["На одну сім'ю — 9 400–17 650 грн, плюс 5 250–11 500 грн один раз на пасіку.", "Медогонку в перший рік позич: меду може й не бути.", "Не економ на сітці, рукавицях, якості бджіл і препаратах від кліща.", "Б/у вулики й рамки з невідомих пасік не бери: так переносять гнилець."]},
   body: `
 <div class="callout info">Ціни орієнтовні, станом на 2025–2026 роки, у гривнях. Вони сильно залежать від виробника, регіону і сезону: взимку інвентар дешевший і є вибір, навесні все розбирають. Перевір актуальні ціни перед покупкою.</div>
 
+<figure class="diagram">
+<svg viewBox="0 0 360 342" role="img" aria-label="Скільки коштує старт: витрати на одну сім'ю за групами і разом на 2 і 4 сім'ї">
+<text x="6" y="16" font-size="12" font-weight="600" fill="var(--foreground)">На одну сім'ю, тис. грн</text>
+<text x="6" y="36" font-size="12" fill="var(--foreground)">Вулик + 2 надставки</text>
+<rect x="6" y="42" width="276" height="12" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="6" y="42" width="156" height="12" rx="2" fill="var(--honey-2)"/>
+<text x="288" y="52" font-size="11" fill="var(--foreground)">3,9–6,9</text>
+<text x="6" y="70" font-size="12" fill="var(--foreground)">Рамки і вощина</text>
+<rect x="6" y="76" width="176" height="12" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="6" y="76" width="106.4" height="12" rx="2" fill="var(--honey-2)"/>
+<text x="188" y="86" font-size="11" fill="var(--foreground)">2,7–4,4</text>
+<text x="6" y="104" font-size="12" fill="var(--foreground)">Бджоли (пакет чи нуклеус)</text>
+<rect x="6" y="110" width="180" height="12" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="6" y="110" width="80" height="12" rx="2" fill="var(--honey-2)"/>
+<text x="192" y="120" font-size="11" fill="var(--foreground)">2,0–4,5</text>
+<text x="6" y="138" font-size="12" fill="var(--foreground)">Годівниця, цукор, препарати від кліща</text>
+<rect x="6" y="144" width="74" height="12" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="6" y="144" width="34" height="12" rx="2" fill="var(--honey-2)"/>
+<text x="86" y="154" font-size="11" fill="var(--foreground)">0,9–1,9</text>
+<text x="6" y="178" font-size="12" font-weight="600" fill="var(--foreground)">Разом на сім'ю: 9,4–17,7 тис. грн</text>
+<line x1="6" y1="190" x2="354" y2="190" stroke="var(--border)"/>
+<text x="6" y="210" font-size="12" font-weight="600" fill="var(--foreground)">Уся пасіка на старті, тис. грн</text>
+<text x="6" y="230" font-size="12" fill="var(--foreground)">Інвентар на пасіку (один раз)</text>
+<rect x="6" y="236" width="35.8" height="12" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="6" y="236" width="16.3" height="12" rx="2" fill="var(--honey-2)"/>
+<text x="47.8" y="246" font-size="11" fill="var(--foreground)">5,3–11,5</text>
+<text x="6" y="264" font-size="12" fill="var(--foreground)">2 сім'ї разом з інвентарем</text>
+<rect x="6" y="270" width="146.2" height="12" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="6" y="270" width="74.7" height="12" rx="2" fill="var(--honey-2)"/>
+<text x="158.2" y="280" font-size="11" fill="var(--foreground)">24–47</text>
+<text x="6" y="298" font-size="12" fill="var(--foreground)">4 сім'ї разом з інвентарем</text>
+<rect x="6" y="304" width="255.1" height="12" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="6" y="304" width="133.8" height="12" rx="2" fill="var(--honey-2)"/>
+<text x="267.1" y="314" font-size="11" fill="var(--foreground)">43–82</text>
+<rect x="6" y="326" width="14" height="10" rx="2" fill="var(--honey-2)"/>
+<text x="26" y="335" font-size="11" fill="var(--muted-foreground)">дешевий варіант</text>
+<rect x="136" y="326" width="14" height="10" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<text x="156" y="335" font-size="11" fill="var(--muted-foreground)">до дорогого варіанта</text>
+</svg>
+<figcaption>Темна частина смуги — простий варіант (вулики місцевого столяра, пакети від знайомого), світла — скільки додасться з фабричними вуликами і нуклеусами породної пасіки. Верхній блок і нижній мають різний масштаб.</figcaption>
+</figure>
+
+<h3>Підсумок</h3>
+<table>
+<thead><tr><th>Пасіка</th><th>Обов'язкове, грн</th><th>З бажаним, грн</th></tr></thead>
+<tbody>
+<tr><td>2 сім'ї</td><td>24 000 – 47 000</td><td>35 000 – 65 000</td></tr>
+<tr><td>4 сім'ї</td><td>43 000 – 82 000</td><td>55 000 – 100 000</td></tr>
+</tbody>
+</table>
+<p>Розкид великий: нижня межа — прості соснові вулики місцевого столяра і пакети від знайомого пасічника, верхня — фабричні вулики і нуклеуси породної пасіки.</p>
+
+<details class="more"><summary>Детальніше: кошторис на одну сім'ю</summary>
 <h3>Обов'язкове: на кожну сім'ю</h3>
 <table>
 <thead><tr><th>Позиція</th><th>К-сть</th><th>Ціна, грн</th><th>Разом, грн</th></tr></thead>
@@ -334,7 +531,9 @@ BEES.articles.push(
 <tr><td><strong>На одну сім'ю</strong></td><td></td><td></td><td><strong>9 400–17 650</strong></td></tr>
 </tbody>
 </table>
+</details>
 
+<details class="more"><summary>Детальніше: що купити один раз на пасіку</summary>
 <h3>Обов'язкове: один раз на пасіку</h3>
 <table>
 <thead><tr><th>Позиція</th><th>Ціна, грн</th></tr></thead>
@@ -352,17 +551,9 @@ BEES.articles.push(
 <tr><td><strong>Разом</strong></td><td><strong>5 250–11 500</strong></td></tr>
 </tbody>
 </table>
+</details>
 
-<h3>Підсумок</h3>
-<table>
-<thead><tr><th>Пасіка</th><th>Обов'язкове, грн</th><th>З бажаним, грн</th></tr></thead>
-<tbody>
-<tr><td>2 сім'ї</td><td>24 000 – 47 000</td><td>35 000 – 65 000</td></tr>
-<tr><td>4 сім'ї</td><td>43 000 – 82 000</td><td>55 000 – 100 000</td></tr>
-</tbody>
-</table>
-<p>Розкид великий: нижня межа — прості соснові вулики місцевого столяра і пакети від знайомого пасічника, верхня — фабричні вулики і нуклеуси породної пасіки.</p>
-
+<details class="more"><summary>Детальніше: бажане (можна купити пізніше або позичити)</summary>
 <h3>Бажане (можна купити пізніше або позичити)</h3>
 <table>
 <thead><tr><th>Позиція</th><th>Ціна, грн</th><th>Коли знадобиться</th></tr></thead>
@@ -378,6 +569,7 @@ BEES.articles.push(
 <tr><td>Рамкотримач, ящик-переноска для рамок</td><td>300–1 000</td><td>зручність</td></tr>
 </tbody>
 </table>
+</details>
 
 <h3>Як зекономити без шкоди</h3>
 <ul>
@@ -395,6 +587,7 @@ BEES.articles.push(
 { id: "legal-registration", section: "start", title: "Реєстрація пасіки і закон",
   summary: "Ветеринарно-санітарний паспорт пасіки, реєстрація в громаді, розміщення вуликів, відповідальність, повідомлення про обробки пестицидами.",
   tags: ["реєстрація","паспорт пасіки","закон","Держпродспоживслужба","сусіди","пестициди"],
+  key: {"stats": [{"value": "3 доби", "label": "попередження про пестициди"}, {"value": "10 км", "label": "радіус попередження"}, {"value": "2,5 м", "label": "огорожа від сусідів"}], "points": ["Спершу ветеринарно-санітарний паспорт у Держпродспоживслужбі, потім реєстрація в громаді.", "Залиш телефон у старости, щоб отримувати попередження про обробку полів.", "Вулики — не ближче 10 м від межі й чужого житла або за суцільною огорожею.", "Змінені відомості в паспорті подавай на оновлення до 15 травня."]},
   body: `
 <p>Основний документ — Закон України «Про бджільництво». Порядок реєстрації і паспорта пасіки визначають накази Мінагрополітики та роз'яснення Держпродспоживслужби. Нижче — стан на кінець 2026 року. Правила змінюються, тому перед оформленням перевір актуальну інформацію на <a href="https://dpss.gov.ua/diyalnist/bezpechnist-harchovih-produktiv-ta-veterinarna-medicina/bdzhilnytstvo/reiestratsiia-pasiky" target="_blank" rel="noopener">сторінці Держпродспоживслужби про реєстрацію пасіки</a> або в районному управлінні.</p>
 
@@ -448,6 +641,7 @@ BEES.articles.push(
 </ul>
 <p>Детально про вибір місця: <a href="#/a/choosing-apiary-site">Де поставити вулики</a>.</p>
 
+<details class="more"><summary>Детальніше: відповідальність і продаж меду</summary>
 <h3>Відповідальність</h3>
 <ul>
 <li><strong>Цивільна:</strong> якщо твої бджоли покусали сусіда чи його тварин і це пов'язано з порушенням правил розміщення, він може вимагати відшкодування шкоди в суді, а суд — зобов'язати перенести вулики.</li>
@@ -457,6 +651,7 @@ BEES.articles.push(
 
 <h3>Продаж меду</h3>
 <p>Продаж надлишків меду знайомим — звичайна практика. На агропродовольчому ринку з 15 грудня 2024 року продукти бджільництва допускають до продажу лише за наявності ветеринарно-санітарного паспорта пасіки; крім того, мед перевіряють у лабораторії ветеринарно-санітарної експертизи на ринку. Якщо плануєш продавати, спитай у районному управлінні Держпродспоживслужби, які саме документи потрібні зараз.</p>
+</details>
 
 <h3>Чек-лист</h3>
 <ul>
@@ -472,6 +667,8 @@ BEES.articles.push(
 { id: "sting-safety", section: "start", title: "Укуси, алергія і перша допомога",
   summary: "Як зменшити кількість укусів, як відрізнити нормальну реакцію від небезпечної, аптечка, анафілаксія і коли дзвонити 103.",
   tags: ["укус","жало","алергія","анафілаксія","перша допомога","аптечка","103"],
+  key: {"stats": [{"value": "103", "label": "при загальній реакції"}, {"value": "5–30 хв", "label": "розвиток анафілаксії"}, {"value": "10–20 м", "label": "відійти від вулика"}], "points": ["Задишка, набряк губ чи горла, висип по тілу, запаморочення — негайно дзвони 103.", "Жало зішкреби нігтем чи карткою за кілька секунд, потім холод на 10–15 хвилин.", "Таблетка від алергії не зупиняє анафілаксію.", "Колись була загальна реакція — до алерголога ще до приходу бджіл."]},
+  illus: [{"src": "img/sting-safety.webp", "alt": "Як зішкребти жало бджоли зі шкіри пластиковою карткою вбік", "prompt": "Чиста навчальна ілюстрація на білому тлі. Крупний план тильного боку кисті дорослої людини. У шкірі стирчить жало медоносної бджоли з маленьким світлим отруйним мішечком на кінці, навколо місця укусу легке почервоніння. Друга рука тримає звичайну пластикову картку ребром до шкіри і зішкрібає жало вбік, ковзаючи вздовж шкіри; напрям руху показано однією простою сірою стрілкою. Пальці не стискають жало. Стиль: спокійна реалістична медична ілюстрація, природні відтінки шкіри, тонкі акуратні контури, без крові. Без тексту, без літер, без цифр і написів. Горизонтальний формат 4:3."}],
   body: `
 <div class="callout warn"><strong>Дзвони 103 (або 112) негайно</strong>, якщо після укусу з'явилися: утруднене дихання, свист у грудях, набряк губ, язика чи горла, осиплість, кропив'янка по всьому тілу, запаморочення, слабкість, непритомність, блювання, сильний біль у животі. Це може бути анафілаксія — вона розвивається за 5–30 хвилин і загрожує життю.</div>
 
@@ -549,8 +746,50 @@ BEES.articles.push(
 { id: "choosing-apiary-site", section: "start", title: "Де поставити вулики",
   summary: "Сонце, вітер, вода, схил, сусіди і дороги: як вибрати місце для пасіки і куди повернути льотки.",
   tags: ["точок","місце","розміщення","льоток","сусіди","сонце","вітер"],
+  key: {"stats": [{"value": "30–40 см", "label": "висота підставки"}, {"value": "2–3 м", "label": "між вуликами"}, {"value": "до 2 км", "label": "найвигідніший взяток"}], "points": ["Сонце зранку, легка тінь у спеку, захист від північного вітру, сухо.", "Льотки — на південь, південний схід чи схід, від сусідів, стежок і вулиці.", "Перед льотками 5–10 м вільного простору без стежок.", "Не в низині й не в туманах біля самого Дністра."]},
   body: `
 <p>Правильне місце вирішує половину проблем: сухий теплий вулик краще зимує, бджоли менше хворіють і менше турбують сусідів. Переносити вулики потім складно: на малу відстань (до 3 км) бджоли повертаються на старе місце.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 292" role="img" aria-label="План ділянки згори: вулики за живоплотом з півночі, льотки на південь, тінь від дерева, напувалка збоку, хата, межа з сусідом">
+<text x="6" y="16" font-size="11" fill="var(--muted-foreground)">вітер з півночі</text>
+<line x1="100" y1="8" x2="118" y2="24" stroke="var(--muted-foreground)" stroke-width="2"/>
+<polygon points="120,26 112.1,24.3 117.5,18.3" fill="var(--muted-foreground)"/>
+<text x="222" y="20" text-anchor="middle" font-size="11" fill="var(--foreground)">живопліт або паркан ≥ 2,5 м</text>
+<text x="344" y="16" text-anchor="end" font-size="11" font-weight="600" fill="var(--foreground)">Пн</text>
+<line x1="350" y1="26" x2="350" y2="12" stroke="var(--foreground)" stroke-width="2"/>
+<polygon points="350,6 354,13 346,13" fill="var(--foreground)"/>
+<rect x="16" y="28" width="314" height="8" rx="2" fill="var(--leaf)"/>
+<text x="184" y="60" text-anchor="middle" font-size="11" fill="var(--foreground)">вулики через 2–3 м</text>
+<rect x="122" y="70" width="28" height="22" rx="2" fill="var(--honey-2)" stroke="var(--honey-3)"/>
+<rect x="130" y="88" width="12" height="3" fill="var(--honey-3)"/>
+<line x1="136" y1="94" x2="142.1" y2="115.3" stroke="var(--honey-3)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<polygon points="144,122 138.2,116.4 145.9,114.2" fill="var(--honey-3)"/>
+<rect x="170" y="66" width="28" height="22" rx="2" fill="var(--honey-2)" stroke="var(--honey-3)"/>
+<rect x="178" y="84" width="12" height="3" fill="var(--honey-3)"/>
+<line x1="184" y1="90" x2="190.1" y2="111.3" stroke="var(--honey-3)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<polygon points="192,118 186.2,112.4 193.9,110.2" fill="var(--honey-3)"/>
+<rect x="218" y="70" width="28" height="22" rx="2" fill="var(--honey-2)" stroke="var(--honey-3)"/>
+<rect x="226" y="88" width="12" height="3" fill="var(--honey-3)"/>
+<line x1="232" y1="94" x2="238.1" y2="115.3" stroke="var(--honey-3)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<polygon points="240,122 234.2,116.4 241.9,114.2" fill="var(--honey-3)"/>
+<text x="196" y="140" text-anchor="middle" font-size="11" fill="var(--foreground)">льотки на південь, від сусіда</text>
+<text x="196" y="156" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">5–10 м вільно, без стежок</text>
+<text x="60" y="86" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">тінь після обіду</text>
+<circle cx="60" cy="116" r="22" fill="none" stroke="var(--leaf)" stroke-width="2"/>
+<text x="60" y="120" text-anchor="middle" font-size="11" fill="var(--foreground)">дерево</text>
+<text x="290" y="100" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">сонце зранку</text>
+<circle cx="290" cy="120" r="9" fill="var(--honey-2)"/>
+<line x1="346" y1="44" x2="346" y2="288" stroke="var(--muted-foreground)" stroke-dasharray="4 4"/>
+<text x="340" y="168" text-anchor="middle" font-size="11" fill="var(--muted-foreground)" transform="rotate(-90 340 168)">межа з сусідом: вулики за ≥ 10 м</text>
+<rect x="20" y="160" width="40" height="14" rx="3" fill="var(--sky)"/>
+<text x="40" y="190" text-anchor="middle" font-size="11" fill="var(--foreground)">напувалка</text>
+<text x="6" y="204" font-size="11" fill="var(--muted-foreground)">5–20 м від вуликів</text>
+<rect x="16" y="228" width="84" height="56" fill="var(--muted)" stroke="var(--border)"/>
+<text x="58" y="260" text-anchor="middle" font-size="12" fill="var(--foreground)">хата</text>
+</svg>
+<figcaption>Вигляд згори, північ угорі. Вулики в глибині ділянки за високим живоплотом, льотками на південь і від сусіда; зранку сонце, після обіду — тінь від дерева; напувалка збоку, не перед льотками.</figcaption>
+</figure>
 
 <h3>Ідеальне місце</h3>
 <ul>
@@ -564,32 +803,6 @@ BEES.articles.push(
 
 <h3>Куди повертати льотки</h3>
 <p>Найкраще — на південь, південний схід або схід. Узимку льоток не має дивитися на північ і в бік пануючого вітру. Головне правило біля житла: <strong>льотки повернуті від сусідів, стежок, хвіртки і вулиці</strong>.</p>
-
-<figure>
-<svg viewBox="0 0 360 300" role="img" aria-label="Схема розміщення вуликів на присадибній ділянці">
-<rect x="10" y="10" width="340" height="280" fill="none" stroke="var(--border)" stroke-width="2"/>
-<text x="20" y="28" font-size="11" fill="var(--muted-foreground)">межа ділянки</text>
-<rect x="10" y="10" width="340" height="10" fill="var(--muted)"/>
-<text x="180" y="44" text-anchor="middle" font-size="11" fill="var(--foreground)">паркан або живопліт ≥ 2,5 м (північ)</text>
-<rect x="20" y="210" width="80" height="70" fill="var(--muted)" stroke="var(--border)"/>
-<text x="60" y="250" text-anchor="middle" font-size="12" fill="var(--foreground)">хата</text>
-<rect x="135" y="80" width="30" height="24" fill="var(--accent)" stroke="var(--foreground)"/>
-<rect x="190" y="80" width="30" height="24" fill="var(--accent)" stroke="var(--foreground)"/>
-<rect x="245" y="80" width="30" height="24" fill="var(--accent)" stroke="var(--foreground)"/>
-<line x1="150" y1="106" x2="160" y2="140" stroke="var(--primary)" stroke-width="2"/>
-<line x1="205" y1="106" x2="215" y2="140" stroke="var(--primary)" stroke-width="2"/>
-<line x1="260" y1="106" x2="270" y2="140" stroke="var(--primary)" stroke-width="2"/>
-<text x="210" y="158" text-anchor="middle" font-size="11" fill="var(--primary)">льотки на південь / південний схід</text>
-<text x="210" y="72" text-anchor="middle" font-size="11" fill="var(--foreground)">вулики 2–3 м один від одного</text>
-<circle cx="300" cy="220" r="22" fill="none" stroke="var(--muted-foreground)" stroke-dasharray="3 3"/>
-<text x="300" y="224" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">дерево</text>
-<rect x="160" y="230" width="40" height="18" fill="var(--muted)" stroke="var(--border)"/>
-<text x="180" y="268" text-anchor="middle" font-size="11" fill="var(--foreground)">напувалка</text>
-<text x="345" y="150" text-anchor="end" font-size="11" fill="var(--muted-foreground)">сусід ≥ 10 м</text>
-<text x="180" y="288" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">вулиця і хвіртка — позаду льотків або далеко</text>
-</svg>
-<figcaption>Вулики в глибині ділянки, за високою огорожею з півночі, льотками від сусідів і вулиці, з тінню від дерева після обіду.</figcaption>
-</figure>
 
 <h3>Розстановка вуликів</h3>
 <ul>
@@ -629,6 +842,7 @@ BEES.articles.push(
 { id: "water-for-bees", section: "start", title: "Напувалка для бджіл",
   summary: "Скільки води потрібно сім'ї, як зробити просту напувалку і чому вона захищає сусідів.",
   tags: ["вода","напувалка","сусіди","літо","весна"],
+  key: {"stats": [{"value": "1 л+", "label": "води на день у спеку"}, {"value": "5–20 м", "label": "від вуликів"}, {"value": "1 ч. л.", "label": "солі на 10 л"}], "points": ["Постав напувалку до приходу бджіл: вони запам'ятовують перше джерело води.", "На воді мають плавати дощечки чи корки, інакше бджоли тонуть.", "Доливай щодня в спеку, повністю міняй воду раз на тиждень.", "Своя напувалка — головний захист від скарг сусідів."]},
   body: `
 <p>Вода потрібна бджолам для розведення меду при вигодовуванні личинок і для охолодження гнізда в спеку. Сильна сім'я навесні бере 200–300 мл води на день, у спеку — до 1 л і більше. Якщо поруч немає води, бджоли літатимуть до сусідської бочки, басейну, напувалки для курей чи мокрої білизни. Це найчастіша причина скарг сусідів.</p>
 
@@ -666,6 +880,7 @@ BEES.articles.push(
 { id: "neighbours-and-bees", section: "start", title: "Бджоли і сусіди",
   summary: "Як тримати бджіл у селі й не зіпсувати стосунки з сусідами: огорожа, вода, миролюбні бджоли, мед у подарунок.",
   tags: ["сусіди","село","конфлікт","огорожа","безпека"],
+  key: {"stats": [{"value": "2,5 м", "label": "огорожа від сусідів"}], "points": ["Поговори з сусідами до приходу бджіл і спитай про алергію в родині.", "Огорожа, своя напувалка і лише миролюбні сім'ї.", "Попроси сусідів попереджати про обприскування і не бризкати сад під час цвітіння.", "Банка меду восени працює краще за будь-які аргументи."]},
   body: `
 <p>Більшість конфліктів через бджіл виникає не через закон, а через побут: бджола в чужій бочці, укус дитини, рій на сусідській груші. Ось що реально працює.</p>
 
@@ -678,7 +893,7 @@ BEES.articles.push(
 
 <h3>П'ять правил тихої пасіки</h3>
 <ol>
-<li><strong>Огорожа 2–2,5 м</strong> між вуликами і сусідами: бджоли піднімаються над нею і летять високо.</li>
+<li><strong>Огорожа не нижче 2,5 м</strong> між вуликами і сусідами: бджоли піднімаються над нею і летять високо.</li>
 <li><strong>Своя напувалка</strong> з весни (<a href="#/a/water-for-bees">Напувалка</a>).</li>
 <li><strong>Лише миролюбні сім'ї.</strong> Злісну перематочи одразу.</li>
 <li><strong>Протироєві заходи.</strong> Рій на сусідському дереві лякає людей (<a href="#/a/swarm-prevention">Протироєві заходи</a>).</li>
@@ -700,6 +915,7 @@ BEES.articles.push(
 { id: "transporting-bees", section: "start", title: "Перевезення бджіл",
   summary: "Як безпечно привезти бджолопакет, нуклеус чи сім'ю: підготовка, час доби, вентиляція, перші години на точку.",
   tags: ["перевезення","транспорт","бджолопакет","нуклеус","кочівля"],
+  key: {"stats": [{"value": "20–30 хв", "label": "на сонці — загибель"}, {"value": "20–60 хв", "label": "спокою перед льотком"}, {"value": "3 км", "label": "мінімум від продавця"}], "points": ["Їдь рано вранці (до 9:00) або ввечері (після 19:00).", "Вентиляційна сітка відкрита, рамки закріплені, ящик ніколи не на сонці.", "Гудуть і висять грудкою на сітці — злегка обприскай сітку водою.", "З машини — одразу на постійне місце; пересади того ж вечора або зранку."]},
   body: `
 <p>Бджоли в закритому ящику швидко перегріваються: за 20–30 хвилин на сонці в машині сім'я може загинути («запарка»). Тому головне в перевезенні — <strong>прохолода, вентиляція і відсутність трясіння</strong>.</p>
 
@@ -739,6 +955,7 @@ BEES.articles.push(
 { id: "installing-bees", section: "start", title: "Заселення бджолопакета і нуклеуса у вулик",
   summary: "Покроково: як пересадити рамки в постійний вулик, як зібрати гніздо, як годувати перші тижні і коли робити перший огляд.",
   tags: ["заселення","бджолопакет","нуклеус","перший огляд","діафрагма"],
+  key: {"stats": [{"value": "1:1", "label": "сироп"}, {"value": "7–10 днів", "label": "до першого огляду"}, {"value": "2–4 см", "label": "льоток"}], "points": ["Переставляй рамки в тому ж порядку: розплід у центрі, корм з краю, далі діафрагма.", "Перший тиждень гніздо не розбирай, лише доливай сироп.", "Яйця на першому огляді — матка працює.", "Сироп не давай, якщо стоїть магазинна надставка."]},
   body: `
 <h3>Що підготувати</h3>
 <ul>
@@ -760,16 +977,16 @@ BEES.articles.push(
 <li>Льоток — 2–4 см, щоб маленька сім'я могла захищатися від крадіжок.</li>
 </ol>
 
-<figure>
+<figure class="diagram">
 <svg viewBox="0 0 360 200" role="img" aria-label="Схема гнізда після заселення бджолопакета">
 <rect x="20" y="30" width="320" height="130" fill="none" stroke="var(--border)" stroke-width="2"/>
 <text x="180" y="22" text-anchor="middle" font-size="12" fill="var(--foreground)">Вигляд вулика зверху</text>
-<rect x="34" y="40" width="20" height="110" fill="var(--muted)" stroke="var(--foreground)"/>
-<rect x="60" y="40" width="20" height="110" fill="var(--accent)" stroke="var(--foreground)"/>
-<rect x="86" y="40" width="20" height="110" fill="var(--primary)" stroke="var(--foreground)"/>
-<rect x="112" y="40" width="20" height="110" fill="var(--primary)" stroke="var(--foreground)"/>
-<rect x="138" y="40" width="20" height="110" fill="var(--accent)" stroke="var(--foreground)"/>
-<rect x="164" y="40" width="20" height="110" fill="var(--muted)" stroke="var(--foreground)"/>
+<rect x="34" y="40" width="20" height="110" fill="var(--honey-2)" stroke="var(--foreground)"/>
+<rect x="60" y="40" width="20" height="110" fill="var(--honey-1)" stroke="var(--foreground)"/>
+<rect x="86" y="40" width="20" height="110" fill="var(--honey-3)" stroke="var(--foreground)"/>
+<rect x="112" y="40" width="20" height="110" fill="var(--honey-3)" stroke="var(--foreground)"/>
+<rect x="138" y="40" width="20" height="110" fill="var(--honey-1)" stroke="var(--foreground)"/>
+<rect x="164" y="40" width="20" height="110" fill="var(--honey-2)" stroke="var(--foreground)"/>
 <rect x="192" y="36" width="6" height="118" fill="var(--foreground)"/>
 <text x="250" y="90" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">порожньо,</text>
 <text x="250" y="106" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">годівниця</text>
@@ -796,8 +1013,10 @@ BEES.articles.push(
 
 <div class="callout warn"><strong>Не годуй сиропом, якщо поставлена магазинна надставка</strong> — сироп потрапить у мед. Молодій сім'ї на старті надставка зазвичай не потрібна.</div>
 
+<details class="more"><summary>Детальніше: заселення рою чи безрамкового пакета</summary>
 <h3>Заселення рою чи безрамкового пакета</h3>
 <p>Рій або бджоли без рамок висипають у вулик на 4–6 рамок з вощиною, матку в клітці підвішують між рамками або випускають разом з роєм. Льоток відкривають через кілька годин або наступного ранку. Годувати починають на 2-й день (перший день бджоли витрачають мед, принесений у зобиках), далі 3–5 днів, поки відбудовують стільники. Поки немає розплоду, це найкращий момент обробити рій від кліща. Детально — <a href="#/a/catching-swarm">Як зловити рій</a>.</p>
+</details>
 
 <h3>Типові помилки</h3>
 <ul>
@@ -812,6 +1031,7 @@ BEES.articles.push(
 { id: "apiary-notebook", section: "start", title: "Журнал пасіки: що записувати",
   summary: "Прості записи після кожного огляду і обробки: шаблон, який допоможе бачити проблеми вчасно.",
   tags: ["журнал","записи","огляд","облік","шаблон"],
+  key: {"stats": [{"value": "2–3 роки", "label": "до власного календаря взятку"}], "points": ["Пронумеруй кожен вулик.", "Записуй одразу після огляду: яйця чи матка, розплід, корм, маточники, що зробив.", "Обробки записуй з препаратом, дозою і датою — їх вносять у паспорт пасіки.", "Відмічай початок цвітіння акації, липи, соняшнику біля себе."]},
   body: `
 <p>Пам'ять підводить уже на третьому вулику. Записи після кожного огляду — це найдешевший інструмент новачка. Вони показують, як росте сім'я, коли зникла матка, скільки дали меду і чим обробляли.</p>
 
@@ -853,8 +1073,69 @@ BEES.articles.push(
 { id: "time-commitment", section: "start", title: "Скільки часу забирає пасіка",
   summary: "Реалістичний розклад робіт для 2–5 вуликів по сезонах і що не можна відкладати.",
   tags: ["час","розклад","робота","сезон","планування"],
+  key: {"stats": [{"value": "3–5 год", "label": "на тиждень у травні–червні"}, {"value": "0,5–2 год", "label": "на тиждень узимку"}, {"value": "7–9 днів", "label": "між оглядами на рої"}], "points": ["Огляди на роїння з середини квітня до кінця червня — кожні 7–9 днів.", "Обробку від кліща в серпні не відкладай.", "Осіннє годування закінчи до 20–25 вересня.", "Відпустку плануй не на травень і не на серпень."]},
   body: `
 <p>Бджільництво — це не щоденна робота, а робота в певні терміни, які не можна перенести. Пропущений тиждень у травні може коштувати рою, пропущений серпень — сім'ї.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 204" role="img" aria-label="Годин на тиждень по місяцях для 3 сімей: найбільше в травні й червні">
+<text x="6" y="18" font-size="11" fill="var(--muted-foreground)">Годин на тиждень (3 сім'ї)</text>
+<line x1="30" y1="160" x2="354" y2="160" stroke="var(--border)"/>
+<text x="24" y="164" text-anchor="end" font-size="11" fill="var(--muted-foreground)">0</text>
+<line x1="30" y1="136" x2="354" y2="136" stroke="var(--border)"/>
+<text x="24" y="140" text-anchor="end" font-size="11" fill="var(--muted-foreground)">1</text>
+<line x1="30" y1="112" x2="354" y2="112" stroke="var(--border)"/>
+<text x="24" y="116" text-anchor="end" font-size="11" fill="var(--muted-foreground)">2</text>
+<line x1="30" y1="88" x2="354" y2="88" stroke="var(--border)"/>
+<text x="24" y="92" text-anchor="end" font-size="11" fill="var(--muted-foreground)">3</text>
+<line x1="30" y1="64" x2="354" y2="64" stroke="var(--border)"/>
+<text x="24" y="68" text-anchor="end" font-size="11" fill="var(--muted-foreground)">4</text>
+<line x1="30" y1="40" x2="354" y2="40" stroke="var(--border)"/>
+<text x="24" y="44" text-anchor="end" font-size="11" fill="var(--muted-foreground)">5</text>
+<rect x="35" y="112" width="17" height="36" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="35" y="148" width="17" height="12" fill="var(--honey-2)"/>
+<text x="43.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Січ</text>
+<rect x="62" y="112" width="17" height="36" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="62" y="148" width="17" height="12" fill="var(--honey-2)"/>
+<text x="70.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Лют</text>
+<rect x="89" y="112" width="17" height="24" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="89" y="136" width="17" height="24" fill="var(--honey-2)"/>
+<text x="97.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Бер</text>
+<rect x="116" y="112" width="17" height="24" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="116" y="136" width="17" height="24" fill="var(--honey-2)"/>
+<text x="124.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Кві</text>
+<rect x="143" y="40" width="17" height="48" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="143" y="88" width="17" height="72" fill="var(--honey-2)"/>
+<text x="151.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Тра</text>
+<rect x="170" y="40" width="17" height="48" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="170" y="88" width="17" height="72" fill="var(--honey-2)"/>
+<text x="178.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Чер</text>
+<rect x="197" y="64" width="17" height="48" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="197" y="112" width="17" height="48" fill="var(--honey-2)"/>
+<text x="205.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Лип</text>
+<rect x="224" y="88" width="17" height="24" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="224" y="112" width="17" height="48" fill="var(--honey-2)"/>
+<text x="232.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Сер</text>
+<rect x="251" y="88" width="17" height="24" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="251" y="112" width="17" height="48" fill="var(--honey-2)"/>
+<text x="259.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Вер</text>
+<rect x="278" y="136" width="17" height="24" fill="var(--honey-2)"/>
+<text x="286.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Жов</text>
+<rect x="305" y="112" width="17" height="36" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="305" y="148" width="17" height="12" fill="var(--honey-2)"/>
+<text x="313.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Лис</text>
+<rect x="332" y="112" width="17" height="36" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<rect x="332" y="148" width="17" height="12" fill="var(--honey-2)"/>
+<text x="340.5" y="176" text-anchor="middle" font-size="11" fill="var(--foreground)">Гру</text>
+<text x="165" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">пік: огляди на рої</text>
+<text x="232.5" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="var(--danger)">кліщ</text>
+<rect x="30" y="186" width="12" height="10" rx="2" fill="var(--honey-2)"/>
+<text x="46" y="195" font-size="11" fill="var(--muted-foreground)">звичайний тиждень</text>
+<rect x="170" y="186" width="12" height="10" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<text x="186" y="195" font-size="11" fill="var(--muted-foreground)">напружений тиждень</text>
+</svg>
+<figcaption>Скільки годин на тиждень забирають 3 сім'ї в новачка. Травень і червень — найбільше роботи; день відкачки меду в липні — окремо.</figcaption>
+</figure>
 
 <h3>Орієнтовні затрати часу (3 сім'ї, новачок)</h3>
 <table>
@@ -873,7 +1154,7 @@ BEES.articles.push(
 <ul>
 <li>Огляди на роїння з середини квітня до кінця червня — кожні 7–9 днів.</li>
 <li>Обробка від кліща в серпні.</li>
-<li>Осіннє годування — закінчити до кінця вересня.</li>
+<li>Осіннє годування — закінчити до 20–25 вересня.</li>
 <li>Перевірка корму наприкінці березня.</li>
 </ul>
 
@@ -884,6 +1165,7 @@ BEES.articles.push(
 { id: "beginner-mistakes", section: "start", title: "25 помилок новачка і як їх уникнути",
   summary: "Найчастіші помилки першого-другого року: від купівлі бджіл до зимівлі, з порадою, як зробити правильно.",
   tags: ["помилки","новачок","поради","зимівля","кліщ","роїння"],
+  key: {"stats": [{"value": "7–10 днів", "label": "між оглядами"}, {"value": "+15…16 °C", "label": "для огляду"}, {"value": "18–25 кг", "label": "корму на зиму"}], "points": ["Почни з 2–3 сімей і системи вулика, поширеної в окрузі.", "Кліщ є в кожній сім'ї: перевіряй тричі за сезон, обробляй одразу після меду.", "Мед з гнізда не чіпай; відкачуй лише запечатані на 2/3 рамки з надставок.", "Сироп — лише без надставок; слабкі сім'ї об'єднуй у вересні."]},
   body: `
 <p>Більшість сімей у новачків гинуть не від екзотичних хвороб, а від кількох простих помилок: кліщ, голод, слабкість восени, роїння. Ось перелік, перевірений досвідом багатьох пасічників.</p>
 
@@ -927,7 +1209,7 @@ BEES.articles.push(
 
 <h3>Осінь і зима</h3>
 <ol start="23">
-<li><strong>Мало корму на зиму.</strong> → 18–25 кг у гнізді, годування закінчити до кінця вересня (<a href="#/a/winter-stores">Зимові запаси</a>).</li>
+<li><strong>Мало корму на зиму.</strong> → 18–25 кг у гнізді, годування закінчити до 20–25 вересня (<a href="#/a/winter-stores">Зимові запаси</a>).</li>
 <li><strong>Слаба сім'я йде в зиму сама.</strong> → Об'єднуй слабкі сім'ї у вересні (<a href="#/a/uniting-colonies">Об'єднання</a>).</li>
 <li><strong>Відкривати вулики взимку.</strong> Клуб розпадається. → Взимку лише слухати і чистити льоток, захищати від мишей (<a href="#/a/wintering">Зимівля</a>).</li>
 </ol>
@@ -939,6 +1221,7 @@ BEES.articles.push(
 { id: "learning-resources", section: "start", title: "Як навчитися бджільництву",
   summary: "Наставник, спілки, книжки, курси і відео українською: як вчитися і як фільтрувати поради.",
   tags: ["навчання","книжки","спілка","наставник","курси","відео"],
+  key: {"stats": [{"value": "10+ років", "label": "досвіду в наставника"}, {"value": "2–3", "label": "огляди з наставником"}], "points": ["Знайди місцевого наставника і сходи з ним на 2–3 огляди ще до своїх бджіл.", "Перевіряй рік видання книжок: дані про препарати швидко застарівають.", "Поради з відео звіряй зі своїм кліматом, системою вулика й інструкцією препарату.", "Першого року тримайся однієї послідовної методики."]},
   body: `
 <h3>1. Місцевий наставник — найцінніше</h3>
 <p>Знайди пасічника в Ломачинцях, сусідніх селах чи Сокирянах з 10+ роками досвіду і живими сім'ями щовесни. Попроси дозволу прийти на 2–3 огляди навесні 2027 ще до приходу своїх бджіл. Ти побачиш те, чого не дасть книжка: як пахне здорова сім'я, як звучить безматкова, як виглядають яйця.</p>
@@ -948,6 +1231,7 @@ BEES.articles.push(
 <li>Записуй, що і чому він робить.</li>
 </ul>
 
+<details class="more"><summary>Детальніше: спілки, курси, книжки</summary>
 <h3>2. Спілки і об'єднання пасічників</h3>
 <p>В Україні є всеукраїнські та обласні об'єднання пасічників, у районах бувають осередки. Вони проводять семінари, виставки-ярмарки, діляться інформацією про обробки полів. Спитай у районному управлінні Держпродспоживслужби або в громаді, які об'єднання діють у Чернівецькій області та в сусідніх Могилів-Подільському і Кам'янець-Подільському районах.</p>
 
@@ -964,6 +1248,7 @@ BEES.articles.push(
 <li>Офіційні роз'яснення Держпродспоживслужби (<a href="https://dpss.gov.ua" target="_blank" rel="noopener">dpss.gov.ua</a>) — про реєстрацію, хвороби, отруєння.</li>
 <li>Перевіряй рік видання: дані про препарати від кліща в книжках 10–20-річної давності часто застарілі.</li>
 </ul>
+</details>
 
 <h3>5. Відео і групи в мережі</h3>
 <p>Є чимало українськомовних YouTube-каналів пасічників і груп у Facebook та Telegram. Вони корисні, щоб побачити роботу руками, але:</p>
@@ -999,6 +1284,7 @@ BEES.articles.push(
 { id: "beginner-faq", section: "start", title: "Часті запитання новачка",
   summary: "Короткі відповіді: чи можна без костюма, коли перший мед, чи треба годувати, що робити, якщо сім'я загинула.",
   tags: ["запитання","FAQ","новачок","мед","зимівля"],
+  key: {"stats": [{"value": "5–15 кг", "label": "перший мед у кращому разі"}, {"value": "до 1 року", "label": "мед дітям не дають"}], "points": ["Перший мед — у кращому разі в липні; добрий урожай з другого року.", "Сітку на обличчя носять усі; новачку — повний захист.", "Від кліща обробляй двічі: у серпні й пізньої осені без розплоду.", "Сім'я загинула — закрий льоток і з'ясуй причину; при підозрі на хворобу клич ветлікаря."]},
   body: `
 <h4>Коли я отримаю перший мед?</h4>
 <p>Від пакета, купленого в травні, — у кращому разі 5–15 кг з липи чи соняшнику в липні, і лише якщо сім'я дуже сильна. Нормально, якщо в перший рік меду немає. Добрий урожай — з другого року.</p>
@@ -1046,6 +1332,7 @@ BEES.articles.push(
 { id: "arrival-day-checklist", section: "start", title: "Чек-лист: день приїзду бджіл",
   summary: "Що має бути готове на точку і в машині до дня, коли ти забираєш бджіл, і що зробити в перші 24 години.",
   tags: ["чек-лист","бджолопакет","нуклеус","заселення","підготовка"],
+  key: {"stats": [{"value": "7–14 днів", "label": "до приїзду все готово"}, {"value": "20–60 хв", "label": "спокою перед льотком"}, {"value": "7–10 днів", "label": "до повного огляду"}], "points": ["Вулики на місцях, пофарбовані щонайменше 2–3 тижні тому, напувалка з водою.", "У продавця перевір кожну рамку і розмір рамок.", "Пересади рамки того ж вечора або зранку в тому ж порядку, дай сироп 1:1.", "Ознаки гнильцю на рамках продавця — не бери цих бджіл навіть після передоплати."]},
   body: `
 <p>День, коли привозиш бджіл, — найнапруженіший у першому сезоні. Все, що можна зробити заздалегідь, зроби за тиждень. Тоді в сам день лишиться тільки дорога і пересадка рамок.</p>
 

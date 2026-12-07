@@ -5,6 +5,7 @@ BEES.articles.push(
 { id: "health-basics", section: "health", title: "Здоров'я пасіки: з чого почати",
   summary: "Головні загрози для бджіл у нашій місцевості, базові правила профілактики, ветеринарні документи і куди звертатися.",
   tags: ["здоров'я","профілактика","ветеринар","паспорт пасіки","хвороби"],
+  key: {"stats": [{"value": "4", "label": "підрахунки кліща на рік"}, {"value": "до 15.08", "label": "літня обробка"}, {"value": "2–3", "label": "нові рамки щороку"}], "points": ["Головна загроза — кліщ варроа: без контролю сім'я гине на 1–3-й рік.", "Лікуй одразу після останнього відбору меду, вдруге — у листопаді–грудні без розплоду.", "Купуй бджіл лише з ветдокументами, не бери чужих стільників і меду.", "Гнилець, акарапідоз, масову загибель бджіл не приховуй — повідом ветслужбу."]},
   body: `
 <p>Більшість сімей у новачків гине не від екзотичних хвороб, а від однієї причини: <strong>кліща варроа і вірусів, які він переносить</strong>. Друге місце — голод і слабкість восени, третє — отруєння пестицидами. Тому цей розділ побудовано за важливістю: спочатку варроа, потім заразні хвороби розплоду, потім шкідники.</p>
 
@@ -46,7 +47,7 @@ BEES.articles.push(
 
 <div class="callout warn"><strong>Хвороби, про які ти зобов'язаний повідомити ветеринарну службу:</strong> американський і європейський гнилець, акарапідоз (трахейний кліщ), малий вуликовий жук, кліщ тропілелапс, а також будь-яку нетипову масову загибель бджіл, зокрема через ймовірне отруєння. Перелік хвороб, що підлягають повідомленню, затверджено наказом Мінагрополітики № 473 від 18.07.2022; актуальну редакцію уточнюй у районній ветлікарні. Приховувати не можна: це загрожує пасікам усього села.</div>
 
-<h3>Аптечка пасічника на першому році</h3>
+<details class="more"><summary>Детальніше: аптечка пасічника на першому році</summary>
 <ul>
 <li>Клейкий (піддонний) вкладиш під сітчасте дно або білий картон, змазаний вазеліном, — для підрахунку осипу кліща.</li>
 <li>Банка 0,5 л з кришкою-сіткою, цукрова пудра або спирт — для перевірки на 300 бджолах.</li>
@@ -55,6 +56,7 @@ BEES.articles.push(
 <li>Сірники, дерев'яні зубочистки — для тесту на гнилець.</li>
 <li>Маркер, журнал або нотатки в телефоні.</li>
 </ul>
+</details>
 
 <h3>Типові помилки новачка</h3>
 <ul>
@@ -68,8 +70,65 @@ BEES.articles.push(
 { id: "disease-quick-diagnosis", section: "health", title: "Швидка діагностика: симптом → причина → що робити",
   summary: "Таблиця для пасіки: що бачиш у вулику або біля льотка, що це може бути і перший крок.",
   tags: ["діагностика","симптоми","розплід","мертві бджоли","таблиця"],
+  key: {"stats": [{"value": "2–3 см", "label": "нитка при гнильці"}, {"value": "50–60", "label": "бджіл на аналіз"}, {"value": "1–2 см", "label": "льоток при злодійстві"}], "points": ["Скручені крила — це кліщ: рахуй і лікуй негайно.", "Запалі темні кришечки й нитка 2–3 см — не переносити рамки, кликати ветслужбу.", "Сотні свіжих мертвих бджіл за день — ймовірне отруєння: фото, нічого не прибирати.", "Незрозуміле — сфотографуй усю рамку і комірки зблизька при денному світлі."]},
   body: `
 <p>Ця таблиця — для швидкого рішення просто біля вулика. Вона не замінює лабораторію: якщо підозрюєш гнилець або отруєння, переходь за посиланням і дій за інструкцією. Кілька симптомів часто мають спільну причину — найчастіше це варроа і віруси.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 286" role="img" aria-label="Шість найчастіших симптомів і перший крок для кожного">
+<text x="87" y="14" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Що бачиш</text>
+<text x="271" y="14" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Що робити</text>
+<rect x="4" y="24" width="166" height="36" rx="6" fill="var(--muted)" stroke="var(--border)"/>
+<rect x="186" y="24" width="170" height="36" rx="6" fill="var(--background)" stroke="var(--danger)" stroke-width="2"/>
+<text x="87" y="39" text-anchor="middle" font-size="11" fill="var(--foreground)">Скручені крила,</text>
+<text x="87" y="53" text-anchor="middle" font-size="11" fill="var(--foreground)">бджоли не літають</text>
+<text x="271" y="39" text-anchor="middle" font-size="11" fill="var(--foreground)">Кліщ варроа:</text>
+<text x="271" y="53" text-anchor="middle" font-size="11" fill="var(--foreground)">рахуй і лікуй негайно</text>
+<line x1="171" y1="42" x2="178" y2="42" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="178,38 185,42 178,46" fill="var(--muted-foreground)"/>
+<rect x="4" y="68" width="166" height="36" rx="6" fill="var(--muted)" stroke="var(--border)"/>
+<rect x="186" y="68" width="170" height="36" rx="6" fill="var(--background)" stroke="var(--danger)" stroke-width="2"/>
+<text x="87" y="83" text-anchor="middle" font-size="11" fill="var(--foreground)">Запалі темні кришечки</text>
+<text x="87" y="97" text-anchor="middle" font-size="11" fill="var(--foreground)">з дірочками</text>
+<text x="271" y="83" text-anchor="middle" font-size="11" fill="var(--foreground)">Тест сірником; нитка</text>
+<text x="271" y="97" text-anchor="middle" font-size="11" fill="var(--foreground)">2–3 см → ветслужба</text>
+<line x1="171" y1="86" x2="178" y2="86" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="178,82 185,86 178,90" fill="var(--muted-foreground)"/>
+<rect x="4" y="112" width="166" height="36" rx="6" fill="var(--muted)" stroke="var(--border)"/>
+<rect x="186" y="112" width="170" height="36" rx="6" fill="var(--background)" stroke="var(--danger)" stroke-width="2"/>
+<text x="87" y="127" text-anchor="middle" font-size="11" fill="var(--foreground)">Сотні свіжих мертвих</text>
+<text x="87" y="141" text-anchor="middle" font-size="11" fill="var(--foreground)">бджіл за день</text>
+<text x="271" y="127" text-anchor="middle" font-size="11" fill="var(--foreground)">Отруєння: не прибирай,</text>
+<text x="271" y="141" text-anchor="middle" font-size="11" fill="var(--foreground)">фото, ветслужба</text>
+<line x1="171" y1="130" x2="178" y2="130" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="178,126 185,130 178,134" fill="var(--muted-foreground)"/>
+<rect x="4" y="156" width="166" height="36" rx="6" fill="var(--muted)" stroke="var(--border)"/>
+<rect x="186" y="156" width="170" height="36" rx="6" fill="var(--background)" stroke="var(--honey-2)" stroke-width="2"/>
+<text x="87" y="171" text-anchor="middle" font-size="11" fill="var(--foreground)">Білі або чорні тверді</text>
+<text x="87" y="185" text-anchor="middle" font-size="11" fill="var(--foreground)">«камінці» в комірках</text>
+<text x="271" y="171" text-anchor="middle" font-size="11" fill="var(--foreground)">Аскосфероз: стисни</text>
+<text x="271" y="185" text-anchor="middle" font-size="11" fill="var(--foreground)">гніздо, утепли, висуши</text>
+<line x1="171" y1="174" x2="178" y2="174" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="178,170 185,174 178,178" fill="var(--muted-foreground)"/>
+<rect x="4" y="200" width="166" height="36" rx="6" fill="var(--muted)" stroke="var(--border)"/>
+<rect x="186" y="200" width="170" height="36" rx="6" fill="var(--background)" stroke="var(--honey-2)" stroke-width="2"/>
+<text x="87" y="215" text-anchor="middle" font-size="11" fill="var(--foreground)">Коричневі плями калу</text>
+<text x="87" y="229" text-anchor="middle" font-size="11" fill="var(--foreground)">на рамках, взимку</text>
+<text x="271" y="215" text-anchor="middle" font-size="11" fill="var(--foreground)">Пронос: 50–60 бджіл</text>
+<text x="271" y="229" text-anchor="middle" font-size="11" fill="var(--foreground)">на аналіз у лабораторію</text>
+<line x1="171" y1="218" x2="178" y2="218" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="178,214 185,218 178,222" fill="var(--muted-foreground)"/>
+<rect x="4" y="244" width="166" height="36" rx="6" fill="var(--muted)" stroke="var(--border)"/>
+<rect x="186" y="244" width="170" height="36" rx="6" fill="var(--background)" stroke="var(--sky)" stroke-width="2"/>
+<text x="87" y="259" text-anchor="middle" font-size="11" fill="var(--foreground)">Вулик порожній,</text>
+<text x="87" y="273" text-anchor="middle" font-size="11" fill="var(--foreground)">мед є, мертвих мало</text>
+<text x="271" y="259" text-anchor="middle" font-size="11" fill="var(--foreground)">Колапс від кліща:</text>
+<text x="271" y="273" text-anchor="middle" font-size="11" fill="var(--foreground)">перевір інші вулики</text>
+<line x1="171" y1="262" x2="178" y2="262" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="178,258 185,262 178,266" fill="var(--muted-foreground)"/>
+</svg>
+<figcaption>Червона рамка — діяти сьогодні. Решта симптомів — у таблицях нижче.</figcaption>
+</figure>
 
 <h3>Розплід</h3>
 <table>
@@ -103,7 +162,7 @@ BEES.articles.push(
 </tbody>
 </table>
 
-<h3>У вулику і навколо</h3>
+<details class="more"><summary>Детальніше: у вулику і навколо</summary>
 <table>
 <thead><tr><th>Що бачиш</th><th>Можлива причина</th><th>Перший крок</th></tr></thead>
 <tbody>
@@ -114,6 +173,7 @@ BEES.articles.push(
 <tr><td>Дірки в стінках вулика взимку</td><td>Дятел</td><td>Сітка на зиму</td></tr>
 </tbody>
 </table>
+</details>
 
 <div class="callout tip"><strong>Сфотографуй.</strong> При будь-якому незрозумілому симптомі зроби фото рамки при денному світлі (вся рамка + крупний план комірок). Це допоможе ветеринару чи досвідченому пасічнику і стане записом у журналі.</div>
 ` },
@@ -122,19 +182,96 @@ BEES.articles.push(
 { id: "varroa", section: "health", title: "Варроатоз (кліщ варроа)",
   summary: "Біологія кліща, шкода і віруси, річна стратегія боротьби для аматорської пасіки та огляд дозволених методів лікування.",
   tags: ["кліщ","варроа","обробка","вароатоз","віруси","лікування"],
+  key: {"stats": [{"value": "1–3", "label": "роки до загибелі сім'ї"}, {"value": "до 15.08", "label": "головна літня обробка"}, {"value": "3–4 тижні", "label": "кліщ подвоюється"}], "points": ["Кліщ є в кожному вулику — питання лише в тому, скільки його.", "Мета — очистити сім'ю до виведення зимових бджіл, що починається з середини серпня.", "Влітку — мурашина кислота або тимол, узимку без розплоду — щавлева.", "Обробляй усі сім'ї одночасно і рахуй кліща до і після обробки."]},
+  illus: [{"src": "img/varroa.webp", "alt": "Кліщі варроа на білих лялечках трутнів і на спинці бджоли, поруч бджола зі скрученими крилами", "prompt": "Реалістична макрофотографія, горизонтальний формат 4:3. На світло-коричневому восковому стільнику лежать чотири білі лялечки трутнів з фіолетовими очима, щойно витягнуті з розкритих комірок; на трьох лялечках чітко видно овальних червоно-коричневих кліщів варроа завбільшки з головку шпильки (близько 1,5 мм), пласких, ширших, ніж довгих, схожих на крихітних крабиків. Поруч на стільнику стоїть доросла медоносна бджола, на її черевці між сегментами сидить один такий самий кліщ. Ліворуч у кадрі — молода бджола зі скрученими, зморщеними короткими крилами. М'яке розсіяне денне світло, різкий фокус на кліщах, природні кольори, тло розмите. Без тексту, без літер, без цифр, без стрілок, без підписів і водяних знаків."}],
   body: `
 <p><strong>Varroa destructor</strong> — зовнішній кліщ-паразит медоносної бджоли. Він є на кожній пасіці України, і питання не в тому, чи він у тебе є, а в тому, скільки його. Сім'я, яку не лікують, у нашому кліматі зазвичай гине на 1–3-й рік. Тому боротьба з варроа — головна ветеринарна робота пасічника.</p>
 
-<h3>Як виглядає і як живе кліщ</h3>
+<figure class="diagram">
+<svg viewBox="0 0 360 198" role="img" aria-label="Розвиток робочої і трутневої комірки по днях і момент, коли кліщ заходить під печатку">
+<text x="4" y="50" font-size="11" fill="var(--foreground)">Робоча</text>
+<text x="4" y="63" font-size="11" fill="var(--foreground)">комірка</text>
+<circle cx="162.0" cy="30" r="4" fill="var(--danger)"/>
+<line x1="162.0" y1="34" x2="162.0" y2="42" stroke="var(--danger)" stroke-width="1.5"/>
+<text x="170" y="34" font-size="11" fill="var(--foreground)">кліщ заходить</text>
+<rect x="70.0" y="42" width="34.5" height="22" fill="var(--muted)" stroke="var(--border)"/>
+<rect x="104.5" y="42" width="69.0" height="22" fill="var(--background)" stroke="var(--honey-2)"/>
+<rect x="173.5" y="42" width="138.0" height="22" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<text x="87.25" y="57" text-anchor="middle" font-size="11" fill="var(--foreground)">яйце</text>
+<text x="139.0" y="57" text-anchor="middle" font-size="11" fill="var(--foreground)">личинка</text>
+<text x="242.5" y="57" text-anchor="middle" font-size="11" fill="var(--foreground)">печатка 12 днів</text>
+<text x="311.5" y="80" text-anchor="end" font-size="11" fill="var(--muted-foreground)">вихід: 1–1,5 нової самки кліща</text>
+<text x="4" y="118" font-size="11" fill="var(--foreground)">Трутнева</text>
+<text x="4" y="131" font-size="11" fill="var(--foreground)">комірка</text>
+<circle cx="162.0" cy="98" r="4" fill="var(--danger)"/>
+<line x1="162.0" y1="102" x2="162.0" y2="110" stroke="var(--danger)" stroke-width="1.5"/>
+<text x="170" y="102" font-size="11" fill="var(--foreground)">кліщ заходить</text>
+<rect x="70.0" y="110" width="34.5" height="22" fill="var(--muted)" stroke="var(--border)"/>
+<rect x="104.5" y="110" width="80.5" height="22" fill="var(--background)" stroke="var(--honey-2)"/>
+<rect x="185.0" y="110" width="161.0" height="22" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<text x="87.25" y="125" text-anchor="middle" font-size="11" fill="var(--foreground)">яйце</text>
+<text x="144.75" y="125" text-anchor="middle" font-size="11" fill="var(--foreground)">личинка</text>
+<text x="265.5" y="125" text-anchor="middle" font-size="11" fill="var(--foreground)">печатка 14 днів</text>
+<text x="346.0" y="148" text-anchor="end" font-size="11" fill="var(--muted-foreground)">вихід: 2–2,5 нової самки кліща</text>
+<line x1="70.0" y1="158" x2="346.0" y2="158" stroke="var(--muted-foreground)"/>
+<line x1="70.0" y1="158" x2="70.0" y2="162" stroke="var(--muted-foreground)"/>
+<text x="70.0" y="174" text-anchor="middle" font-size="11" fill="var(--foreground)">0</text>
+<line x1="104.5" y1="158" x2="104.5" y2="162" stroke="var(--muted-foreground)"/>
+<text x="104.5" y="174" text-anchor="middle" font-size="11" fill="var(--foreground)">3</text>
+<line x1="173.5" y1="158" x2="173.5" y2="162" stroke="var(--muted-foreground)"/>
+<text x="173.5" y="174" text-anchor="middle" font-size="11" fill="var(--foreground)">9</text>
+<line x1="311.5" y1="158" x2="311.5" y2="162" stroke="var(--muted-foreground)"/>
+<text x="311.5" y="174" text-anchor="middle" font-size="11" fill="var(--foreground)">21</text>
+<line x1="346.0" y1="158" x2="346.0" y2="162" stroke="var(--muted-foreground)"/>
+<text x="346.0" y="174" text-anchor="middle" font-size="11" fill="var(--foreground)">24</text>
+<text x="208" y="190" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">дні від відкладання яйця</text>
+</svg>
+<figcaption>Кліщ залазить у робочу комірку приблизно за добу до запечатування, у трутневу — за 2 доби, і розмножується під кришечкою. У трутневій комірці печатка довша — тому там виходить удвічі більше нових кліщів.</figcaption>
+</figure>
+
+<details class="more"><summary>Детальніше: як виглядає і як живе кліщ</summary>
 <ul>
 <li>Самка: овальна, червоно-коричнева, ширина близько 1,6 мм, довжина 1,1 мм — видно неозброєним оком, схожа на крихітного краба. Самці світлі, дрібні, живуть лише в комірці.</li>
 <li><strong>Форетична фаза</strong>: самка 4–10 днів сидить на дорослій бджолі (між сегментами черевця) і харчується жировим тілом бджоли.</li>
-<li><strong>Розмноження</strong>: самка залазить у комірку з личинкою перед запечатуванням (у робочу — приблизно за добу, у трутневу — за 2 доби). Під кришечкою відкладає 5–6 яєць. З робочої комірки виходять у середньому 1–1,5 нової плідної самки, з трутневої — 2–2,5. Тому кліщ <strong>у 8–10 разів охочіше заходить у трутневий розплід</strong>.</li>
+<li><strong>Розмноження</strong>: самка залазить у комірку з личинкою перед запечатуванням (у робочу — приблизно за добу, у трутневу — за 2 доби). Під кришечкою відкладає 5–6 яєць. З робочої комірки виходять у середньому 1–1,5 нової плідної самки, з трутневої — 2–2,5. Крім того, кліщ <strong>у 8–10 разів охочіше заходить у трутневий розплід</strong>.</li>
 <li>Поки є розплід, 60–80% кліщів сидять під кришечками, де їх не дістає більшість препаратів.</li>
 </ul>
+</details>
 
 <h3>Як росте кількість кліщів за рік</h3>
 <p>Популяція кліща подвоюється приблизно кожні 3–4 тижні, поки є розплід. Приклад для одного вулика:</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 178" role="img" aria-label="Як росте кількість кліщів в одному вулику з березня до вересня без лікування">
+<text x="4" y="14" font-size="11" fill="var(--muted-foreground)">Кліщів в одному вулику (приблизно)</text>
+<line x1="142.5" y1="22" x2="142.5" y2="156" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="205.0" y1="22" x2="205.0" y2="156" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="267.5" y1="22" x2="267.5" y2="156" stroke="var(--border)" stroke-dasharray="3 3"/>
+<line x1="330.0" y1="22" x2="330.0" y2="156" stroke="var(--border)" stroke-dasharray="3 3"/>
+<text x="4" y="38" font-size="11" fill="var(--foreground)">Березень</text>
+<rect x="80" y="26" width="3.1200000000000045" height="16" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<text x="89.12" y="38" font-size="11" fill="var(--foreground)">50–100</text>
+<text x="4" y="64" font-size="11" fill="var(--foreground)">Травень</text>
+<rect x="80" y="52" width="12.5" height="16" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<text x="98.5" y="64" font-size="11" fill="var(--foreground)">200–400</text>
+<text x="4" y="90" font-size="11" fill="var(--foreground)">Липень</text>
+<rect x="80" y="78" width="62.5" height="16" rx="2" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<text x="148.5" y="90" font-size="11" fill="var(--foreground)">1000–2000</text>
+<text x="4" y="116" font-size="11" fill="var(--foreground)">Серпень</text>
+<rect x="80" y="104" width="125.0" height="16" rx="2" fill="var(--honey-1)" stroke="var(--danger)"/>
+<text x="211.0" y="116" font-size="11" fill="var(--foreground)">2000–4000</text>
+<text x="4" y="142" font-size="11" fill="var(--foreground)">Вересень</text>
+<rect x="80" y="130" width="250.0" height="16" rx="2" fill="var(--honey-1)" stroke="var(--danger)"/>
+<text x="324" y="142" text-anchor="end" font-size="11" fill="var(--foreground)">4000–8000 без лікування</text>
+<line x1="80" y1="156" x2="330" y2="156" stroke="var(--muted-foreground)"/>
+<text x="80.0" y="170" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">0</text>
+<text x="142.5" y="170" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">2000</text>
+<text x="205.0" y="170" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">4000</text>
+<text x="267.5" y="170" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">6000</text>
+<text x="330.0" y="170" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">8000</text>
+</svg>
+<figcaption>Поки є розплід, кліщів стає вдвічі більше кожні 3–4 тижні. Червона рамка — зимові бджоли вже під загрозою.</figcaption>
+</figure>
+<details class="more"><summary>Детальніше: таблиця по місяцях</summary>
 <table>
 <thead><tr><th>Місяць</th><th>Кліщів (приблизно)</th><th>Стан</th></tr></thead>
 <tbody>
@@ -145,6 +282,7 @@ BEES.articles.push(
 <tr><td>Вересень без лікування</td><td>4000–8000</td><td>Скручені крила, сім'я зникає</td></tr>
 </tbody>
 </table>
+</details>
 <p>Влітку бджіл стає менше, а кліщів більше, тому відсоток ураження росте особливо швидко в серпні–вересні. До того ж кліщі приходять із сусідніх пасік разом із бджолами-злодійками та трутнями («реінвазія»), особливо у вересні.</p>
 
 <h3>Чим шкодить</h3>
@@ -167,6 +305,7 @@ BEES.articles.push(
 </ol>
 
 <h3>Дозволені методи: короткий огляд</h3>
+<details class="more"><summary>Детальніше: порівняння методів</summary>
 <table>
 <thead><tr><th>Діюча речовина</th><th>Коли</th><th>Плюси / мінуси</th></tr></thead>
 <tbody>
@@ -178,6 +317,7 @@ BEES.articles.push(
 <tr><td>Вирізання трутневого розплоду, переривання розплоду</td><td>Травень–липень</td><td>Без хімії; потребує дисципліни</td></tr>
 </tbody>
 </table>
+</details>
 <p>Докладно, з дозами і правилами безпеки:</p>
 <ul>
 <li><a href="#/a/varroa-oxalic-acid">Щавлева кислота: полив і сублімація</a></li>
@@ -216,32 +356,62 @@ BEES.articles.push(
 { id: "varroa-monitoring", section: "health", title: "Підрахунок кліща: спирт, цукрова пудра, осип",
   summary: "Як порахувати рівень зараження на 300 бджолах і за природним осипом, пороги для дій за сезонами.",
   tags: ["кліщ","варроа","моніторинг","цукрова пудра","спирт","осип","поріг"],
+  key: {"stats": [{"value": "300", "label": "бджіл у пробі"}, {"value": "÷ 3", "label": "кліщів = % ураження"}, {"value": "< 1%", "label": "після обробки"}], "points": ["Бджіл бери з рамки з відкритим розплодом, але спершу переконайся, що там немає матки.", "Улітку понад 2% — готуй обробку, понад 3% — знімай магазини і лікуй негайно.", "Через 2–3 тижні після обробки має бути менше 1%, інакше — повторна обробка.", "Рахуй кожну сім'ю окремо і записуй дату, вулик і результат."]},
   body: `
 <p>Підрахунок кліща — найважливіша навичка пасічника після огляду. Він відповідає на два питання: <strong>чи потрібна обробка зараз</strong> і <strong>чи подіяла обробка</strong>. Є три способи. Для новачка найкращий — цукрова пудра (бджоли виживають) або спирт (найточніше).</p>
 
 <h3>Спосіб 1. Перевірка 300 бджіл (спирт або цукрова пудра)</h3>
 <p>Береш близько 300 бджіл <strong>з рамки з відкритим розплодом</strong> (там кліщів найбільше), рахуєш кліщів, ділиш на 3 — отримуєш відсоток ураження.</p>
 
-<figure>
-<svg viewBox="0 0 360 200" role="img" aria-label="Банка з бджолами і сітчастою кришкою для підрахунку кліща">
-  <rect x="40" y="40" width="90" height="130" rx="10" fill="none" stroke="var(--foreground)" stroke-width="2"/>
-  <rect x="36" y="28" width="98" height="14" rx="3" fill="var(--muted)" stroke="var(--foreground)" stroke-width="1.5"/>
-  <line x1="44" y1="35" x2="126" y2="35" stroke="var(--muted-foreground)" stroke-dasharray="3 3"/>
-  <line x1="40" y1="120" x2="130" y2="120" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 3"/>
-  <rect x="42" y="120" width="86" height="48" rx="8" fill="var(--accent)" opacity="0.6"/>
-  <text x="140" y="124" font-size="12" fill="var(--foreground)">мітка ≈120 мл</text>
-  <text x="140" y="140" font-size="11" fill="var(--muted-foreground)">≈300 бджіл</text>
-  <text x="140" y="38" font-size="12" fill="var(--foreground)">кришка-сітка</text>
-  <text x="140" y="52" font-size="11" fill="var(--muted-foreground)">комірка 3–4 мм</text>
-  <ellipse cx="255" cy="170" rx="70" ry="14" fill="none" stroke="var(--foreground)" stroke-width="2"/>
-  <circle cx="235" cy="168" r="3" fill="var(--primary)"/>
-  <circle cx="255" cy="172" r="3" fill="var(--primary)"/>
-  <circle cx="272" cy="166" r="3" fill="var(--primary)"/>
-  <text x="200" y="195" font-size="11" fill="var(--muted-foreground)">біла тарілка: кліщі видно</text>
-  <path d="M135 165 Q170 150 190 165" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5"/>
-  <text x="14" y="190" font-size="11" fill="var(--muted-foreground)">кліщів ÷ 3 = % ураження</text>
+<figure class="diagram">
+<svg viewBox="0 0 360 258" role="img" aria-label="Проба на 300 бджолах у чотири кроки і пороги, коли обробляти">
+<line x1="61" y1="24" x2="113" y2="24" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="113,20 120,24 113,28" fill="var(--muted-foreground)"/>
+<line x1="151" y1="24" x2="203" y2="24" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="203,20 210,24 203,28" fill="var(--muted-foreground)"/>
+<line x1="241" y1="24" x2="293" y2="24" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<polygon points="293,20 300,24 293,28" fill="var(--muted-foreground)"/>
+<circle cx="45" cy="24" r="14" fill="var(--honey-1)" stroke="var(--honey-2)" stroke-width="1.5"/>
+<text x="45" y="29" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1</text>
+<circle cx="135" cy="24" r="14" fill="var(--honey-1)" stroke="var(--honey-2)" stroke-width="1.5"/>
+<text x="135" y="29" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">2</text>
+<circle cx="225" cy="24" r="14" fill="var(--honey-1)" stroke="var(--honey-2)" stroke-width="1.5"/>
+<text x="225" y="29" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">3</text>
+<circle cx="315" cy="24" r="14" fill="var(--honey-1)" stroke="var(--honey-2)" stroke-width="1.5"/>
+<text x="315" y="29" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">4</text>
+<text x="45" y="56" text-anchor="middle" font-size="11" fill="var(--foreground)">300 бджіл</text>
+<text x="45" y="70" text-anchor="middle" font-size="11" fill="var(--foreground)">з рамки</text>
+<text x="45" y="84" text-anchor="middle" font-size="11" fill="var(--foreground)">з розплодом</text>
+<text x="135" y="56" text-anchor="middle" font-size="11" fill="var(--foreground)">спирт</text>
+<text x="135" y="70" text-anchor="middle" font-size="11" fill="var(--foreground)">або цукрова</text>
+<text x="135" y="84" text-anchor="middle" font-size="11" fill="var(--foreground)">пудра</text>
+<text x="225" y="56" text-anchor="middle" font-size="11" fill="var(--foreground)">закрити,</text>
+<text x="225" y="70" text-anchor="middle" font-size="11" fill="var(--foreground)">трусити</text>
+<text x="225" y="84" text-anchor="middle" font-size="11" fill="var(--foreground)">1–2 хв</text>
+<text x="315" y="56" text-anchor="middle" font-size="11" fill="var(--foreground)">кліщів ÷ 3</text>
+<text x="315" y="70" text-anchor="middle" font-size="11" fill="var(--foreground)">= % ураження</text>
+<text x="4" y="112" font-size="12" font-weight="600" fill="var(--foreground)">Пороги для проби 300 бджіл</text>
+<text x="4" y="130" font-size="11" fill="var(--muted-foreground)">Квітень–травень; вересень після обробки</text>
+<rect x="20" y="136" width="80" height="14" fill="var(--leaf)"/>
+<rect x="100" y="136" width="240" height="14" fill="var(--honey-2)"/>
+<text x="60" y="164" text-anchor="middle" font-size="11" fill="var(--foreground)">норма</text>
+<text x="220" y="164" text-anchor="middle" font-size="11" fill="var(--foreground)">понад 1% — дій</text>
+<text x="4" y="186" font-size="11" fill="var(--muted-foreground)">Червень — липень, до головної обробки</text>
+<rect x="20" y="192" width="160" height="14" fill="var(--leaf)"/>
+<rect x="180" y="192" width="80" height="14" fill="var(--honey-2)"/>
+<rect x="260" y="192" width="80" height="14" fill="var(--danger)"/>
+<text x="100" y="220" text-anchor="middle" font-size="11" fill="var(--foreground)">спостерігай</text>
+<text x="220" y="220" text-anchor="middle" font-size="11" fill="var(--foreground)">готуй</text>
+<text x="220" y="233" text-anchor="middle" font-size="11" fill="var(--foreground)">обробку</text>
+<text x="300" y="220" text-anchor="middle" font-size="11" fill="var(--foreground)">лікуй</text>
+<text x="300" y="233" text-anchor="middle" font-size="11" fill="var(--foreground)">негайно</text>
+<text x="20" y="252" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">0%</text>
+<text x="100" y="252" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">1%</text>
+<text x="180" y="252" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">2%</text>
+<text x="260" y="252" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">3%</text>
+<text x="340" y="252" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">4%</text>
 </svg>
-<figcaption>Банка 0,5 л з міткою на ≈120 мл і кришкою-сіткою. Кліщів висипають на білу тарілку.</figcaption>
+<figcaption>Банка 0,5 л з міткою ≈120 мл (≈300 бджіл) і кришкою-сіткою; кліщів висипають на білу тарілку. Внизу — шкала відсотка ураження.</figcaption>
 </figure>
 
 <h4>Як відібрати 300 бджіл</h4>
@@ -270,13 +440,14 @@ BEES.articles.push(
 <li>Порахуй кліщів.</li>
 </ol>
 
-<h3>Спосіб 2. Природний осип на піддоні</h3>
+<details class="more"><summary>Детальніше: спосіб 2 — природний осип на піддоні</summary>
 <p>Під сітчасте дно вставляють білий вкладиш, змащений тонким шаром вазеліну чи олії (щоб кліщі не розносилися мурахами). Через 3–7 днів рахують кліщів і ділять на кількість днів. Метод зручний, не потребує відкривати вулик, але менш точний: на осип впливають сила сім'ї, кількість розплоду, погода.</p>
 <ul>
 <li>Вкладиш ставлять на 3–7 днів, не довше: інакше сміття ховає кліщів.</li>
 <li>Рахуй з лупою: молоді світлі кліщі теж рахуються.</li>
 <li>Після будь-якої обробки осип показує, скільки кліщів загинуло, — це оцінка ефективності.</li>
 </ul>
+</details>
 
 <h3>Пороги: коли діяти</h3>
 <table>
@@ -310,6 +481,7 @@ BEES.articles.push(
 { id: "varroa-oxalic-acid", section: "health", title: "Щавлева кислота: полив і сублімація",
   summary: "Зимова обробка у безрозплідний період: дози за інструкціями ЄС, температура, захист пасічника.",
   tags: ["щавлева кислота","сублімація","полив","варроа","зимова обробка"],
+  key: {"stats": [{"value": "5 мл", "label": "на вулицю (полив)"}, {"value": "2,3 г", "label": "на вулик (сублімація)"}, {"value": "+3…+8 °C", "label": "для поливу"}], "points": ["Діє лише без запечатаного розплоду: тоді 90–95%, з розплодом — лише 30–50%.", "У Ломачинцях — кінець листопада — грудень, у теплі роки до середини січня.", "Лише один полив за безрозплідний період, розчин теплий, точно за вкладишем.", "Сублімація — тільки в респіраторі P3 / A2P3 і щільних окулярах."]},
   body: `
 <p>Щавлева кислота — природна органічна кислота, яка є в щавлі, шпинаті й у невеликій кількості в меду. Кліщ до неї не виробляє стійкості. У ЄС зареєстровані препарати на її основі, наприклад <strong>Api-Bioxal</strong> (порошок для поливу і сублімації) та <strong>Oxybee</strong> (розчин для поливу). В Україні купуй препарат щавлевої кислоти, зареєстрований як ветеринарний, і дій за його вкладишем.</p>
 
@@ -324,7 +496,7 @@ BEES.articles.push(
 
 <h3>Метод 1. Полив (капання сиропом)</h3>
 <p>Розчин кислоти в цукровому сиропі виливають шприцом або дозатором на бджіл у кожну вулицю між рамками. Бджоли передають його одна одній, і кліщі гинуть протягом кількох днів.</p>
-<h4>Дози за інструкціями ЄС</h4>
+<details class="more"><summary>Детальніше: дози за інструкціями ЄС</summary>
 <table>
 <thead><tr><th>Що</th><th>Api-Bioxal (полив)</th><th>Oxybee</th></tr></thead>
 <tbody>
@@ -335,6 +507,7 @@ BEES.articles.push(
 </tbody>
 </table>
 <p>Концентрація готового розчину в препаратах різних виробників трохи відрізняється (типово близько 3,5–4,4% дигідрату щавлевої кислоти в сиропі 1:1). Тому розводь <strong>точно за вкладишем свого препарату</strong>, а не за рецептом з інтернету.</p>
+</details>
 <h4>Покроково</h4>
 <ol>
 <li>Погода: безвітряно, температура повітря не нижче +3 °C (оптимально +3…+8 °C), бджоли в клубі, але не в міцному морозі.</li>
@@ -389,6 +562,7 @@ BEES.articles.push(
 { id: "varroa-formic-thymol", section: "health", title: "Мурашина кислота і тимол: літня обробка",
   summary: "Як провести головну обробку в серпні органічними препаратами: смужки мурашиної кислоти, випарники, тимолові гелі та пластини.",
   tags: ["мурашина кислота","тимол","варроа","літня обробка","серпень"],
+  key: {"stats": [{"value": "10–29 °C", "label": "мурашина кислота"}, {"value": "15–30 °C", "label": "тимол"}, {"value": "14 днів", "label": "2 смужки Formic Pro"}], "points": ["Мурашина кислота діє і під печаткою, але в спеку понад 30 °C може вбити матку.", "Тимол повільний: 4–8 тижнів і денна температура не нижче +15 °C.", "Перед обробкою зніми магазини, через 2–3 тижні після — підрахунок кліща.", "Спекотний серпень — чекай похолодання або став тимол, коли спека спаде."]},
   body: `
 <p>Для головної літньої обробки (одразу після відбору меду, кінець липня — серпень) найкраще підходять органічні засоби: <strong>мурашина кислота</strong> і <strong>тимол</strong>. Кліщ не виробляє до них стійкості, залишки в меду мінімальні й природні. Їхній спільний недолік — залежність від температури.</p>
 
@@ -426,7 +600,7 @@ BEES.articles.push(
 
 <h3>Тимол</h3>
 <p>Тимол — речовина з чебрецю. Він випаровується повільно й убиває кліщів на дорослих бджолах; через кришечки не проникає, тому обробка триває 4–8 тижнів, щоб охопити кілька поколінь розплоду. Для пасічника безпечний, пахне аптекою.</p>
-<h4>Поширені форми в ЄС</h4>
+<details class="more"><summary>Детальніше: поширені форми тимолу в ЄС</summary>
 <table>
 <thead><tr><th>Препарат</th><th>Доза і схема</th><th>Температура</th></tr></thead>
 <tbody>
@@ -435,6 +609,7 @@ BEES.articles.push(
 <tr><td>ApiLife Var (пластинки з тимолом та ефірними оліями)</td><td>1 пластинка, розламана на частини, кожні 7–10 днів, 3–4 рази</td><td>15–30 °C</td></tr>
 </tbody>
 </table>
+</details>
 <h4>Покроково (гелевий лоток)</h4>
 <ol>
 <li>Зніми мед. Денна температура найближчі тижні — 15–30 °C (у нас: від початку серпня до середини вересня).</li>
@@ -466,6 +641,7 @@ BEES.articles.push(
 { id: "varroa-amitraz-pyrethroids", section: "health", title: "Амітраз, флувалінат, флуметрин: синтетичні препарати",
   summary: "Смужки й обкурювання з амітразом, піретроїди і проблема стійкості кліща; як застосовувати безпечно.",
   tags: ["амітраз","флувалінат","флуметрин","смужки","стійкість","варроа"],
+  key: {"stats": [{"value": "2", "label": "смужки Apivar на корпус"}, {"value": "6–10", "label": "тижнів у вулику"}, {"value": "1", "label": "синтетика на рік"}], "points": ["Смужки став лише після відбору меду, без магазинів.", "Обов'язково знімай смужки в строк — інакше кліщ стає стійким.", "До флувалінату й флуметрину кліщ часто стійкий: рахуй до і після обробки.", "Обкурювання й аерозоль — лише зареєстрованим препаратом і точно за вкладишем."]},
   body: `
 <p>Синтетичні акарициди дуже поширені в Україні: смужки, «таблетки» для диму, емульсії для обкурювання чи аерозолю. Вони прості й дешеві, але мають дві вади: <strong>кліщ виробляє стійкість</strong>, а деякі речовини (особливо флувалінат і флуметрин) <strong>накопичуються у воску</strong> роками.</p>
 
@@ -499,7 +675,9 @@ BEES.articles.push(
 <h3>Піретроїди: тау-флувалінат і флуметрин</h3>
 <p>Приклади препаратів у ЄС: Apistan (тау-флувалінат), Bayvarol і PolyVar Yellow (флуметрин). В Україні на ринку десятки аналогів.</p>
 <div class="callout warn"><strong>Стійкість.</strong> Після 30 років застосування в Україні та Європі значна частина популяцій кліща стійка до флувалінату і флуметрину. Обробка може «пройти», а кліщі залишаться. Новачку — не обирати піретроїди як основний засіб; якщо застосовуєш, обов'язково перевір ефективність підрахунком до і після.</div>
+<details class="more"><summary>Детальніше: як перевірити стійкість кліща</summary>
 <p>Простий тест на стійкість (так званий тест Pettis): у банку з 300 бджолами кладуть шматок смужки на 24 години, потім спиртом вимивають кліщів, що вижили. Якщо після смужки живих кліщів багато — препарат на твоїй пасіці не діє. Найпростіше — порахувати природний осип до обробки і через 2–3 тижні після.</p>
+</details>
 
 <h3>Правила для синтетики</h3>
 <ul>
@@ -516,6 +694,7 @@ BEES.articles.push(
 { id: "varroa-biotech", section: "health", title: "Боротьба з кліщем без хімії",
   summary: "Вирізання трутневого розплоду, переривання розплоду, ізолятор матки, відводки — як вони зменшують кліща влітку.",
   tags: ["трутневий розплід","переривання розплоду","біологічні методи","варроа","ізолятор"],
+  key: {"stats": [{"value": "24", "label": "день — вихід трутня"}, {"value": "2–3 тижні", "label": "між вирізаннями"}, {"value": "24–25", "label": "днів без розплоду"}], "points": ["Будівельну рамку став у квітні, коли сім'я займає 6–7 рамок і є взяток.", "Вирізай запечатаний трутневий розплід вчасно — пропущений строк розплодить кліща.", "Рій поливай щавлевою кислотою на 3–5-й день, відводок — на 21–24-й.", "Перерву в розплоді не роби пізніше кінця липня."]},
   body: `
 <p>Біологічні (зоотехнічні) методи використовують поведінку кліща: він найохочіше розмножується в трутневих комірках і повністю залежить від запечатаного розплоду. Ці методи не замінюють обробки, але <strong>помітно сповільнюють ріст кліща</strong> (вирізання трутневого розплоду забирає до третини–половини весняного приросту кліща) і дають можливість обробити влітку без хімії.</p>
 
@@ -541,6 +720,7 @@ BEES.articles.push(
 </ul>
 <p>Перерва в розплоді зменшує кількість молодих бджіл, тому її не роблять пізніше кінця липня: сім'ї треба встигнути виростити зимових бджіл.</p>
 
+<details class="more"><summary>Детальніше: пастка, сітчасте дно, стійкі лінії</summary>
 <h3>3. Пастка на рамці з розплодом</h3>
 <p>У відводок без матки дають одну рамку з відкритим розплодом. Кліщі масово заходять у ці комірки; після запечатування рамку вилучають і переплавляють. Метод ефективний, але витратний і потребує точного розрахунку днів.</p>
 
@@ -549,6 +729,7 @@ BEES.articles.push(
 
 <h3>5. Стійкі лінії бджіл</h3>
 <p>Деякі матки дають бджіл з гігієнічною поведінкою (вони знаходять і вичищають уражені комірки, VSH). Це корисна риса при купівлі маток, але навіть «стійкі» бджоли в Україні поки потребують контролю і обробок.</p>
+</details>
 
 <h3>Типові помилки новачка</h3>
 <ul>
@@ -562,33 +743,66 @@ BEES.articles.push(
 { id: "treatment-calendar", section: "health", title: "Календар обробок і перевірок для Ломачинців",
   summary: "Що робити для здоров'я бджіл щомісяця з січня по грудень на Середньому Придністров'ї.",
   tags: ["календар","обробка","варроа","місяці","Придністров'я","план"],
+  key: {"stats": [{"value": "до 15.08", "label": "літня обробка"}, {"value": "20–25.09", "label": "кінець годівлі"}, {"value": "+3…+8 °C", "label": "полив щавлевою взимку"}], "points": ["Квітень–червень — трутнева рамка й відводки, у травні — перший підрахунок кліща.", "Серпень — головна обробка всіх сімей одночасно, до 15 серпня.", "Вересень — контроль через 2–3 тижні після обробки; понад 1% — повтор.", "Грудень — щавлева кислота без розплоду, осип перевір через 7–14 днів."]},
   body: `
 <p>Дати подано для Ломачинців і сусідніх сіл над Дністром. Весна тут приходить раніше, ніж у середньому по Україні, а літо спекотне. Рік на рік не схожий: орієнтуйся передусім на природу (цвітіння, температуру) і на результати підрахунку кліща.</p>
 
-<figure>
-<svg viewBox="0 0 360 170" role="img" aria-label="Річна схема боротьби з кліщем варроа">
-  <rect x="10" y="20" width="340" height="24" fill="var(--muted)" stroke="var(--border)"/>
-  <g font-size="11" fill="var(--foreground)" text-anchor="middle">
-    <text x="24" y="36">С</text><text x="52" y="36">Л</text><text x="80" y="36">Б</text><text x="108" y="36">К</text>
-    <text x="136" y="36">Т</text><text x="164" y="36">Ч</text><text x="192" y="36">Л</text><text x="220" y="36">С</text>
-    <text x="248" y="36">В</text><text x="276" y="36">Ж</text><text x="304" y="36">Л</text><text x="332" y="36">Г</text>
-  </g>
-  <rect x="94" y="54" width="84" height="18" rx="4" fill="var(--accent)" stroke="var(--border)"/>
-  <text x="136" y="67" font-size="11" fill="var(--foreground)" text-anchor="middle">трутнева рамка</text>
-  <rect x="122" y="78" width="84" height="18" rx="4" fill="var(--muted)" stroke="var(--border)"/>
-  <text x="164" y="91" font-size="11" fill="var(--foreground)" text-anchor="middle">відводки</text>
-  <rect x="200" y="102" width="56" height="18" rx="4" fill="var(--accent)" stroke="var(--primary)" stroke-width="2"/>
-  <text x="228" y="115" font-size="11" fill="var(--foreground)" text-anchor="middle">літня</text>
-  <rect x="300" y="102" width="46" height="18" rx="4" fill="var(--accent)" stroke="var(--primary)" stroke-width="2"/>
-  <text x="323" y="115" font-size="11" fill="var(--foreground)" text-anchor="middle">щавл.</text>
-  <rect x="10" y="102" width="18" height="18" rx="4" fill="var(--accent)" stroke="var(--primary)" stroke-width="2"/>
-  <g fill="var(--foreground)">
-    <circle cx="150" cy="140" r="4"/><circle cx="178" cy="140" r="4"/><circle cx="206" cy="140" r="4"/>
-    <circle cx="248" cy="140" r="4"/><circle cx="276" cy="140" r="4"/>
-  </g>
-  <text x="10" y="162" font-size="11" fill="var(--muted-foreground)">● підрахунок кліща   ▮ обробка препаратом</text>
+<figure class="diagram">
+<svg viewBox="0 0 360 200" role="img" aria-label="Календар обробок і перевірок по місяцях для Ломачинців">
+<text x="122" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">С</text>
+<text x="142" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">Л</text>
+<text x="162" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">Б</text>
+<text x="182" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">К</text>
+<text x="202" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">Т</text>
+<text x="222" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">Ч</text>
+<text x="242" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">Л</text>
+<text x="262" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">С</text>
+<text x="282" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">В</text>
+<text x="302" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">Ж</text>
+<text x="322" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">Л</text>
+<text x="342" y="16" text-anchor="middle" font-size="11" fill="var(--foreground)">Г</text>
+<line x1="112" y1="20" x2="112" y2="174" stroke="var(--border)"/>
+<line x1="132" y1="20" x2="132" y2="174" stroke="var(--border)"/>
+<line x1="152" y1="20" x2="152" y2="174" stroke="var(--border)"/>
+<line x1="172" y1="20" x2="172" y2="174" stroke="var(--border)"/>
+<line x1="192" y1="20" x2="192" y2="174" stroke="var(--border)"/>
+<line x1="212" y1="20" x2="212" y2="174" stroke="var(--border)"/>
+<line x1="232" y1="20" x2="232" y2="174" stroke="var(--border)"/>
+<line x1="252" y1="20" x2="252" y2="174" stroke="var(--border)"/>
+<line x1="272" y1="20" x2="272" y2="174" stroke="var(--border)"/>
+<line x1="292" y1="20" x2="292" y2="174" stroke="var(--border)"/>
+<line x1="312" y1="20" x2="312" y2="174" stroke="var(--border)"/>
+<line x1="332" y1="20" x2="332" y2="174" stroke="var(--border)"/>
+<line x1="352" y1="20" x2="352" y2="174" stroke="var(--border)"/>
+<text x="4" y="36" font-size="11" fill="var(--foreground)">Підрахунок кліща</text>
+<text x="4" y="58" font-size="11" fill="var(--foreground)">Трутнева рамка</text>
+<text x="4" y="80" font-size="11" fill="var(--foreground)">Відводки</text>
+<text x="4" y="102" font-size="11" fill="var(--foreground)">Літня обробка</text>
+<text x="4" y="124" font-size="11" fill="var(--foreground)">Повтор обробки</text>
+<text x="4" y="146" font-size="11" fill="var(--foreground)">Годівля на зиму</text>
+<text x="4" y="168" font-size="11" fill="var(--foreground)">Щавлева кислота</text>
+<circle cx="202.0" cy="32" r="4" fill="var(--foreground)"/>
+<circle cx="228.0" cy="32" r="4" fill="var(--foreground)"/>
+<circle cx="246.0" cy="32" r="4" fill="var(--foreground)"/>
+<circle cx="282.0" cy="32" r="4" fill="var(--foreground)"/>
+<circle cx="302.0" cy="32" r="4" fill="var(--foreground)"/>
+<rect x="172" y="48" width="60" height="12" rx="3" fill="var(--leaf)"/>
+<rect x="192" y="70" width="40" height="12" rx="3" fill="var(--leaf)"/>
+<rect x="247.0" y="92" width="25.0" height="12" rx="3" fill="var(--danger)"/>
+<rect x="272" y="114" width="20" height="12" rx="3" fill="var(--background)" stroke="var(--danger)" stroke-dasharray="3 2"/>
+<rect x="252" y="136" width="35.0" height="12" rx="3" fill="var(--honey-2)"/>
+<rect x="327.0" y="158" width="25.0" height="12" rx="3" fill="var(--danger)"/>
+<rect x="112" y="158" width="10.0" height="12" rx="3" fill="var(--danger)"/>
+<circle cx="8" cy="188" r="4" fill="var(--foreground)"/>
+<text x="16" y="192" font-size="11" fill="var(--foreground)">підрахунок</text>
+<rect x="88" y="182" width="10" height="10" rx="2" fill="var(--danger)"/>
+<text x="102" y="192" font-size="11" fill="var(--foreground)">препарат</text>
+<rect x="166" y="182" width="10" height="10" rx="2" fill="var(--leaf)"/>
+<text x="180" y="192" font-size="11" fill="var(--foreground)">без хімії</text>
+<rect x="248" y="182" width="10" height="10" rx="2" fill="var(--honey-2)"/>
+<text x="262" y="192" font-size="11" fill="var(--foreground)">годівля</text>
 </svg>
-<figcaption>Схема року: з весни — біологічні методи, у серпні — літня обробка, у грудні — щавлева кислота.</figcaption>
+<figcaption>Весною — біологічні методи, літню обробку починай до 15 серпня, щавлеву кислоту — без розплоду в кінці листопада — грудні (у теплі роки до середини січня).</figcaption>
 </figure>
 
 <table>
@@ -609,8 +823,9 @@ BEES.articles.push(
 </tbody>
 </table>
 
-<h3>Чому саме серпень, а не вересень</h3>
+<details class="more"><summary>Детальніше: чому саме серпень, а не вересень</summary>
 <p>Зимові бджоли, яким жити до квітня, виводяться з середини серпня до кінця жовтня. Якщо в цей час кліщ уражає лялечки, зимові бджоли виходять хворими й короткоживучими. Тому на момент їх виведення сім'я вже має бути очищена. Обробка, розпочата 10 вересня, рятує вже мало що.</p>
+</details>
 
 <h3>Соняшник і літня обробка</h3>
 <p>У нашій місцевості соняшник цвіте переважно в липні. Якщо поруч соняшникове поле, а кліща багато (понад 2–3% у кінці червня), пожертвуй соняшниковим медом: сім'ю врятувати важливіше. Якщо кліща мало — відкачуй мед у кінці липня і починай обробку одразу ж.</p>
@@ -631,6 +846,7 @@ BEES.articles.push(
 { id: "safe-medicine-use", section: "health", title: "Безпечне застосування ветпрепаратів",
   summary: "Як купувати, зберігати й застосовувати препарати, щоб не отруїти бджіл, мед і себе: періоди очікування, магазини, записи.",
   tags: ["препарати","ліки","період очікування","мед","безпека","зберігання"],
+  key: {"stats": [{"value": "0 днів", "label": "очікування, якщо без магазинів"}, {"value": "8", "label": "правил застосування"}, {"value": "103", "label": "при отруєнні людини"}], "points": ["Лише препарати, зареєстровані в Україні: з номером посвідчення, серією й інструкцією.", "Жодних обробок з магазинами і під час головного взятку.", "Мед з гніздових рамок, які були під обробкою, не відкачуй для їжі.", "Записуй кожну обробку: дата, вулик, препарат, серія, доза, строк."]},
   body: `
 <p>Мед — харчовий продукт, який їсть твоя родина. Будь-яка обробка вулика може залишити сліди в меду і воску. Правила нижче захищають і бджіл, і людей.</p>
 
@@ -665,6 +881,7 @@ BEES.articles.push(
 
 <h3>Періоди очікування</h3>
 <p>Період очікування — це час після обробки, до закінчення якого продукт (мед) не можна використовувати в їжу. У більшості препаратів проти варроа, зареєстрованих у ЄС, для меду він становить <strong>0 днів</strong>, але з умовою: застосовувати без магазинів і поза медозбором. Тобто мед, який бджоли принесуть <strong>після</strong> завершення обробки і знятих смужок, можна відбирати.</p>
+<details class="more"><summary>Детальніше: таблиця періодів очікування</summary>
 <table>
 <thead><tr><th>Діюча речовина</th><th>Мед (ЄС)</th><th>Умова</th></tr></thead>
 <tbody>
@@ -676,6 +893,7 @@ BEES.articles.push(
 </tbody>
 </table>
 <p>Українські препарати можуть мати інші умови — завжди дивись розділ «Період виведення» (або «Обмеження») у вкладиші.</p>
+</details>
 
 <h3>Журнал обробок</h3>
 <p>Ветеринарні правила вимагають вести облік лікування тварин. Для пасіки це простий запис:</p>
@@ -702,10 +920,11 @@ BEES.articles.push(
 { id: "nosema", section: "health", title: "Нозематоз",
   summary: "Хвороба кишечника дорослих бджіл, яку викликають Nosema apis і Nosema ceranae: ознаки, діагностика, профілактика і що дозволено.",
   tags: ["нозематоз","нозема","пронос","весна","кишечник"],
+  key: {"stats": [{"value": "50–60", "label": "бджіл на аналіз"}, {"value": "30%", "label": "рамок міняти щороку"}, {"value": "2 роки", "label": "максимальний вік матки"}], "points": ["Пронос — не завжди нозематоз: діагноз ставить лише лабораторія.", "Профілактика: сильні сім'ї, сухий вулик, корм без паді, спокій узимку.", "Годівлю сиропом завершуй до кінця вересня.", "При підтвердженні — пересадка на чисті стільники, заміна матки, чистий корм."]},
   body: `
 <p>Нозематоз — заразна хвороба дорослих бджіл. Його викликають мікроскопічні грибки-мікроспоридії <strong>Nosema apis</strong> і <strong>Nosema ceranae</strong> (нова назва роду — Vairimorpha, але в практиці кажуть «нозема»). Спори потрапляють у кишечник з кормом і водою, розмножуються в клітинах середньої кишки, і бджола гірше засвоює їжу, швидше старіє.</p>
 
-<h3>Два види — різна картина</h3>
+<details class="more"><summary>Детальніше: два види ноземи — різна картина</summary>
 <table>
 <thead><tr><th></th><th>Nosema apis</th><th>Nosema ceranae</th></tr></thead>
 <tbody>
@@ -715,6 +934,7 @@ BEES.articles.push(
 <tr><td>Поширення в Україні</td><td>Є</td><td>Тепер переважає</td></tr>
 </tbody>
 </table>
+</details>
 
 <h3>Ознаки</h3>
 <ul>
@@ -763,8 +983,124 @@ BEES.articles.push(
 { id: "foulbrood", section: "health", title: "Американський і європейський гнилець",
   summary: "Найнебезпечніші бактеріальні хвороби розплоду: ознаки, тест сірником, обов'язкове повідомлення ветеринарної служби і що відбувається далі.",
   tags: ["гнилець","американський гнилець","європейський гнилець","розплід","карантин","ветслужба"],
+  key: {"stats": [{"value": "2–3 см", "label": "нитка при АГ"}, {"value": "40+", "label": "років живуть спори"}, {"value": "10×15 см", "label": "зразок стільника"}], "points": ["Запалі темні кришечки з дірочками — перевір сірником.", "Підозра — не переставляй рамки, звузь льоток, повідом ветслужбу.", "Антибіотики не застосовують: вони маскують хворобу і забруднюють мед.", "Ніколи не годуй бджіл чужим чи магазинним медом."]},
+  illus: [{"src": "img/foulbrood.webp", "alt": "Строкатий розплід із запалими темними кришечками і коричнева нитка на зубочистці при американському гнильці", "prompt": "Реалістична макрофотографія, горизонтальний формат 4:3. Фрагмент рамки бджолиного стільника з хворим запечатаним розплодом, знятий прямо і зблизька при м'якому денному світлі. Розплід строкатий: рівні опуклі світло-коричневі воскові кришечки здорових комірок чергуються з порожніми комірками і з хворими комірками, у яких кришечки темніші, вологі на вигляд, запалі всередину, деякі з нерівною маленькою дірочкою посередині. Праворуч у кадрі рука у світлій нітриловій рукавиці витягає з однієї відкритої комірки дерев'яну зубочистку, і за нею тягнеться тонка коричнева в'язка нитка завдовжки близько 2–3 сантиметрів. Бджіл на цій ділянці немає. Різкий фокус на комірках і нитці, решта рамки злегка розмита, природні кольори. Без тексту, без літер, без цифр, без стрілок, без підписів і водяних знаків."}],
   body: `
 <p>Гнильці — бактеріальні хвороби розплоду. Вони трапляються рідко, але дуже заразні й можуть знищити не лише твою пасіку, а й усі пасіки села. Тому вони належать до хвороб, про які пасічник <strong>зобов'язаний повідомити державну ветеринарну службу</strong>.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 282" role="img" aria-label="Здоровий і строкатий розплід, тест сірником при американському і європейському гнильці">
+<text x="90" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">Здоровий розплід</text>
+<text x="274" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">Строкатий: підозра</text>
+<circle cx="24" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="204" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="46" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="226" cy="38" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="68" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="248" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="90" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="270" cy="38" r="9" fill="var(--muted-foreground)" stroke="var(--muted-foreground)"/>
+<circle cx="270" cy="38" r="2.5" fill="var(--background)"/>
+<circle cx="112" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="292" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="134" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="314" cy="38" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="156" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="336" cy="38" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="35" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="215" cy="58" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="57" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="237" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="79" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="259" cy="58" r="9" fill="var(--muted-foreground)" stroke="var(--muted-foreground)"/>
+<circle cx="259" cy="58" r="2.5" fill="var(--background)"/>
+<circle cx="101" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="281" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="123" cy="58" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="303" cy="58" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="145" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="325" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="167" cy="58" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="347" cy="58" r="9" fill="var(--muted-foreground)" stroke="var(--muted-foreground)"/>
+<circle cx="347" cy="58" r="2.5" fill="var(--background)"/>
+<circle cx="24" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="204" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="46" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="226" cy="78" r="9" fill="var(--muted-foreground)" stroke="var(--muted-foreground)"/>
+<circle cx="226" cy="78" r="2.5" fill="var(--background)"/>
+<circle cx="68" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="248" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="90" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="270" cy="78" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="112" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="292" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="134" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="314" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="156" cy="78" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="336" cy="78" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="35" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="215" cy="98" r="9" fill="var(--muted-foreground)" stroke="var(--muted-foreground)"/>
+<circle cx="215" cy="98" r="2.5" fill="var(--background)"/>
+<circle cx="57" cy="98" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="237" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="79" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="259" cy="98" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="101" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="281" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="123" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="303" cy="98" r="9" fill="var(--muted-foreground)" stroke="var(--muted-foreground)"/>
+<circle cx="303" cy="98" r="2.5" fill="var(--background)"/>
+<circle cx="145" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="325" cy="98" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="167" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="347" cy="98" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="24" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="204" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="46" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="226" cy="118" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="68" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="248" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="90" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="270" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="112" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="292" cy="118" r="9" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<circle cx="134" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="314" cy="118" r="9" fill="var(--muted-foreground)" stroke="var(--muted-foreground)"/>
+<circle cx="314" cy="118" r="2.5" fill="var(--background)"/>
+<circle cx="156" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="336" cy="118" r="9" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<circle cx="14" cy="142" r="6" fill="var(--honey-1)" stroke="var(--honey-2)"/>
+<text x="24" y="146" font-size="11" fill="var(--foreground)">запечатана</text>
+<circle cx="104" cy="142" r="6" fill="var(--background)" stroke="var(--muted-foreground)"/>
+<text x="114" y="146" font-size="11" fill="var(--foreground)">порожня</text>
+<circle cx="176" cy="142" r="6" fill="var(--muted-foreground)"/>
+<circle cx="176" cy="142" r="2" fill="var(--background)"/>
+<text x="186" y="146" font-size="11" fill="var(--foreground)">запала, темна, з дірочкою</text>
+<line x1="4" y1="158" x2="356" y2="158" stroke="var(--border)"/>
+<text x="180" y="176" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Тест сірником</text>
+<text x="8" y="194" font-size="11" fill="var(--muted-foreground)">Американський гнилець</text>
+<text x="188" y="194" font-size="11" fill="var(--muted-foreground)">Європейський гнилець</text>
+<line x1="22" y1="214" x2="22" y2="262" stroke="var(--muted-foreground)"/>
+<line x1="18" y1="214" x2="26" y2="214" stroke="var(--muted-foreground)"/>
+<line x1="18" y1="262" x2="26" y2="262" stroke="var(--muted-foreground)"/>
+<rect x="31.5" y="262" width="21" height="8.5" fill="var(--muted-foreground)"/>
+<path d="M30 246 V272 H54 V246" fill="none" stroke="var(--foreground)" stroke-width="1.5"/>
+<line x1="42" y1="262" x2="42" y2="218" stroke="var(--honey-3)" stroke-width="2"/>
+<line x1="45" y1="211" x2="80" y2="202" stroke="var(--honey-2)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="42" cy="214" r="4" fill="var(--danger)"/>
+<text x="96" y="228" font-size="11" fill="var(--foreground)">нитка 2–3 см</text>
+<text x="96" y="242" font-size="11" fill="var(--foreground)">і довше,</text>
+<text x="96" y="256" font-size="11" fill="var(--foreground)">пружинить</text>
+<rect x="211.5" y="262" width="21" height="8.5" fill="var(--muted-foreground)"/>
+<path d="M210 246 V272 H234 V246" fill="none" stroke="var(--foreground)" stroke-width="1.5"/>
+<line x1="222" y1="262" x2="222" y2="252" stroke="var(--honey-3)" stroke-width="2"/>
+<line x1="225" y1="245" x2="260" y2="234" stroke="var(--honey-2)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="222" cy="248" r="4" fill="var(--danger)"/>
+<text x="272" y="242" font-size="11" fill="var(--foreground)">нитка до 1 см</text>
+<text x="272" y="256" font-size="11" fill="var(--foreground)">або немає</text>
+</svg>
+<figcaption>Угорі: суцільна печатка — норма, строката із запалими кришечками — привід для тесту. Унизу: довга пружна нитка — ознака американського гнильця.</figcaption>
+</figure>
 
 <h3>Американський гнилець (АГ)</h3>
 <p>Збудник — бактерія <strong>Paenibacillus larvae</strong>. Утворює спори, які зберігаються в меду, воску, на дереві вулика і інвентарі <strong>40 і більше років</strong>, витримують кип'ятіння і більшість дезінфектантів. Хвороба потрапляє на пасіку з купленими бджолами, старими стільниками і вуликами, чужим медом, через злодійство (бджоли грабують хвору сім'ю, що слабне).</p>
@@ -818,7 +1154,7 @@ BEES.articles.push(
 <li>Мий руки, інструмент, рукавиці після хворої сім'ї; одяг — у прання. Хвору сім'ю оглядай останньою.</li>
 </ol>
 
-<h3>Що буде далі</h3>
+<details class="more"><summary>Детальніше: що буде після підтвердження</summary>
 <p>При підтвердженні американського гнильця на пасіку і, можливо, навколишню територію накладають <strong>обмеження (карантин)</strong>: заборона перевезення бджіл, продажу маток, пакетів і продукції пасіки на час заходів, огляд пасік у радіусі кількох кілометрів. Заходи визначає державний ветеринарний інспектор за чинними ветеринарними правилами.</p>
 <ul>
 <li>Сильно уражені сім'ї зазвичай <strong>знищують</strong>: увечері, коли всі бджоли вдома, закривають льоток і умертвляють, рамки і бджіл спалюють у ямі глибиною 0,5 м, попіл закопують.</li>
@@ -827,6 +1163,7 @@ BEES.articles.push(
 <li>Антибіотики <strong>не застосовують</strong>: вони лише маскують хворобу (спори не гинуть) і забруднюють мед.</li>
 </ul>
 <p>Європейський гнилець часто долається сильнішою сім'єю: заміна матки, хороший взяток, зменшення гнізда, частковий або повний перегін на нову вощину — за рішенням ветлікаря.</p>
+</details>
 
 <div class="callout warn"><strong>Приховати гнилець — найгірше рішення.</strong> Хвора сім'я слабне, її грабують сусідські бджоли, і за рік хвороба по всьому селу. Ветеринарна служба тобі не ворог: вона допомагає зупинити поширення.</div>
 
@@ -845,6 +1182,7 @@ BEES.articles.push(
 { id: "chalkbrood", section: "health", title: "Аскосфероз (вапнякований розплід)",
   summary: "Грибкова хвороба розплоду: «мумії» в комірках і на дні, чому виникає у вологі весни і як допомогти сім'ї без хімії.",
   tags: ["аскосфероз","вапнякований розплід","мумії","грибок","розплід"],
+  key: {"stats": [{"value": "10%", "label": "розплоду — міняй матку"}], "points": ["Тверді білі або сіро-чорні «камінці» в комірках і на дні — це аскосфероз.", "Головне лікування — стиснути гніздо, утеплити і висушити вулик.", "Мумії тверді й лежать вільно; при гнильці — в'язка маса або прилипла лусочка.", "Зазвичай минає сама з потеплінням і першим сильним взятком."]},
   body: `
 <p>Аскосфероз викликає грибок <strong>Ascosphaera apis</strong>. Личинка ковтає спори з кормом, грибок проростає, і личинка гине, перетворюючись на тверду «мумію». Хвороба є на більшості пасік у прихованій формі і проявляється, коли сім'ї важко підтримувати тепло в гнізді.</p>
 
@@ -891,6 +1229,7 @@ BEES.articles.push(
 { id: "sacbrood-and-viruses", section: "health", title: "Мішечкуватий розплід і вірусні хвороби",
   summary: "Найпоширеніші віруси бджіл — деформація крил, параліч, мішечкуватий розплід: як розпізнати і чому головна боротьба — з кліщем.",
   tags: ["віруси","мішечкуватий розплід","деформація крил","параліч","DWV"],
+  key: {"stats": [], "points": ["Ліків від вірусів немає — головне тримати під контролем кліща варроа.", "Бджоли зі скрученими крилами — сигнал високого рівня кліща: рахуй і лікуй.", "Мішечкувату личинку можна вийняти цілою, ниткою вона не тягнеться.", "Раптова масова загибель на всіх вуликах — швидше отруєння, ніж вірус."]},
   body: `
 <p>Віруси є майже в кожній сім'ї, але тримаються на низькому рівні, поки сім'я сильна. Ліків від вірусів для бджіл немає. Головне, що можна зробити, — <strong>тримати під контролем кліща варроа</strong>, який переносить віруси і пригнічує імунітет бджіл.</p>
 
@@ -931,6 +1270,7 @@ BEES.articles.push(
 { id: "small-hive-beetle-and-tropilaelaps", section: "health", title: "Екзотичні загрози: малий вуликовий жук і кліщ тропілелапс",
   summary: "Два небезпечні шкідники, яких в Україні раніше не було: як виглядають, де вже знайдені і що робити при підозрі.",
   tags: ["малий вуликовий жук","Aethina tumida","тропілелапс","Tropilaelaps","карантин","екзотичні"],
+  key: {"stats": [{"value": "5–7 мм", "label": "малий вуликовий жук"}, {"value": "1 × 0,5 мм", "label": "кліщ тропілелапс"}], "points": ["В Україні офіційно не виявлені, але тропілелапс уже є в Грузії та на півдні Росії.", "Дрібний видовжений кліщ, що швидко бігає по рамці, — підозра на тропілелапс.", "При підозрі: зразок у спирт, фото, нічого не вивозити, повідомити ветслужбу.", "Не купуй бджіл, маток і вживаний інвентар без ветеринарних документів."]},
   body: `
 <p>Обидва шкідники входять до переліку хвороб бджіл, про які держави повідомляють Всесвітню організацію охорони здоров'я тварин (WOAH). При будь-якій підозрі пасічник <strong>негайно повідомляє державну ветеринарну службу</strong> і не перевозить бджіл, рамки та продукцію.</p>
 
@@ -981,6 +1321,7 @@ BEES.articles.push(
 { id: "acarapidosis-and-braula", section: "health", title: "Акарапідоз і бджолина воша: менш відомі паразити дорослих бджіл",
   summary: "Трахейний кліщ і браула: як запідозрити, чим відрізняються від варроа і чому при підозрі на акарапідоз треба звертатися до ветслужби.",
   tags: ["акарапідоз","трахейний кліщ","Acarapis woodi","браула","бджолина воша","паразити"],
+  key: {"stats": [{"value": "50", "label": "бджіл на аналіз"}, {"value": "6", "label": "ніжок у браули"}, {"value": "8", "label": "ніжок у варроа"}], "points": ["Весною багато повзаючих бджіл з крилами «буквою К» — здай 50 бджіл на аналіз.", "Трахейного кліща видно лише під мікроскопом — не лікуй наосліп.", "Браула кругла, з 6 довгими ніжками — не рахуй її як варроа в пробі.", "Окремо лікувати браулу майже ніколи не потрібно."]},
   body: `
 <p>Крім варроа, на дорослих бджолах живуть ще два паразити, про яких новачок зазвичай не чує. Обидва трапляються значно рідше, і їх легко сплутати з іншими проблемами. Знати про них треба, щоб не лікувати «наосліп» і вчасно звернутися по аналіз.</p>
 
@@ -1028,15 +1369,17 @@ BEES.articles.push(
 { id: "wax-moth", section: "health", title: "Воскова міль: зберігання стільників",
   summary: "Як велика і мала воскова міль знищують стільники, як зберігати рамки взимку і влітку: холод, B401, оцтова кислота, без нафталіну.",
   tags: ["воскова міль","огнівка","стільники","зберігання","B401","заморожування"],
+  key: {"stats": [{"value": "−18 °C", "label": "24–48 год у морозилці"}, {"value": "1:19", "label": "B401 з водою"}, {"value": "+10 °C", "label": "нижче міль не росте"}], "points": ["Сильна сім'я сама дає раду молі; біда — стільники на зберіганні.", "Сортуй: світлі магазинні стільники міль майже не чіпає, темні з пергою — обробляй.", "Найкраще — мороз узимку або морозилка, потім рамки щільно закрити.", "Ніколи не клади нафталін, таблетки від молі чи інсектициди."]},
   body: `
 <p>Воскова міль (огнівка) — нічний метелик, чиї гусениці їдять віск, рештки коконів і пергу. Сильну сім'ю міль майже не чіпає: бджоли самі вичищають гусениць. Справжня біда — <strong>стільники на зберіганні</strong> і слабкі сім'ї. За літо міль може перетворити склад рамок на павутиння і труху.</p>
 
-<h3>Два види</h3>
+<details class="more"><summary>Детальніше: два види воскової молі</summary>
 <ul>
 <li><strong>Велика воскова міль</strong> (Galleria mellonella): метелик 15–20 мм, сіро-бурий; гусениця до 25–30 мм. Найшкідливіша.</li>
 <li><strong>Мала воскова міль</strong> (Achroia grisella): метелик 10–12 мм, сріблясто-сірий; гусениця до 15 мм.</li>
 </ul>
 <p>Розвиток від яйця до метелика влітку — 6–8 тижнів, за сезон кілька поколінь. Нижче +10 °C гусениці не розвиваються, а мороз їх вбиває.</p>
+</details>
 
 <h3>Ознаки</h3>
 <ul>
@@ -1092,6 +1435,7 @@ BEES.articles.push(
 { id: "hornets", section: "health", title: "Шершні та оси",
   summary: "Як шершень звичайний і оси нападають на пасіку в кінці літа, захист льотків і пастки; ризик азійського шершня Vespa velutina.",
   tags: ["шершень","оси","Vespa velutina","азійський шершень","пастка","льоток"],
+  key: {"stats": [{"value": "6–7 мм", "label": "висота льотка"}, {"value": "5,5 мм", "label": "отвори загороджувача"}, {"value": "1,5–2 м", "label": "висота пастки"}], "points": ["З початку серпня звужуй льотки, особливо слабким сім'ям.", "Не залишай меду й сиропу на відкритому, годуй увечері всередині вулика.", "У пастці-пляшці зроби отвори 5–5,5 мм: бджола вилізе, шершень — ні.", "Темний шершень із жовтими кінцями ніг — сфотографуй і повідом Держпродспоживслужбу."]},
   body: `
 <p>З кінця липня до жовтня на пасіку прилітають шершні та оси. Шершні ловлять бджіл у повітрі й біля льотка (на корм своїм личинкам), оси грабують мед у слабких сім'ях. Для сильної сім'ї це неприємно, для слабкої і нуклеуса — смертельно.</p>
 
@@ -1137,6 +1481,7 @@ BEES.articles.push(
 { id: "ants-mice-birds", section: "health", title: "Миші, мурахи, птахи та інші шкідники",
   summary: "Як захистити вулики від мишей, мурах, дятлів, щурок, жаб і павуків — прості механічні способи без отрут у вулику.",
   tags: ["миші","мурахи","дятел","щурка","птахи","шкідники","загороджувач"],
+  key: {"stats": [{"value": "6–7 мм", "label": "загороджувач від мишей"}, {"value": "1–10.10", "label": "поставити загороджувачі"}, {"value": "5–10 см", "label": "сітка від дятлів"}], "points": ["Загороджувач льотка 6–7 мм став до перших холодних ночей, знімай після обльоту.", "Від мурах — ніжки підставки в мисках з водою або олією і скошена трава.", "Від дятлів і синиць — сітка навколо вулика з листопада по березень.", "Жодних отрут і інсектицидів у вулику чи біля нього."]},
   body: `
 <p>Ці шкідники рідко вбивають сильну сім'ю, але турбують бджіл узимку, псують стільники і можуть сильно послабити нуклеуси. Майже все розв'язується механічно, без отрут.</p>
 
@@ -1168,7 +1513,7 @@ BEES.articles.push(
 <li><strong>Ластівки, сорокопуди</strong> — шкода мінімальна, нічого не роби.</li>
 </ul>
 
-<h3>Інші</h3>
+<details class="more"><summary>Детальніше: інші шкідники</summary>
 <ul>
 <li><strong>Жаби і ропухи</strong> ввечері ловлять бджіл біля льотка: підставка висотою 40–50 см і скошена трава.</li>
 <li><strong>Павуки</strong> — плетуть сітки біля льотка: прибирай.</li>
@@ -1176,12 +1521,14 @@ BEES.articles.push(
 <li><strong>Мертвоголовий бражник</strong> — великий нічний метелик, що восени заходить у вулики за медом: загороджувач льотка 7–8 мм зупиняє його.</li>
 <li><strong>Куниці, ведмеді</strong> у нашій місцевості проблемою практично не є.</li>
 </ul>
+</details>
 ` },
 
 /* ------------------------------------------------------------------ */
 { id: "poisoning-pesticides", section: "health", title: "Отруєння бджіл пестицидами",
   summary: "Як розпізнати отруєння, що робити в першу добу, обов'язки фермерів щодо попередження за 3 доби, документування і відшкодування збитків.",
   tags: ["отруєння","пестициди","ЗЗР","комісія","акт","відшкодування","фермер"],
+  key: {"stats": [{"value": "3 доби", "label": "попередження від фермера"}, {"value": "10 км", "label": "радіус попередження"}, {"value": "24 год", "label": "збір комісії"}], "points": ["Раптово сотні мертвих бджіл на багатьох вуликах — ознака отруєння.", "Не прибирай мертвих бджіл: фото й відео, повідом ветслужбу і громаду.", "Зареєструй пасіку і повідом громаду, інакше ризик загибелі бджіл — на тобі.", "У спеку понад 30 °C не закривай бджіл на добу — краще вивези пасіку."]},
   body: `
 <p>У нашій місцевості навколо Ломачинців — сади (яблуня, черешня, слива), ріпак, соняшник, кукурудза. Їх обробляють засобами захисту рослин (ЗЗР), часто саме тоді, коли цвіте медонос. Отруєння — одна з найчастіших причин раптової загибелі сімей у травні–серпні.</p>
 
@@ -1230,12 +1577,13 @@ BEES.articles.push(
 <li>Комісія складає <strong>акт встановлення факту отруєння</strong>. Перевір, що в акті є кількість уражених сімей, ступінь загибелі, підписи. Візьми копію.</li>
 </ol>
 
-<h3>Відшкодування збитків</h3>
+<details class="more"><summary>Детальніше: відшкодування збитків</summary>
 <ul>
 <li>Збитки (вартість загиблих сімей, втрачений мед, лікування) розраховують на підставі акта комісії, результатів лабораторії і документів пасіки.</li>
 <li>Спершу варто запропонувати винному землекористувачу добровільно відшкодувати збитки (письмова претензія з розрахунком). Якщо відмовляє — звертайся до суду.</li>
 <li>Для успіху потрібні: <strong>зареєстрована пасіка і ветеринарно-санітарний паспорт</strong>, акт комісії, висновок лабораторії про наявність пестициду, докази обробки (фото, відео, свідки), докази відсутності попередження або порушення правил.</li>
 </ul>
+</details>
 
 <h3>Після отруєння: допомога сім'ям</h3>
 <ol>
@@ -1254,6 +1602,7 @@ BEES.articles.push(
 { id: "non-infectious-problems", section: "health", title: "Незаразні проблеми: застуджений розплід, падь, голод, трутовка",
   summary: "Проблеми, схожі на хвороби, але викликані погодою, кормом або втратою матки: як розпізнати і виправити.",
   tags: ["застуджений розплід","падевий токсикоз","голод","трутовка","безматковість"],
+  key: {"stats": [{"value": "+15 °C", "label": "мінімум для огляду"}, {"value": "3–4", "label": "тижні до трутовки"}, {"value": "0,5–1 л", "label": "сиропу при голоді"}], "points": ["Мертвий розплід лише на краях гнізда після похолодання — застуда, а не хвороба.", "Падевий мед на зиму не годиться — заміни його цукровим сиропом.", "Кілька яєць у комірці й горбатий трутневий розплід — трутовка.", "Не годуй бурим цукром, патокою, зброженим сиропом чи магазинним медом."]},
   body: `
 <p>Багато того, що новачок приймає за хворобу, насправді — наслідок погоди, корму чи втрати матки. Їх лікують не препаратами, а правильним доглядом.</p>
 
@@ -1305,6 +1654,7 @@ BEES.articles.push(
 { id: "dead-colony-autopsy", section: "health", title: "Сім'я загинула: як з'ясувати причину",
   summary: "Покроковий «розтин» вулика після зимової чи осінньої загибелі: голод, варроа, нозематоз, миші, безматковість, отруєння — і що робити з рамками.",
   tags: ["загибель","зимівля","розтин","причина","голод","варроа"],
+  key: {"stats": [{"value": "6", "label": "кроків огляду"}], "points": ["Спершу закрий льоток, щоб сусідні сім'ї не розграбували мед.", "Мало мертвих бджіл, мед є, білий послід кліща в комірках — варроа.", "Невеликий клуб головами в комірках, мед за 1–2 рамки — голод.", "Підозра на гнилець — нічого не переставляй і повідом ветслужбу."]},
   body: `
 <p>Втратити сім'ю гірко, але це найкращий урок. Уважно оглянь вулик: майже завжди причину можна встановити, а отже, не повторити помилку.</p>
 
@@ -1352,6 +1702,7 @@ BEES.articles.push(
 { id: "apiary-disinfection", section: "health", title: "Дезінфекція вуликів, рамок та інвентарю",
   summary: "Як чистити і знезаражувати вулики, рамки, стамеску і одяг: обпалювання, луг, оцтова кислота — і як працювати безпечно.",
   tags: ["дезінфекція","чистка","вулик","паяльна лампа","луг","інвентар"],
+  key: {"stats": [{"value": "3–5%", "label": "розчин їдкого натру"}, {"value": "60 °C", "label": "прання костюма"}, {"value": "15 хв", "label": "промивати очі водою"}], "points": ["Спершу механічна чистка: зіскоблити прополіс і віск, помити, висушити.", "Дерев'яний вулик обпалюй до легкого побуріння, не до вугілля.", "Вулики з ППС і пластику не обпалюють — миють лугом або дозволеним засобом.", "Старі темні стільники не дезінфікують, а перетоплюють."]},
   body: `
 <p>Дезінфекція потрібна при купівлі вживаних вуликів, після загибелі сім'ї, при переселенні з хворого вулика і щовесни для дна. Вона не замінює доброго догляду, але зупиняє перенесення хвороб з вулика у вулик.</p>
 

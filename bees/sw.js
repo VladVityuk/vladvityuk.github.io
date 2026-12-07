@@ -1,6 +1,6 @@
 /* Пасічник — service worker: офлайн-кеш, cache-first з оновленням у фоні. */
 // Підніми номер версії після кожної зміни файлів — так телефони отримають оновлення й побачать підказку.
-var VERSION = 'bees-v2';
+var VERSION = 'bees-v4';
 var ASSETS = [
   './',
   './index.html',
@@ -48,6 +48,22 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Ілюстрації (img/): cache-first. Не кешуємо наперед — файлів може ще не бути.
+  if (url.pathname.indexOf('/img/') >= 0) {
+    event.respondWith(
+      caches.open(VERSION).then(function (cache) {
+        return cache.match(req).then(function (hit) {
+          if (hit) return hit;
+          return fetch(req).then(function (res) {
+            if (res && res.ok && res.type === 'basic') cache.put(req, res.clone());
+            return res;
+          }).catch(function () { return Response.error(); });
+        });
+      })
+    );
+    return;
+  }
 
   var isNav = req.mode === 'navigate';
   var key = isNav ? './index.html' : req;

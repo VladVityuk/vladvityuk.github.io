@@ -38,18 +38,18 @@
   })();
 
   var SECTIONS = [
-    { id: 'start', title: 'Перші кроки', icon: 'flag' },
-    { id: 'biology', title: 'Біологія бджіл', icon: 'bug' },
-    { id: 'hives', title: 'Вулики та інвентар', icon: 'package' },
+    { id: 'start', title: 'Перші кроки', icon: 'sprout' },
+    { id: 'biology', title: 'Біологія бджіл', icon: 'hexagon' },
+    { id: 'hives', title: 'Вулики та інвентар', icon: 'archive' },
     { id: 'season', title: 'Сезонні роботи', icon: 'sun' },
-    { id: 'swarm', title: 'Роїння, відводки, матки', icon: 'crown' },
+    { id: 'swarm', title: 'Роїння, відводки, матки', icon: 'gitFork' },
     { id: 'winter', title: 'Осінь і зимівля', icon: 'snowflake' },
-    { id: 'health', title: 'Хвороби та шкідники', icon: 'heart' },
-    { id: 'honey', title: 'Мед і продукти', icon: 'droplets' },
-    { id: 'plants', title: 'Медоноси', icon: 'sprout' },
+    { id: 'health', title: 'Хвороби та шкідники', icon: 'shieldPlus' },
+    { id: 'honey', title: 'Мед і продукти', icon: 'droplet' },
+    { id: 'plants', title: 'Медоноси', icon: 'leaf' },
     { id: 'faq', title: 'Питання й відповіді', icon: 'help' }
   ];
-  var SECTION_BY_ID = {};
+  var SECTION_BY_ID = Object.create(null);
   SECTIONS.forEach(function (s) { SECTION_BY_ID[s.id] = s; });
   function sectionArticles(sid) { return ARTICLES.filter(function (a) { return a.section === sid; }); }
 
@@ -94,6 +94,15 @@
     calc: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
     cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
     ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+    archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+    gitFork: '<circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/>',
+    shieldPlus: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12h6"/><path d="M12 9v6"/>',
+    droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    circleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    list: '<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
+    star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
     rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
   };
   function icon(name, cls) {
@@ -168,11 +177,9 @@
   }
 
   /* ================= Тема ================= */
-  var mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  // Світла тема завжди за замовчуванням; темна — лише вручну (кнопка місяць/сонце).
   function currentTheme() {
-    var t = document.documentElement.getAttribute('data-theme');
-    if (t === 'light' || t === 'dark') return t;
-    return mqDark && mqDark.matches ? 'dark' : 'light';
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
   function applyThemeUi() {
     var t = currentTheme();
@@ -181,20 +188,15 @@
       btn.innerHTML = icon(t === 'dark' ? 'sun' : 'moon');
       btn.setAttribute('aria-label', t === 'dark' ? 'Світла тема' : 'Темна тема');
     }
-    var manual = document.documentElement.getAttribute('data-theme');
-    $$('meta[name="theme-color"]').forEach(function (m) {
-      var media = m.getAttribute('media') || '';
-      var color = manual ? (manual === 'dark' ? '#09090b' : '#ffffff') : (media.indexOf('dark') >= 0 ? '#09090b' : '#ffffff');
-      m.setAttribute('content', color);
-    });
+    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', t === 'dark' ? '#09090b' : '#ffffff'); });
   }
   function toggleTheme() {
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
+    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
     store('bees.theme', next);
     applyThemeUi();
   }
-  if (mqDark && mqDark.addEventListener) mqDark.addEventListener('change', applyThemeUi);
 
   /* ================= Toast ================= */
   function toast(msg, opts) {
@@ -354,7 +356,7 @@
     Object.keys(CAL).forEach(function (m) {
       var c = CAL[m];
       var tasks = c.tasks.map(function (t) { return stripHtml(t && (t.text || t)); }).join(' · ');
-      var name = c.name || MONTHS[m - 1];
+      var name = c.name ? stripHtml(c.name) : MONTHS[m - 1];
       INDEX.push({
         kind: 'c', url: '#/calendar/' + m, title: 'Календар: ' + name + (c.title ? ' — ' + stripHtml(c.title) : ''), label: 'Календар',
         summary: stripHtml(c.summary), body: tasks,
@@ -509,6 +511,7 @@
     renderNav();
     if (restore) window.scrollTo(0, y);
     else window.scrollTo(0, 0);
+    updateReadProgress(false);
     // Після переходу переносимо фокус на вміст, щоб читач екрана почав з нової сторінки.
     if (!firstRoute && !app.contains(document.activeElement)) {
       try { app.focus({ preventScroll: true }); } catch (e) {}
@@ -518,8 +521,27 @@
   function setTitle(t) { document.title = t ? t + ' · Пасічник' : 'Пасічник — довідник'; }
 
   function render() {
-    var r = parseRoute(), p = r.parts;
+    var r = parseRoute();
+    HDR = null;
+    readCtx = null;
     try {
+      renderView(r);
+    } catch (err) {
+      console.error(err);
+      HDR = null;
+      readCtx = null;
+      app.innerHTML = emptyState('Щось пішло не так', 'Спробуй перезавантажити сторінку.', '<a class="btn btn-outline" href="#/">На головну</a>', 'alert');
+    }
+    renderHeader(r.parts);
+    var bar = $('#read-progress');
+    if (bar) {
+      bar.hidden = !readCtx;
+      bar.firstChild.style.width = '0%';
+    }
+  }
+  function renderView(r) {
+    var p = r.parts;
+    {
       if (!p.length) return viewHome();
       switch (p[0]) {
         case 'sections': return viewSections();
@@ -537,9 +559,6 @@
         case 'bookmarks': return viewBookmarks();
       }
       viewNotFound();
-    } catch (err) {
-      console.error(err);
-      app.innerHTML = emptyState('Щось пішло не так', 'Спробуй перезавантажити сторінку.', '<a class="btn btn-outline" href="#/">На головну</a>', 'alert');
     }
   }
   function viewNotFound(msg) {
@@ -547,6 +566,82 @@
     app.innerHTML = emptyState('Сторінку не знайдено', msg || 'Такої сторінки чи статті немає в довіднику. Можливо, її ще не додали.',
       '<div class="row" style="justify-content:center"><a class="btn" href="#/">На головну</a><a class="btn btn-outline" href="#/search">Пошук</a></div>', 'search');
   }
+
+  /* ================= Прочитане й тривалість ================= */
+  function getRead() { var r = store('bees.read'); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; }
+  function markRead(id) {
+    var r = getRead();
+    if (!id || r[id]) return false;
+    r[id] = Date.now();
+    store('bees.read', r);
+    return true;
+  }
+  var WPM = 180;
+  function readMinutes(a) {
+    if (a._min == null) {
+      var words = stripHtml(a.body).split(/\s+/).filter(Boolean).length;
+      a._min = Math.max(1, Math.round(words / WPM));
+    }
+    return a._min;
+  }
+  function hasDiagram(a) { return /class\s*=\s*["'][^"']*\bdiagram\b/.test(a.body); }
+  function illusList(a) {
+    return Array.isArray(a.illus) ? a.illus.filter(function (x) { return x && typeof x.src === 'string' && x.src && !/^\s*javascript:/i.test(x.src); }) : [];
+  }
+  function sectionProgress(sid) {
+    var list = sectionArticles(sid), r = getRead(), k = 0, next = null;
+    list.forEach(function (a) { if (r[a.id]) k++; else if (!next) next = a; });
+    return { list: list, done: k, next: next };
+  }
+  function countLabel(sid, n) {
+    return sid === 'faq' ? n + ' ' + plural(n, 'питання', 'питання', 'питань') : articleCountLabel(n);
+  }
+  function durationLabel(min) {
+    if (min < 60) return '≈ ' + min + ' хв читання';
+    return '≈ ' + fmt(Math.round(min / 30) / 2, 1) + ' год читання';
+  }
+
+  /* ================= Шапка ================= */
+  var HDR = null;
+  function setBack(href, label) { HDR = HDR || {}; HDR.back = { href: href, label: label }; }
+  function renderHeader(parts) {
+    var el = $('#hdr');
+    if (!el) return;
+    var h;
+    if (HDR && HDR.back) {
+      h = '<a class="back-link" href="' + esc(HDR.back.href) + '">' + icon('arrowLeft') + '<span>' + esc(HDR.back.label) + '</span></a>' +
+        '<a class="btn btn-ghost btn-icon" href="#/search" aria-label="Пошук">' + icon('search') + '</a>';
+      if (HDR.bookmark) {
+        var on = isBookmarked(HDR.bookmark);
+        h += '<button type="button" class="btn btn-outline btn-icon" id="bm-btn" aria-pressed="' + on + '" aria-label="' + (on ? 'Прибрати із закладок' : 'Додати в закладки') + '">' + icon(on ? 'bookmarkFill' : 'bookmark') + '</button>';
+      }
+    } else {
+      var p0 = parts && parts[0];
+      h = '<a class="brand" href="#/" aria-label="Пасічник — на головну"><span class="brand-mark" aria-hidden="true">' + icon('hexagon') + '</span><span class="brand-name">Пасічник</span></a>' +
+        '<span class="grow"></span>' +
+        (p0 && p0 !== 'search' ? '<a class="btn btn-ghost btn-icon" href="#/search" aria-label="Пошук">' + icon('search') + '</a>' : '') +
+        '<button type="button" class="btn btn-ghost btn-icon hdr-theme" id="theme-toggle" aria-label="Змінити тему"></button>';
+    }
+    el.innerHTML = h;
+    applyThemeUi();
+  }
+
+  /* ================= Прогрес читання ================= */
+  var readCtx = null, rpTick = false;
+  function updateReadProgress(fromScroll) {
+    rpTick = false;
+    var bar = $('#read-progress');
+    if (!readCtx || !bar) return;
+    var rect = readCtx.el.getBoundingClientRect(), vh = window.innerHeight || 1;
+    var span = rect.height - vh;
+    var pct = span > 0 ? Math.max(0, Math.min(1, -rect.top / span)) : (rect.bottom <= vh ? 1 : 0);
+    bar.firstChild.style.width = (pct * 100).toFixed(1) + '%';
+    var seen = rect.height > 0 ? (vh - rect.top) / rect.height : 0;
+    if (fromScroll && !readCtx.done && seen >= 0.8) { readCtx.done = true; markRead(readCtx.id); }
+  }
+  window.addEventListener('scroll', function () {
+    if (readCtx && !rpTick) { rpTick = true; (window.requestAnimationFrame || setTimeout)(function () { updateReadProgress(true); }); }
+  }, { passive: true });
 
   /* ================= Головна ================= */
   function greeting() {
@@ -565,116 +660,189 @@
     if (/[a-z]/.test(s)) return ''; // «normal» та інші службові значення не показуємо англійською
     return '<span class="badge badge-outline">' + esc(p) + '</span>';
   }
+  // Курс для картки «Продовжити навчання»: останній відкритий розділ, а якщо він дочитаний — наступний з непрочитаним.
+  function continueCourse() {
+    var last = store('bees.lastSection');
+    var start = 0;
+    SECTIONS.forEach(function (s, i) { if (s.id === last) start = i; });
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var s = SECTIONS[(start + i) % SECTIONS.length], pr = sectionProgress(s.id);
+      if (pr.next) return { s: s, pr: pr };
+    }
+    return null;
+  }
   function viewHome() {
     setTitle('');
-    var now = new Date(), m = now.getMonth() + 1, c = CAL[m];
-    var h = '<div class="greeting"><h1>' + greeting() + '!</h1><p class="muted" style="margin:0">' +
-      esc(now.getDate() + ' ' + MONTHS_GEN[now.getMonth()]) + ' · Довідник пасічника-початківця для Середнього Придністров\'я</p></div>';
+    var now = new Date(), m = now.getMonth() + 1, year = now.getFullYear(), c = CAL[m];
+    var h = '<div class="greeting"><h1>' + greeting() + '!</h1><p class="muted">Довідник пасічника для Придністров\'я</p></div>';
+
+    h += '<form class="hero-search" id="home-search" role="search" action="#/search"><label class="hero-search-field">' + icon('search') +
+      '<input type="search" id="home-q" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Що шукаєш? кліщ, сироп, рамка…" aria-label="Пошук у довіднику"></label></form>';
+
+    // Продовжити навчання
+    var cc = continueCourse();
+    if (cc) {
+      var n = cc.pr.list.length, pct = Math.round(cc.pr.done / n * 100);
+      h += '<section class="continue-card" aria-label="Продовжити навчання">' +
+        '<div class="row-between continue-top"><span>Курс «' + esc(cc.s.title) + '»</span><span>' + cc.pr.done + ' з ' + n + '</span></div>' +
+        '<div class="continue-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+        '<div class="continue-title">Далі: ' + esc(cc.pr.next.title) + '</div>' +
+        '<a class="continue-btn" href="#/a/' + esc(cc.pr.next.id) + '">' + (cc.pr.done ? 'Продовжити читати' : 'Почати читати') + icon('chevronRight') + '</a></section>';
+    }
 
     // Цього місяця
-    h += '<div class="card"><div class="card-header"><div class="row-between"><span class="badge badge-secondary">' + icon('calendar') + ' Цього місяця</span>' +
-      '<span class="small muted">' + esc(MONTHS[m - 1]) + '</span></div>';
     if (c) {
-      h += '<h2 class="card-title">' + esc(c.title || c.name || MONTHS[m - 1]) + '</h2>' + (c.summary ? '<p class="card-description">' + esc(stripHtml(c.summary)) + '</p>' : '') + '</div>';
-      var top = c.tasks.slice().sort(function (a, b) { return prioRank(a) - prioRank(b); }).slice(0, 3);
-      if (top.length) {
-        var done = getCalDone(now.getFullYear(), m);
-        h += '<div class="card-content"><ul class="stack-sm" style="list-style:none;margin:0;padding:0">' + top.map(function (t) {
-          var i = c.tasks.indexOf(t);
-          return '<li class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="muted" style="margin-top:3px">' + icon(done[i] ? 'check' : 'chevronRight') + '</span><span class="small' + (done[i] ? ' muted' : '') + '">' + esc(stripHtml(t.text || t)) + '</span></li>';
-        }).join('') + '</ul></div>';
-      }
-      h += '<div class="card-footer"><a class="btn btn-sm" href="#/calendar/' + m + '">Усі справи місяця ' + icon('chevronRight') + '</a></div>';
+      var tasks = c.tasks.slice(0, 3), done = getCalDone(year, m);
+      h += '<section class="card month-card" aria-label="Цього місяця"><div class="month-head"><span class="icon-box">' + icon('calendar') + '</span>' +
+        '<div class="grow"><div class="small muted">Цього місяця · ' + esc(MONTHS[m - 1]) + '</div><div class="month-title">' + esc(stripHtml(c.title || c.name || MONTHS[m - 1])) + '</div></div></div>' +
+        (tasks.length ? '<div class="month-tasks">' + tasks.map(function (t, i) {
+          return '<div class="task' + (done[i] ? ' done' : '') + '"><label><input type="checkbox" class="checkbox" data-i="' + i + '"' + (done[i] ? ' checked' : '') + '>' +
+            '<span class="task-text">' + esc(stripHtml(t.text || t)) + '</span></label></div>';
+        }).join('') + '</div>' : '') +
+        '<a class="btn btn-outline btn-block" href="#/calendar/' + m + '">Весь календар</a></section>';
     } else {
-      h += '<p class="card-description">Календар робіт ще не завантажено.</p></div><div class="card-footer"><a class="btn btn-outline btn-sm" href="#/calendar">Відкрити календар</a></div>';
-    }
-    h += '</div>';
-
-    // Почни тут
-    var startIds = ['first-year-plan', 'buying-bees', 'equipment-list', 'hive-systems'].filter(function (id) { return BY_ID[id]; });
-    if (startIds.length) {
-      h += '<h2 class="section-heading">Почни тут</h2><div class="list-links">' + startIds.map(function (id) { return listItemArticle(BY_ID[id]); }).join('') + '</div>';
+      h += '<section class="card month-card" aria-label="Цього місяця"><div class="month-head"><span class="icon-box">' + icon('calendar') + '</span>' +
+        '<div class="grow"><div class="small muted">Цього місяця · ' + esc(MONTHS[m - 1]) + '</div><div class="month-title">Календар ще не завантажено</div></div></div>' +
+        '<a class="btn btn-outline btn-block" href="#/calendar">Відкрити календар</a></section>';
     }
 
     // Розділи
-    h += '<h2 class="section-heading">Розділи</h2>' + sectionGrid();
+    h += '<section aria-label="Розділи"><h2 class="h2">Розділи</h2>' + sectionGrid() + '</section>';
 
-    // Нещодавні
+    // Закладки й нещодавні — лише якщо є
+    var bm = getBookmarks().filter(function (id) { return BY_ID[id]; });
+    if (bm.length) {
+      h += '<section aria-label="Закладки"><div class="row-between"><h2 class="h2">Закладки</h2>' + (bm.length > 5 ? '<a class="btn btn-ghost btn-sm" href="#/bookmarks">Усі</a>' : '') + '</div>' +
+        '<div class="list-links">' + bm.slice(0, 5).map(function (id) { return listItemArticle(BY_ID[id]); }).join('') + '</div></section>';
+    }
     var recent = getRecent().filter(function (id) { return BY_ID[id]; }).slice(0, 5);
     if (recent.length) {
-      h += '<h2 class="section-heading">Нещодавно переглянуті</h2><div class="list-links">' + recent.map(function (id) { return listItemArticle(BY_ID[id]); }).join('') + '</div>';
+      h += '<section aria-label="Нещодавно переглянуті"><h2 class="h2">Нещодавно переглянуті</h2><div class="list-links">' + recent.map(function (id) { return listItemArticle(BY_ID[id]); }).join('') + '</div></section>';
     }
-    // Закладки
-    var bm = getBookmarks().filter(function (id) { return BY_ID[id]; });
-    h += '<div class="row-between"><h2 class="section-heading">Закладки</h2>' + (bm.length > 5 ? '<a class="btn btn-ghost btn-sm" href="#/bookmarks">Усі</a>' : '') + '</div>';
-    h += bm.length ? '<div class="list-links">' + bm.slice(0, 5).map(function (id) { return listItemArticle(BY_ID[id]); }).join('') + '</div>'
-      : '<p class="small muted" style="margin:0">Познач статтю значком ' + icon('bookmark') + ' — і вона з\'явиться тут, навіть без інтернету.</p>';
+    app.innerHTML = '<div class="home">' + h + '</div>';
 
-    h += '<h2 class="section-heading">Інструменти</h2><div class="section-grid">' +
-      toolTile('#/tools/syrup', 'droplets', 'Сироп') + toolTile('#/tools/stores', 'package', 'Корм на зиму') +
-      toolTile('#/journal', 'notebook', 'Журнал пасіки') + '</div>';
-    app.innerHTML = h;
-  }
-  function toolTile(href, ic, t) {
-    return '<a class="section-tile" href="' + href + '"><span class="li-ico">' + icon(ic) + '</span><span class="t">' + esc(t) + '</span></a>';
+    $('#home-search').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = $('#home-q').value.trim();
+      location.hash = '#/search' + (q ? '?q=' + encodeURIComponent(q) : '');
+    });
+    $$('.month-card .checkbox', app).forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var d = getCalDone(year, m), i = cb.getAttribute('data-i');
+        if (cb.checked) d[i] = true; else delete d[i];
+        store('bees.cal.' + year + '-' + m, d);
+        cb.closest('.task').classList.toggle('done', cb.checked);
+      });
+    });
   }
   function sectionGrid() {
-    return '<div class="section-grid">' + SECTIONS.map(function (s) {
-      var n = sectionArticles(s.id).length;
-      return '<a class="section-tile" href="#/s/' + s.id + '"><span class="li-ico">' + icon(s.icon) + '</span><span class="t">' + esc(s.title) + '</span><span class="c">' + (n ? articleCountLabel(n) : 'скоро') + '</span></a>';
-    }).join('') +
-      '<a class="section-tile" href="#/glossary"><span class="li-ico">' + icon('book') + '</span><span class="t">Глосарій</span><span class="c">' + (GLOSSARY.length ? GLOSSARY.length + ' ' + plural(GLOSSARY.length, 'термін', 'терміни', 'термінів') : 'скоро') + '</span></a>' +
-      '</div>';
+    var r = getRead();
+    return '<div class="section-grid">' + SECTIONS.map(function (s, i) {
+      var list = sectionArticles(s.id), n = list.length;
+      var k = list.filter(function (a) { return r[a.id]; }).length;
+      return '<a class="section-tile" href="#/s/' + s.id + '"><span class="icon-box' + (i === 0 ? ' icon-box-amber' : '') + '">' + icon(s.icon) + '</span>' +
+        '<span class="tile-text"><span class="t">' + esc(s.title) + '</span><span class="c">' + (n ? countLabel(s.id, n) + (k ? ' · ' + k + ' прочитано' : '') : 'скоро') + '</span></span></a>';
+    }).join('') + '</div>';
   }
 
   /* ================= Розділи ================= */
   function viewSections() {
     setTitle('Розділи');
     var bmN = getBookmarks().filter(function (id) { return BY_ID[id]; }).length;
+    function more(href, ic, t, sub) {
+      return '<a href="' + href + '"><span class="li-ico">' + icon(ic) + '</span><span class="grow"><span class="li-title">' + t + '</span><span class="li-sub">' + sub + '</span></span>' + icon('chevronRight', 'chev') + '</a>';
+    }
     app.innerHTML = '<h1 class="page-title">Розділи</h1><p class="page-lead">Усе, що потрібно в перший сезон: від вибору вулика до відкачки меду.</p>' +
       sectionGrid() +
-      '<h2 class="section-heading">Ще</h2><div class="list-links">' +
-      '<a href="#/bookmarks"><span class="li-ico">' + icon('bookmark') + '</span><span class="grow"><span class="li-title">Закладки</span><span class="li-sub">' + (bmN ? bmN + ' ' + plural(bmN, 'стаття', 'статті', 'статей') : 'поки порожньо') + '</span></span>' + icon('chevronRight', 'chev') + '</a>' +
-      '<a href="#/calendar"><span class="li-ico">' + icon('calendar') + '</span><span class="grow"><span class="li-title">Календар пасічника</span><span class="li-sub">Справи на кожен місяць</span></span>' + icon('chevronRight', 'chev') + '</a>' +
-      '<a href="#/journal"><span class="li-ico">' + icon('notebook') + '</span><span class="grow"><span class="li-title">Журнал пасіки</span><span class="li-sub">Вулики й огляди, зберігаються на телефоні</span></span>' + icon('chevronRight', 'chev') + '</a>' +
+      '<h2 class="h2" style="margin-top:24px">Ще</h2><div class="list-links">' +
+      more('#/glossary', 'book', 'Глосарій', GLOSSARY.length ? GLOSSARY.length + ' ' + plural(GLOSSARY.length, 'термін', 'терміни', 'термінів') : 'скоро') +
+      more('#/bookmarks', 'bookmark', 'Закладки', bmN ? bmN + ' ' + plural(bmN, 'стаття', 'статті', 'статей') : 'поки порожньо') +
+      more('#/calendar', 'calendar', 'Календар пасічника', 'Справи на кожен місяць') +
+      more('#/journal', 'notebook', 'Журнал пасіки', 'Вулики й огляди, зберігаються на телефоні') +
       '</div>';
   }
   function viewSection(sid) {
     var s = SECTION_BY_ID[sid];
     if (!s) return viewNotFound('Такого розділу немає.');
     setTitle(s.title);
-    var list = sectionArticles(sid);
-    app.innerHTML = '<nav class="breadcrumb" aria-label="Навігація"><a href="#/sections">Розділи</a>' + icon('chevronRight') + '<span aria-current="page">' + esc(s.title) + '</span></nav>' +
-      '<h1 class="page-title">' + esc(s.title) + '</h1><p class="page-lead">' + (list.length ? articleCountLabel(list.length) : '') + '</p>' +
-      (list.length ? '<div class="list-links">' + list.map(listItemArticle).join('') + '</div>'
-        : emptyState('Тут поки порожньо', 'Статті цього розділу ще не додані.', '<a class="btn btn-outline" href="#/sections">До розділів</a>', s.icon));
+    setBack('#/sections', 'Усі розділи');
+    store('bees.lastSection', sid);
+    var pr = sectionProgress(sid), list = pr.list, n = list.length, r = getRead();
+    var total = list.reduce(function (t, a) { return t + readMinutes(a); }, 0);
+    var h = '<div class="course-head"><span class="icon-box icon-box-lg">' + icon(s.icon) + '</span><div class="grow">' +
+      '<h1 class="page-title">' + esc(s.title) + '</h1>' + (n ? '<p class="muted">' + countLabel(sid, n) + ' · ' + durationLabel(total) + '</p>' : '') + '</div></div>';
+    if (!n) {
+      app.innerHTML = h + emptyState('Тут поки порожньо', 'Статті цього розділу ще не додані.', '<a class="btn btn-outline" href="#/sections">До розділів</a>', s.icon);
+      return;
+    }
+    var pct = Math.round(pr.done / n * 100), nextIdx = pr.next ? list.indexOf(pr.next) : -1;
+    h += '<div class="course-progress"><div class="row-between"><span class="strong">Прочитано ' + pr.done + ' з ' + n + '</span><span class="muted">' + pct + '%</span></div>' +
+      '<div class="progress" role="progressbar" aria-label="Прочитано статей" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + pr.done + '"><span style="width:' + pct + '%"></span></div></div>';
+    if (pr.next) {
+      h += '<a class="btn btn-lg btn-block" href="#/a/' + esc(pr.next.id) + '">' + (pr.done ? 'Продовжити: стаття ' + (nextIdx + 1) : 'Почати') + icon('chevronRight') + '</a>';
+    } else {
+      h += '<p class="course-done">' + icon('circleCheck') + 'Розділ прочитано повністю. Можна повертатися до будь-якої статті.</p>';
+    }
+    h += '<ol class="course-list" aria-label="Статті розділу">' + list.map(function (a, i) {
+      var read = !!r[a.id], isNext = a === pr.next;
+      var meta = read ? '' : '<span class="ci-meta">' + (hasDiagram(a) ? '<span class="ci-badge">схема</span>' : '') +
+        (illusList(a).length ? '<span class="ci-badge">ілюстрація</span>' : '') + '<span>' + readMinutes(a) + ' хв</span></span>';
+      return '<li class="course-item' + (read ? ' is-read' : '') + (isNext ? ' is-next' : '') + '"><a href="#/a/' + esc(a.id) + '"' + (isNext ? ' aria-current="step"' : '') + '>' +
+        (read ? '<span class="ci-num ci-done">' + icon('check') + '<span class="sr-only">Прочитано: </span></span>' : '<span class="ci-num">' + (i + 1) + '</span>') +
+        '<span class="ci-body"><span class="ci-title">' + esc(a.title) + '</span>' + meta + '</span></a></li>';
+    }).join('') + '</ol>';
+    app.innerHTML = h;
   }
 
   /* ================= Стаття ================= */
+  function keyCard(a) {
+    var k = a.key;
+    if (!k || typeof k !== 'object') return '';
+    var stats = (Array.isArray(k.stats) ? k.stats : []).filter(function (x) { return x && x.value != null && String(x.value).trim(); }).slice(0, 3);
+    var pts = (Array.isArray(k.points) ? k.points : []).filter(function (x) { return x != null && String(x).trim(); });
+    if (!stats.length && !pts.length) return '';
+    return '<section class="key-card" aria-label="Головне"><div class="key-head">' + icon('star') + 'Головне</div>' +
+      (stats.length ? '<div class="key-stats key-stats-' + stats.length + '">' + stats.map(function (x) {
+        return '<div class="key-stat"><span class="v">' + esc(x.value) + '</span>' + (x.label ? '<span class="l">' + esc(x.label) + '</span>' : '') + '</div>';
+      }).join('') + '</div>' : '') +
+      (pts.length ? '<ul class="key-points">' + pts.map(function (p) { return '<li>' + icon('circleCheck') + '<span>' + esc(p) + '</span></li>'; }).join('') + '</ul>' : '') +
+      '</section>';
+  }
+  function illusHtml(a) {
+    return illusList(a).map(function (x) {
+      return '<figure class="illus"><img src="' + esc(x.src) + '" alt="' + esc(x.alt || '') + '" loading="lazy" decoding="async"></figure>';
+    }).join('');
+  }
   function viewArticle(id) {
     var a = BY_ID[id];
     if (!a) return viewNotFound('Статтю «' + (id || '') + '» не знайдено. Можливо, її ще не додали в довідник.');
     setTitle(a.title);
     pushRecent(id);
     var s = SECTION_BY_ID[a.section];
-    var sib = sectionArticles(a.section), pos = sib.indexOf(a);
-    var prev = pos > 0 ? sib[pos - 1] : null, next = pos >= 0 && pos < sib.length - 1 ? sib[pos + 1] : null;
-    var bm = isBookmarked(id);
-    var h = '<nav class="breadcrumb" aria-label="Навігація"><a href="#/sections">Розділи</a>' + icon('chevronRight') +
-      (s ? '<a href="#/s/' + s.id + '">' + esc(s.title) + '</a>' : '<span>Стаття</span>') + '</nav>' +
-      '<div class="article-head"><h1 class="page-title">' + esc(a.title) + '</h1>' +
-      '<button type="button" class="btn btn-outline btn-icon article-actions" id="bm-btn" aria-pressed="' + bm + '" aria-label="' + (bm ? 'Прибрати із закладок' : 'Додати в закладки') + '">' + icon(bm ? 'bookmarkFill' : 'bookmark') + '</button></div>' +
-      (a.summary ? '<p class="summary-lead">' + esc(a.summary) + '</p>' : '') +
-      (a.tags.length ? '<div class="row" style="margin:-8px 0 20px">' + a.tags.slice(0, 6).map(function (t) { return '<a class="badge badge-outline" style="text-decoration:none" href="#/search?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join('') + '</div>' : '') +
-      '<div class="separator" role="separator"></div>' +
-      '<article class="article" id="article-body">' + a.body + '</article>';
-    if (prev || next) {
-      h += '<nav class="pager" aria-label="Статті розділу">' +
-        (prev ? '<a href="#/a/' + esc(prev.id) + '"><span class="pager-label">' + icon('chevronLeft') + ' Попередня</span><span class="pager-title">' + esc(prev.title) + '</span></a>' : '') +
-        (next ? '<a class="next" href="#/a/' + esc(next.id) + '"><span class="pager-label">Наступна ' + icon('chevronRight') + '</span><span class="pager-title">' + esc(next.title) + '</span></a>' : '') + '</nav>';
+    if (s) { setBack('#/s/' + s.id, s.title); store('bees.lastSection', s.id); }
+    else setBack('#/sections', 'Усі розділи');
+    HDR.bookmark = id;
+    var sib = s ? sectionArticles(a.section) : [], pos = sib.indexOf(a), n = sib.length;
+    var prev = pos > 0 ? sib[pos - 1] : null, next = pos >= 0 && pos < n - 1 ? sib[pos + 1] : null;
+
+    var h = '<div class="article-meta">' + (pos >= 0 ? '<span class="badge badge-secondary">Стаття ' + (pos + 1) + ' з ' + n + '</span>' : '') +
+      '<span class="meta-time">' + icon('clock') + readMinutes(a) + ' хв читання</span></div>' +
+      '<h1 class="page-title article-title">' + esc(a.title) + '</h1>' +
+      keyCard(a) + illusHtml(a) + '<div id="toc-slot"></div>' +
+      '<article class="article" id="article-body">' + a.body + '</article>' +
+      '<div class="separator" role="separator"></div><nav class="next-prev" aria-label="Статті розділу">';
+    if (next) {
+      h += '<a class="np-card np-next" id="np-next" href="#/a/' + esc(next.id) + '"><span class="grow"><span class="np-label">Наступна · ' + (pos + 2) + ' з ' + n + '</span>' +
+        '<span class="np-title">' + esc(next.title) + '</span></span>' + icon('chevronRight') + '</a>';
+    } else if (s) {
+      h += '<a class="np-card np-next" id="np-next" href="#/s/' + s.id + '"><span class="grow"><span class="np-label">Остання стаття розділу</span>' +
+        '<span class="np-title">Повернутися до розділу «' + esc(s.title) + '»</span></span>' + icon('chevronRight') + '</a>';
     }
-    var related = sib.filter(function (x) { return x !== a; }).slice(0, 8);
-    if (related.length) h += '<h2 class="section-heading">Пов\'язані</h2><div class="list-links">' + related.map(listItemArticle).join('') + '</div>';
+    if (prev) {
+      h += '<a class="np-card np-prev" href="#/a/' + esc(prev.id) + '">' + icon('chevronLeft') + '<span class="grow"><span class="np-label">Попередня · ' + pos + ' з ' + n + '</span>' +
+        '<span class="np-title">' + esc(prev.title) + '</span></span></a>';
+    }
+    h += '<a class="btn btn-ghost btn-block np-all" href="' + (s ? '#/s/' + s.id : '#/sections') + '">' + icon('list') + (s ? 'Усі статті розділу' : 'Усі розділи') + '</a></nav>';
     app.innerHTML = h;
 
     var body = $('#article-body');
@@ -705,21 +873,47 @@
     });
     $$('svg', body).forEach(function (svg) { svg.removeAttribute('width'); svg.removeAttribute('height'); });
 
-    $('#bm-btn').addEventListener('click', function () {
-      var on = toggleBookmark(id);
-      this.setAttribute('aria-pressed', on);
-      this.setAttribute('aria-label', on ? 'Прибрати із закладок' : 'Додати в закладки');
-      this.innerHTML = icon(on ? 'bookmarkFill' : 'bookmark');
-      toast(on ? 'Додано в закладки' : 'Прибрано із закладок');
+    // Ілюстрації: якщо файлу ще немає — прибираємо фігуру, щоб не було порожнього місця.
+    $$('figure.illus img', app).forEach(function (img) {
+      var fig = img.parentNode;
+      img.addEventListener('error', function () { if (fig.parentNode) fig.parentNode.removeChild(fig); });
     });
+
+    // Зміст статті з підзаголовків h3 (лише коли їх щонайменше 3).
+    var slot = $('#toc-slot');
+    var heads = $$('h3', body).filter(function (h3) { return !h3.closest('details, .callout') && h3.textContent.trim(); });
+    if (heads.length >= 3) {
+      heads.forEach(function (h3, i) { if (!h3.id) h3.id = 'sec-' + (i + 1); });
+      var toc = document.createElement('details');
+      toc.className = 'toc';
+      toc.innerHTML = '<summary>' + icon('list') + '<span class="grow">Зміст статті</span>' + icon('chevronDown', 'chev') + '</summary><ol>' +
+        heads.map(function (h3) { return '<li><a href="#/a/' + esc(id) + '" data-target="' + esc(h3.id) + '">' + esc(h3.textContent.trim()) + '</a></li>'; }).join('') + '</ol>';
+      slot.parentNode.replaceChild(toc, slot);
+      toc.addEventListener('click', function (e) {
+        var l = e.target.closest('a[data-target]');
+        if (!l) return;
+        e.preventDefault();
+        var t = document.getElementById(l.getAttribute('data-target'));
+        if (!t) return;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+    } else if (slot) {
+      slot.parentNode.removeChild(slot);
+    }
+
+    var nx = $('#np-next');
+    if (nx) nx.addEventListener('click', function () { markRead(id); });
+    readCtx = { id: id, el: body, done: false };
   }
 
   function viewBookmarks() {
     setTitle('Закладки');
+    setBack('#/sections', 'Усі розділи');
     var bm = getBookmarks().filter(function (id) { return BY_ID[id]; });
     app.innerHTML = '<h1 class="page-title">Закладки</h1><p class="page-lead">Статті, які ти позначив. Зберігаються на цьому телефоні.</p>' +
       (bm.length ? '<div class="list-links">' + bm.map(function (id) { return listItemArticle(BY_ID[id]); }).join('') + '</div>'
-        : emptyState('Закладок поки немає', 'Відкрий статтю й натисни значок закладки біля заголовка.', '<a class="btn btn-outline" href="#/sections">До розділів</a>', 'bookmark'));
+        : emptyState('Закладок поки немає', 'Відкрий статтю й натисни значок закладки вгорі праворуч.', '<a class="btn btn-outline" href="#/sections">До розділів</a>', 'bookmark'));
   }
 
   /* ================= Пошук ================= */
@@ -783,7 +977,7 @@
       m = /^\d{1,2}$/.test(mParam) ? parseInt(mParam, 10) : NaN;
       if (!(m >= 1 && m <= 12)) return viewNotFound('Такого місяця немає. Відкрий календар і вибери місяць.');
     }
-    var c = CAL[m], name = (c && c.name) || MONTHS[m - 1];
+    var c = CAL[m], name = (c && c.name) ? stripHtml(c.name) : MONTHS[m - 1];
     setTitle('Календар — ' + name);
     var chips = '<nav class="chips" id="chips" aria-label="Місяці">' + MONTHS.map(function (mn, i) {
       var n = i + 1;
@@ -859,6 +1053,7 @@
   /* ================= Глосарій ================= */
   function viewGlossary(q) {
     setTitle('Глосарій');
+    setBack('#/sections', 'Усі розділи');
     var items = GLOSSARY.slice().sort(function (a, b) { return a.term.localeCompare(b.term, 'uk'); });
     app.innerHTML = '<h1 class="page-title">Глосарій</h1><p class="page-lead">Пасічницькі терміни простими словами.</p>' +
       (items.length ? '<div class="input-group">' + icon('search') + '<input class="input" id="gl-q" type="search" autocomplete="off" placeholder="Фільтр термінів" aria-label="Фільтр термінів" value="' + esc(q) + '"></div>' +
@@ -922,8 +1117,8 @@
       '<h2 class="section-heading">Записи</h2><div class="list-links"><a href="#/journal"><span class="li-ico">' + icon('notebook') + '</span><span class="grow"><span class="li-title">Журнал пасіки</span><span class="li-sub">Вулики, огляди, обробки й підгодівлі</span></span>' + icon('chevronRight', 'chev') + '</a></div>';
   }
   function toolShell(t, inner) {
-    return '<nav class="breadcrumb" aria-label="Навігація"><a href="#/tools">Інструменти</a>' + icon('chevronRight') + '<span aria-current="page">' + esc(t.title) + '</span></nav>' +
-      '<h1 class="page-title">' + esc(t.title) + '</h1><p class="page-lead">' + esc(t.desc) + '</p>' + inner;
+    setBack('#/tools', 'Інструменти');
+    return '<h1 class="page-title">' + esc(t.title) + '</h1><p class="page-lead">' + esc(t.desc) + '</p>' + inner;
   }
   function inputField(id, label, value, attrs, hint) {
     return '<div class="field"><label class="label" for="' + id + '">' + label + '</label>' +
@@ -1277,8 +1472,8 @@
   function viewJournal() {
     setTitle('Журнал пасіки');
     var j = loadJournal();
-    var h = '<nav class="breadcrumb" aria-label="Навігація"><a href="#/tools">Інструменти</a>' + icon('chevronRight') + '<span aria-current="page">Журнал</span></nav>' +
-      '<div class="row-between"><h1 class="page-title">Журнал пасіки</h1><button type="button" class="btn btn-sm" id="add-hive">' + icon('plus') + ' Вулик</button></div>' +
+    setBack('#/tools', 'Інструменти');
+    var h = '<div class="row-between"><h1 class="page-title">Журнал пасіки</h1><button type="button" class="btn btn-sm" id="add-hive">' + icon('plus') + ' Вулик</button></div>' +
       '<p class="page-lead">Записи зберігаються лише в цьому браузері. Роби резервну копію — кнопка «Експорт».</p>';
     if (!j.hives.length) {
       h += emptyState('Вуликів ще немає', 'Додай перший вулик, а після кожного огляду — запис. За сезон побачиш, як розвивається сім\'я.', '<button type="button" class="btn" id="add-hive-2">' + icon('plus') + ' Додати вулик</button>', 'notebook');
@@ -1366,8 +1561,8 @@
     if (!hv) return viewNotFound('Такого вулика в журналі немає.');
     setTitle(hv.name);
     var ins = latestInspection(j, hiveId);
-    var h = '<nav class="breadcrumb" aria-label="Навігація"><a href="#/journal">Журнал</a>' + icon('chevronRight') + '<span aria-current="page">' + esc(hv.name) + '</span></nav>' +
-      '<h1 class="page-title">' + esc(hv.name) + '</h1>' +
+    setBack('#/journal', 'Журнал');
+    var h = '<h1 class="page-title">' + esc(hv.name) + '</h1>' +
       '<div class="card"><div class="card-content" style="padding-top:16px"><dl class="kv">' +
       [['Вулик', hv.type], ['Порода', hv.breed], ['Рік матки', hv.queenYear], ['Звідки', hv.source]].filter(function (r) { return r[1] !== '' && r[1] != null; })
         .map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
@@ -1422,8 +1617,8 @@
     if (inspId && !insp) return viewNotFound('Такого огляду немає.');
     setTitle(insp ? 'Редагувати огляд' : 'Новий огляд');
     var data = insp || { date: isoDate(new Date()) };
-    app.innerHTML = '<nav class="breadcrumb" aria-label="Навігація"><a href="#/journal">Журнал</a>' + icon('chevronRight') + '<a href="#/journal/' + esc(encodeURIComponent(hiveId)) + '">' + esc(hv.name) + '</a></nav>' +
-      '<h1 class="page-title">' + (insp ? 'Редагувати огляд' : 'Новий огляд') + '</h1><p class="page-lead">Заповнюй лише те, що бачив. Порожні поля — нормально.</p>' +
+    setBack('#/journal/' + encodeURIComponent(hiveId), hv.name);
+    app.innerHTML = '<h1 class="page-title">' + (insp ? 'Редагувати огляд' : 'Новий огляд') + '</h1><p class="page-lead">Заповнюй лише те, що бачив. Порожні поля — нормально.</p>' +
       '<form id="insp-form" class="card" novalidate><div class="card-content" style="padding-top:20px">' + formFields(INSP_FIELDS, data) + '</div>' +
       '<div class="card-footer"><button type="submit" class="btn">' + icon('check') + ' Зберегти</button><a class="btn btn-outline" href="#/journal/' + esc(encodeURIComponent(hiveId)) + '">Скасувати</a></div></form>';
     $('#insp-form').addEventListener('submit', function (e) {
@@ -1440,17 +1635,23 @@
   }
 
   /* ================= Старт ================= */
-  $('#theme-toggle').addEventListener('click', toggleTheme);
+  $('#hdr').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'theme-toggle') toggleTheme();
+    else if (b.id === 'bm-btn' && HDR && HDR.bookmark) {
+      var on = toggleBookmark(HDR.bookmark);
+      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-label', on ? 'Прибрати із закладок' : 'Додати в закладки');
+      b.innerHTML = icon(on ? 'bookmarkFill' : 'bookmark');
+      toast(on ? 'Додано в закладки' : 'Прибрано із закладок');
+    }
+  });
   var skip = $('.skip-link');
   if (skip) skip.addEventListener('click', function (e) {
     e.preventDefault();
     try { app.focus(); } catch (err) {}
   });
-  $('#header-search').addEventListener('click', function () {
-    if (/^#\/search/.test(location.hash)) { var q = $('#q'); if (q) q.focus(); }
-    else location.hash = '#/search';
-  });
-  applyThemeUi();
   window.addEventListener('hashchange', onRoute);
   onRoute();
 

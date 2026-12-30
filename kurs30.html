@@ -279,6 +279,16 @@ pcs.addEventListener('click',e=>{
 pcs.addEventListener('input',e=>{if(e.target.type==='range'){e.target.nextElementSibling.textContent=(+e.target.value).toFixed(1);}});
 window.addEventListener('hashchange',()=>{const n=exHash();if(n){if(n!==ex)song(n);return;}const m=location.hash.match(/^#day-(\d+)$/);if(m&&(ex||+m[1]!==day))go(+m[1]);});
 render();
+
+/* ---- екран не гасне, поки сторінка відкрита ---- */
+let wl=null,wlBusy=false;
+async function awake(){
+ if(!('wakeLock' in navigator)||document.visibilityState!=='visible'||wlBusy||(wl&&!wl.released))return;
+ wlBusy=true;try{wl=await navigator.wakeLock.request('screen');}catch(e){}wlBusy=false;
+}
+document.addEventListener('visibilitychange',awake);
+document.addEventListener('click',awake);
+awake();
 }
 </script>
 </body>

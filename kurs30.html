@@ -26,6 +26,7 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 4px;font-weight:90
 .wk{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .wk b{width:100%;font-size:13px;color:var(--muted);font-weight:800}
 .dn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.dn.song{width:auto;border-radius:22px;padding:0 16px}
 .dn.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dn.cur{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
 .dn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--G);outline-offset:2px}
@@ -72,7 +73,8 @@ h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:4px 0 6px;font-weight:9
 .n.ch i{border-radius:8px;width:auto;padding:0 6px}
 .n.rest{--c:#9a9ca4}
 .n.on{transform:scale(1.14);box-shadow:0 0 0 3px var(--c)}
-.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:8px}
+.nav[hidden]{display:none}
+.nav:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:8px}
 .nav button{min-height:48px;padding:10px 18px;border-radius:12px;font:900 16px Nunito,sans-serif;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .nav .go{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1;max-width:420px}
 .key{color:var(--muted);font-size:14px;margin:10px 0 0}
@@ -95,7 +97,7 @@ h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:4px 0 6px;font-weight:9
 </div>
 
 <div class="card" id="pieces"></div>
-<div class="nav"><button id="prev">← Назад</button><button class="go" id="next">Завершити день →</button></div>
+<div class="nav" id="nav"><button id="prev">← Назад</button><button class="go" id="next">Завершити день →</button></div>
 <p class="key">Як читати: кружечок — нота на один рахунок; з рискою — тримай довше (довша риска — довше); маленький — швидка нота. Стрілка ↓ — нижня октава, ↑ — верхня. Контурні кружечки — ліва рука. Квадратні — акорд (три клавіші разом).</p>
 </div>
 
@@ -132,6 +134,7 @@ const MOON_L=['A2:12','G2:12','F3:6 D3:6','E3:6 A2:8'];
 const SCALE={t:'Гама До мажор',bpm:66,rh:['C4 D4 E4 F4 G4 A4 B4 C5:2','C5 B4 A4 G4 F4 E4 D4 C4:2']};
 const HB_R=['G3:0.75 G3:0.25 A3 G3 C4 B3:2','G3:0.75 G3:0.25 A3 G3 D4 C4:2','G3:0.75 G3:0.25 G4 E4 C4 B3 A3','F4:0.75 F4:0.25 E4 C4 D4 C4:3'];
 const HB_L=['r:1 C3+E3+G3:3 B2+F3+G3:2','B2+F3+G3:1 B2+F3+G3:3 C3+E3+G3:2','C3+E3+G3:1 C3+E3+G3:3 C3+F3+A3:2','C3+F3+A3:1 C3+E3+G3:2 B2+F3+G3:1 C3+E3+G3:3'];
+const DV_R=['A3:0.5 A3:0.5 G3:0.5 G3:0.5 C4:0.5 B3:0.25 A3:0.25 G3','D4:0.5 E4:0.5 F4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5','C4 D4 E4:2','D4:0.5 E4:0.5 F4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5','C4 D4 E4:2','D4:0.5 C4:0.5 B3 A3:2'];
 const P=(t,bpm,rh,lh)=>({t,bpm,rh,lh});
 
 /* ---- 30 днів ---- */
@@ -172,11 +175,19 @@ const D=[
 {w:3,min:20,t:'Концерт',g:'Зіграй рідним свою програму.',s:['Розминка: гама До 2 рази.','Концерт: три пісні для сім’ї.','Що далі: вивчити ноти на нотному стані, наступні 5 пісень, гру акордами з різним ритмом лівої руки.'],tip:'Місяць позаду — ти граєш двома руками з акордами.',p:[SCALE]}
 ];
 
+/* ---- додаткові мелодії ---- */
+const X=[
+{t:'Добрий вечір тобі',g:'Колядка «Добрий вечір тобі, пане господарю», права рука, лише білі клавіші.',s:['Рядок 1: великий палець (1) на Соль під середнім До, далі Ля — 2, Сі — 3, До — 4.','Рядки 2–4: великий палець на Сі, далі До — 2, Ре — 3, Мі — 4, Фа — 5. Рядки 2 і 4 однакові.','Рядки 5–6: великий палець на Ля, далі Сі — 2, До — 3, Ре — 4, Мі — 5.','Вчи по рядку на швидкості 0.6, потім зіграй цілком.'],p:[P('Добрий вечір тобі',84,DV_R)]}
+];
+
 /* ---- стан ---- */
 let S={done:[],cur:1,chk:{}};
 try{const v=JSON.parse(localStorage.getItem('synth30')||'null');if(v)S=Object.assign(S,v);}catch(e){}
 const save=()=>{try{localStorage.setItem('synth30',JSON.stringify(S));}catch(e){}};
 let day=+(location.hash.match(/^#day-(\d+)$/)||[])[1]||S.cur;
+const exHash=()=>{const n=+(location.hash.match(/^#song-(\d+)$/)||[])[1]||0;return X[n-1]?n:0;};
+let ex=exHash();
+const item=()=>ex?X[ex-1]:D[day-1];
 
 /* ---- клавіатура ---- */
 const WH=[];[['G',2],['A',2],['B',2]].concat(...[3,4].map(o=>'CDEFGAB'.split('').map(n=>[n,o])),[['C',5]]).forEach(x=>WH.push(x[0]+x[1]));
@@ -241,30 +252,32 @@ function playPiece(sec,p){
 
 /* ---- рендер ---- */
 function render(){
- const d=D[day-1];
+ const d=item(),id=ex?'x'+ex:day;
  document.getElementById('pb').style.width=(S.done.length/30*100)+'%';
  document.getElementById('pt').textContent=`${S.done.length} / 30`;
- document.getElementById('weeks').innerHTML=WEEKS.map((w,wi)=>`<div class="wk"><b>${w}</b>${D.map((x,i)=>x.w===wi?`<button class="dn${S.done.includes(i+1)?' done':''}${i+1===day?' cur':''}" data-d="${i+1}" aria-label="День ${i+1}">${i+1}</button>`:'').join('')}</div>`).join('');
- document.getElementById('day').innerHTML=`<div class="meta">День ${day} · ~${d.min} хв${S.done.includes(day)?' · виконано ✓':''}</div><h2>${d.t}</h2><p class="goal">${d.g}</p><ul class="steps">${d.s.map((s,i)=>`<li><label><input type="checkbox" data-c="${day}-${i}"${S.chk[day+'-'+i]?' checked':''}><span>${s}</span></label></li>`).join('')}</ul>${d.tip?`<p class="tip">${d.tip}</p>`:''}`;
+ document.getElementById('weeks').innerHTML=WEEKS.map((w,wi)=>`<div class="wk"><b>${w}</b>${D.map((x,i)=>x.w===wi?`<button class="dn${S.done.includes(i+1)?' done':''}${!ex&&i+1===day?' cur':''}" data-d="${i+1}" aria-label="День ${i+1}">${i+1}</button>`:'').join('')}</div>`).join('')+`<div class="wk"><b>Додаткові мелодії</b>${X.map((x,i)=>`<button class="dn song${i+1===ex?' cur':''}" data-x="${i+1}">${x.t}</button>`).join('')}</div>`;
+ document.getElementById('day').innerHTML=`<div class="meta">${ex?'Додаткова мелодія':`День ${day} · ~${d.min} хв${S.done.includes(day)?' · виконано ✓':''}`}</div><h2>${d.t}</h2><p class="goal">${d.g}</p><ul class="steps">${d.s.map((s,i)=>`<li><label><input type="checkbox" data-c="${id}-${i}"${S.chk[id+'-'+i]?' checked':''}><span>${s}</span></label></li>`).join('')}</ul>${d.tip?`<p class="tip">${d.tip}</p>`:''}`;
  document.getElementById('pieces').innerHTML=d.p.map(pieceHTML).join('');
+ document.getElementById('nav').hidden=!!ex;
  document.getElementById('prev').disabled=day===1;
  document.getElementById('next').textContent=day===30?(S.done.includes(30)?'Курс завершено ✓':'Завершити курс ✓'):(S.done.includes(day)?`До дня ${day+1} →`:'Завершити день →');
 }
-function go(n){stopAll();day=Math.min(30,Math.max(1,n));S.cur=day;save();history.replaceState(null,'','#day-'+day);render();window.scrollTo({top:0,behavior:'smooth'});}
+function song(n){stopAll();ex=n;history.replaceState(null,'','#song-'+n);render();window.scrollTo({top:0,behavior:'smooth'});}
+function go(n){stopAll();ex=0;day=Math.min(30,Math.max(1,n));S.cur=day;save();history.replaceState(null,'','#day-'+day);render();window.scrollTo({top:0,behavior:'smooth'});}
 
-document.getElementById('weeks').addEventListener('click',e=>{const b=e.target.closest('.dn');if(b)go(+b.dataset.d);});
+document.getElementById('weeks').addEventListener('click',e=>{const b=e.target.closest('.dn');if(b)b.dataset.x?song(+b.dataset.x):go(+b.dataset.d);});
 document.getElementById('day').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;S.chk[c]=e.target.checked;save();});
 document.getElementById('prev').addEventListener('click',()=>go(day-1));
 document.getElementById('next').addEventListener('click',()=>{if(!S.done.includes(day))S.done.push(day);save();if(day<30)go(day+1);else render();});
 const pcs=document.getElementById('pieces');
 pcs.addEventListener('click',e=>{
- const sec=e.target.closest('.pc');if(!sec)return;const p=D[day-1].p[+sec.dataset.p];
+ const sec=e.target.closest('.pc');if(!sec)return;const p=item().p[+sec.dataset.p];
  const sb=e.target.closest('.seg button');
  if(sb){sec.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b===sb));if(playingSec===sec)stopAll();return;}
  if(e.target.closest('.play')){const was=playingSec===sec;stopAll();if(was)return;playingSec=sec;sec.querySelector('.play').textContent='■ Стоп';playPiece(sec,p);}
 });
 pcs.addEventListener('input',e=>{if(e.target.type==='range'){e.target.nextElementSibling.textContent=(+e.target.value).toFixed(1);}});
-window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#day-(\d+)$/);if(m&&+m[1]!==day)go(+m[1]);});
+window.addEventListener('hashchange',()=>{const n=exHash();if(n){if(n!==ex)song(n);return;}const m=location.hash.match(/^#day-(\d+)$/);if(m&&(ex||+m[1]!==day))go(+m[1]);});
 render();
 }
 </script>
